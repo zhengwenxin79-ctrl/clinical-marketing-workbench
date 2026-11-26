@@ -340,6 +340,158 @@
       .card-actions { flex-direction: row; flex-wrap: wrap; }
     }
   
+    
+    /* Streamlined & Compact UI Styles */
+    .page-intro-clean {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .page-intro-clean h1 {
+      font-size: 20px;
+      margin: 0;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .page-intro-clean p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 4px 0 0 0;
+    }
+
+    /* Single-line High-efficiency KPI Strip */
+    .kpi-strip {
+      display: flex;
+      align-items: center;
+      background: white;
+      border: 1px solid #dae4f0;
+      border-radius: 8px;
+      padding: 10px 18px;
+      margin-bottom: 16px;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .kpi-item {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 13px;
+      color: #64748b;
+    }
+    .kpi-item b {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .kpi-divider {
+      width: 1px;
+      height: 18px;
+      background: #e2e8f0;
+    }
+
+    /* Streamlined Trend Radar */
+    .trend-radar-panel {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      transition: all 0.2s ease;
+    }
+    .trend-radar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #edf2f7;
+      margin-bottom: 12px;
+    }
+    .trend-radar-title-box h2 {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .trend-radar-title-box p { display: none; } /* Remove verbose paragraphs */
+
+    /* Compact 2-line Burst Cards */
+    .trend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 10px;
+    }
+    .burst-card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: all 0.15s ease;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    }
+    .burst-card:hover {
+      border-color: #93c5fd;
+      box-shadow: 0 3px 10px rgba(37,99,235,0.08);
+      transform: translateY(-1px);
+    }
+    .burst-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .burst-card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin: 0;
+    }
+    .burst-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+      white-space: nowrap;
+    }
+    .burst-badge.rising {
+      background: #ecfdf5;
+      color: #059669;
+      border-color: #a7f3d0;
+    }
+    .burst-card-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #64748b;
+    }
+    .burst-card-info b { color: #1e293b; }
+    .burst-pi-line {
+      font-size: 12px;
+      color: #475569;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .burst-pi-line strong { color: #334155; }
+
     /* Trend Radar & Burst Topic Cards */
     .trend-radar-panel {
       background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
@@ -638,102 +790,80 @@
 </nav>
 
 <main>
-  <div class="page-intro">
+  <!-- Streamlined Header -->
+  <div class="page-intro-clean">
     <div>
-      <p class="eyebrow">市场部专属审核中心 · 动态入库控制台</p>
-      <h1>学术会议更新与审核入库</h1>
-      <p class="subtitle">独立会议库 (conference_updates.db) · 59个核心监控锚点 · 自动日程比对与每周动态同步</p>
+      <h1>
+        <span>学术会议审核与日程细化中心</span>
+        <span id="env-badge" class="env-status-pill env-offline" style="font-size:12px; font-weight:600; padding:2px 8px; border-radius:12px;">● 离线沙盒模式</span>
+      </h1>
+      <p>准入审核新发现会议排期，深度解析分论坛与讲者，实时跟踪细分学术议题升温暴涨趋势</p>
     </div>
-    <div style="display:flex; gap:10px; align-items:center;">
-      <a href="index.html#weekly" class="btn btn-outline">👀 查看已发布每周动态</a>
-      <a href="index.html#conferences" class="btn btn-outline">📅 进入会议库</a>
-      <button class="btn btn-primary" id="btn-deploy-online" onclick="deployToOnline()" style="background:#2563eb;color:#fff;border:none;box-shadow:0 2px 6px rgba(37,99,235,0.3);cursor:pointer;">🚀 一键同步发布到线上 (GitHub Pages)</button>
-    </div>
-  </div>
-
-  <!-- Environment & API Connection Banner -->
-  <div class="env-banner">
-    <div style="display:flex; align-items:center; gap:10px;">
-      <span id="env-badge" class="env-status-pill env-offline">检查后端连通性...</span>
-      <span id="env-desc" style="color:var(--muted)">正在检测本地 Python 认证与入库服务 (http://127.0.0.1:8768)...</span>
-    </div>
-    <div>
-      <button class="btn btn-outline" style="padding:4px 10px; font-size:12px;" onclick="checkConnection(true)">重新检测</button>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <a href="index.html#conferences" class="btn btn-outline" style="font-size:13px; padding:6px 12px;">📅 会议库</a>
+      <button class="btn btn-primary" id="btn-deploy-online" onclick="deployToOnline()" style="background:#2563eb;color:#fff;border:none;font-size:13px;padding:6px 14px;cursor:pointer;">🚀 同步发布</button>
     </div>
   </div>
 
-  <!-- Stats Grid -->
-  <div class="stats">
-    <div class="stat">
-      <b style="color: var(--amber);" id="stat-pending">0</b>
-      <span>待市场部审核核查</span>
+  <!-- Single-line High-efficiency KPI Strip -->
+  <div class="kpi-strip">
+    <div class="kpi-item">
+      <span>待审核:</span>
+      <b style="color:var(--amber);" id="stat-pending">0</b>
     </div>
-    <div class="stat">
-      <b style="color: var(--green);" id="stat-approved">0</b>
-      <span>已批准入库并发布</span>
+    <div class="kpi-item">
+      <span>已批准:</span>
+      <b style="color:var(--green);" id="stat-approved">0</b>
     </div>
-    <div class="stat">
-      <b style="color: var(--muted);" id="stat-rejected">0</b>
-      <span>完全重复去重 / 驳回</span>
+    <div class="kpi-item">
+      <span>已去重:</span>
+      <b style="color:var(--muted);" id="stat-rejected">0</b>
     </div>
-    <div class="stat">
-      <b style="color: var(--blue);" id="stat-anchors">59</b>
-      <span>学术监控锚点覆盖</span>
+    <div class="kpi-divider"></div>
+    <div class="kpi-item">
+      <span>🔥 暴涨议题:</span>
+      <b style="color:#dc2626;" id="radar-metric-burst">4 个</b>
+    </div>
+    <div class="kpi-item">
+      <span>↗️ 稳步升温:</span>
+      <b style="color:#059669;" id="radar-metric-rising">7 个</b>
+    </div>
+    <div class="kpi-item">
+      <span>🏛️ 专场跃升:</span>
+      <b style="color:#2563eb;" id="radar-metric-sessions">18 场</b>
+    </div>
+    <div class="kpi-item">
+      <span>👨‍⚕️ 领衔PI:</span>
+      <b style="color:#7c3aed;" id="radar-metric-pis">42 位</b>
     </div>
   </div>
 
-  
-  <!-- Trend Radar: Topic Heat & Burst Trend (📈 升温趋势雷达) -->
+  <!-- Streamlined Trend Radar Section -->
   <section class="trend-radar-panel" id="trend-radar-section">
     <div class="trend-radar-header">
       <div class="trend-radar-title-box">
         <h2>
-          <span>📈 细分学术议题升温暴涨趋势雷达 (Topic Burst Trend Radar)</span>
-          <span style="font-size:12px; background:#fef3c7; color:#92400e; border:1px solid #fde68a; padding:2px 8px; border-radius:12px; font-weight:600;">多因子量化评估模型 (MTI v2.1)</span>
+          <span>📈 细分议题升温暴涨雷达</span>
+          <span style="font-size:11px; font-weight:normal; color:#64748b;">(近期会议讨论度激增方向)</span>
         </h2>
-        <p>基于头部重点会议（CDS 2026、ADA 2026 等）最新解析日程，通过相对份额增速、专场跃升加权、头部PI下场密度与泊松突发检测，自动挖掘近期讨论度暴涨的核心议题与科研转化切入点。</p>
       </div>
-      <div style="display:flex; gap:10px; align-items:center;">
-        <button class="btn btn-outline" style="border-color:#3b82f6; color:#1d4ed8; background:white; font-size:13px;" onclick="openTrendStandardModal()">
-          ℹ️ 查看升温评估标准 (4维公式)
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button class="btn btn-outline" style="font-size:12px; padding:4px 8px; background:white; color:#2563eb; border-color:#bfdbfe;" onclick="openTrendStandardModal()">
+          ℹ️ 评估标准
         </button>
-        <button class="btn btn-outline" style="font-size:13px; background:white;" onclick="recalculateTrendRadar(true)">
-          🔄 重新校准趋势
+        <button class="btn btn-outline" style="font-size:12px; padding:4px 8px; background:white;" onclick="recalculateTrendRadar(true)">
+          🔄 重新校准
         </button>
-        <button class="btn btn-outline" style="font-size:13px; background:white;" id="btn-toggle-radar" onclick="toggleRadarVisibility()">
+        <button class="btn btn-outline" style="font-size:12px; padding:4px 8px; background:white;" id="btn-toggle-radar" onclick="toggleRadarVisibility()">
           收起雷达 🔼
         </button>
       </div>
     </div>
 
     <div id="radar-body">
-      <!-- 4 Core Metrics -->
-      <div class="trend-radar-metrics">
-        <div class="trend-metric-card" style="border-left:4px solid #ef4444;">
-          <span>🔥 突发暴涨议题 (Burst Topics)</span>
-          <strong id="radar-metric-burst">4 个议题</strong>
-          <small style="color:#ef4444;">相对份额增速 > 80% 且 Z-score > 2.0</small>
-        </div>
-        <div class="trend-metric-card" style="border-left:4px solid #10b981;">
-          <span>↗️ 稳步升温议题 (Rising Topics)</span>
-          <strong id="radar-metric-rising">7 个议题</strong>
-          <small style="color:#10b981;">近两届会议持续增量 30% ~ 80%</small>
-        </div>
-        <div class="trend-metric-card" style="border-left:4px solid #3b82f6;">
-          <span>🏛️ 专场跃升大会 (Session Escalations)</span>
-          <strong id="radar-metric-sessions">18 个独立专场</strong>
-          <small style="color:#3b82f6;">由口头发言升级为独立专题论坛/主旨报告</small>
-        </div>
-        <div class="trend-metric-card" style="border-left:4px solid #8b5cf6;">
-          <span>👨‍⚕️ 领衔学会主委/PI下场 (KOL Gravity)</span>
-          <strong id="radar-metric-pis">42 位领衔专家</strong>
-          <small style="color:#8b5cf6;">国家级主委、副主委领衔演讲</small>
-        </div>
-      </div>
-
-      <!-- Burst Topic Cards Grid -->
+      <!-- High-density Compact Burst Cards -->
       <div class="trend-grid" id="burst-topics-grid">
-        <!-- Rendered by JS -->
+        <!-- Injected by JS -->
       </div>
     </div>
   </section>
@@ -1718,9 +1848,13 @@ const STATIC_DEMO_QUEUE = [
 async function checkConnection(manual = false) {
   const badge = document.getElementById("env-badge");
   const desc = document.getElementById("env-desc");
-  badge.className = "env-status-pill env-offline";
-  badge.textContent = "检测中...";
-  desc.textContent = "正在连接 http://127.0.0.1:8768...";
+  if (badge) {
+    badge.className = "env-status-pill env-offline";
+    badge.textContent = "● 检测中...";
+  }
+  if (desc) {
+    desc.textContent = "正在连接 http://127.0.0.1:8768...";
+  }
 
   try {
     const res = await fetch(`${API_BASE}/api/auth/me`, {
@@ -1729,14 +1863,16 @@ async function checkConnection(manual = false) {
     if (res.ok) {
       isBackendConnected = true;
       const data = await res.json();
-      badge.className = "env-status-pill env-online";
-      badge.textContent = "🟢 本地后端已连通";
-      desc.textContent = `实时读写 conference_updates.db · 登录身份: ${data.user.name} (${data.user.role === 'market' ? '市场部权限' : '销售代表'})`;
-      document.getElementById("user-badge").textContent = `${data.user.name} (市场部)`;
+      if (badge) {
+        badge.className = "env-status-pill env-online";
+        badge.textContent = "🟢 在线模式";
+      }
+      if (desc) desc.textContent = `实时连通 · 登录身份: ${data.user.name}`;
+      const userBadge = document.getElementById("user-badge");
+      if (userBadge) userBadge.textContent = `${data.user.name} (市场部)`;
       return true;
     }
   } catch (e) {
-    // try login as market
     try {
       const loginRes = await fetch(`${API_BASE}/api/auth/login`, {
         method: "POST",
@@ -1748,19 +1884,26 @@ async function checkConnection(manual = false) {
         token = loginData.token;
         localStorage.setItem("auth_token", token);
         isBackendConnected = true;
-        badge.className = "env-status-pill env-online";
-        badge.textContent = "🟢 本地后端已连通";
-        desc.textContent = `实时读写 conference_updates.db · 登录身份: ${loginData.user.name} (市场部)`;
-        document.getElementById("user-badge").textContent = `${loginData.user.name} (市场部)`;
+        if (badge) {
+          badge.className = "env-status-pill env-online";
+          badge.textContent = "🟢 在线模式";
+        }
+        if (desc) desc.textContent = `实时连通 · 登录身份: ${loginData.user.name}`;
+        const userBadge = document.getElementById("user-badge");
+        if (userBadge) userBadge.textContent = `${loginData.user.name} (市场部)`;
         return true;
       }
     } catch (e2) {}
   }
 
   isBackendConnected = false;
-  badge.className = "env-status-pill env-offline";
-  badge.textContent = "🌐 静态演示/离线模式";
-  desc.textContent = "未检测到本地 8768 端口服务。当前以静态沙盒数据交互演示；本地启动 `python tools/auth_server.py` 后即可实时持久化写入数据库。";
+  if (badge) {
+    badge.className = "env-status-pill env-offline";
+    badge.textContent = "● 离线沙盒模式";
+  }
+  if (desc) {
+    desc.textContent = "静态沙盒运行模式";
+  }
   if (manual) {
     alert("当前处于静态预览模式。如果需要实时数据库写入，请在本地终端运行：\npython tools/auth_server.py");
   }
@@ -3112,36 +3255,23 @@ function simulateNewBatch() {
     grid.innerHTML = list.map(t => {
       const isBurst = t.burst_level === "burst";
       const badgeCls = isBurst ? "burst-badge" : "burst-badge rising";
-      const borderColor = isBurst ? "#fca5a5" : "#86efac";
-
-      const piTags = t.top_pis.map(p => 
-        `<span style="background:#f1f5f9; color:#1e293b; padding:2px 6px; border-radius:4px; font-weight:600; font-size:11px; margin-right:4px;">${p.name} (${p.inst})</span>`
-      ).join('');
+      const piNames = t.top_pis.map(p => p.name).join('、');
 
       return `
-        <div class="burst-card" style="border-top:3px solid ${borderColor};">
-          <div class="burst-card-top">
-            <span class="burst-card-board">${t.board_name}</span>
+        <div class="burst-card" title="${t.business_opp}">
+          <div class="burst-card-header">
+            <h3 class="burst-card-title" title="${t.topic_name}">${t.topic_name}</h3>
             <span class="${badgeCls}">${t.trend_badge}</span>
           </div>
-          <h3 class="burst-card-title">${t.topic_name}</h3>
-          
-          <div class="burst-stats-row">
-            <div>讨论报告：<b>${t.recent_reports_count} 场</b> <span style="color:#059669; font-weight:700;">(${t.delta_reports})</span></div>
-            <div>突发检验：<b>Z=${t.z_score}</b></div>
+          <div class="burst-card-info">
+            <span>报告 <b>${t.recent_reports_count}篇</b> <span style="color:#059669; font-weight:600;">(${t.delta_reports})</span></span>
+            <span>·</span>
+            <span>${t.board_name}</span>
+            <span>·</span>
+            <span title="${t.session_jump}">🏛️ 独立专场</span>
           </div>
-
-          <div style="font-size:12px; color:#475569; margin-bottom:6px;">
-            🏛️ <strong>专场跃升：</strong>${t.session_jump}
-          </div>
-
-          <div class="burst-pi-list">
-            <strong>👨‍⚕️ 领衔PI阵容：</strong>
-            <div style="margin-top:4px; display:flex; flex-wrap:wrap; gap:4px;">${piTags}</div>
-          </div>
-
-          <div class="burst-opp">
-            💼 <strong>临床科研转化商机：</strong>${t.business_opp}
+          <div class="burst-pi-line">
+            <strong>领衔:</strong> ${piNames}
           </div>
         </div>
       `;
