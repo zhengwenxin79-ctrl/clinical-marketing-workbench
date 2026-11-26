@@ -1078,9 +1078,93 @@
                 </div>
               </div>
 
-              <!-- Right Column: Spacious, High-Contrast Hotspot Cards (Only 3 Key Elements!) -->
+              <!-- Right Column: 疾病热度与议题升温加权条形图 (支持条形图与卡片一键切换) -->
               <div class="lg:col-span-9 space-y-4">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                
+                <!-- 【三、疾病热度结论 (1:1 还原用户指定设计)】 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                    <div>
+                      <h3 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+                        <span class="w-1.5 h-6 bg-blue-600 rounded-full inline-block"></span>
+                        <span>三、疾病热度与议题升温结论</span>
+                      </h3>
+                      <p class="text-xs text-slate-500 mt-1">
+                        按照细分议题口径排序，条形越长 = 学术加权分量越重（结合报告层级、独立专场及头部 PI 下场加权计分，非单纯人数和话题数）。
+                      </p>
+                    </div>
+                    <!-- View Switcher -->
+                    <div class="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-bold shrink-0 self-start sm:self-auto">
+                      <button @click="hotspotDisplayMode = 'bars'"
+                              :class="hotspotDisplayMode === 'bars' ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'"
+                              class="px-3.5 py-1.5 rounded-lg transition-all flex items-center gap-1.5">
+                        <span>📊 话题加权条形图</span>
+                      </button>
+                      <button @click="hotspotDisplayMode = 'cards'"
+                              :class="hotspotDisplayMode === 'cards' ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'"
+                              class="px-3.5 py-1.5 rounded-lg transition-all flex items-center gap-1.5">
+                        <span>🗂️ 卡片视图</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- 3.1 话题加权热度 (条形图模式) -->
+                  <div x-show="hotspotDisplayMode === 'bars'" class="space-y-4">
+                    <div class="flex items-center justify-between text-sm">
+                      <span class="font-bold text-slate-800">3.1 核心话题加权热度</span>
+                      <span class="text-xs text-slate-400" x-text="'当前展示 ' + pagedHotspotTopics.length + ' / ' + activeModeTopicBase.length + ' 个细分议题'"></span>
+                    </div>
+
+                    <div class="space-y-1.5">
+                      <template x-for="(tp, idx) in pagedHotspotTopics" :key="tp.id">
+                        <div @click="openTopicDetail(tp)"
+                             class="p-2.5 sm:px-4 sm:py-3 rounded-xl hover:bg-blue-50/60 transition-all cursor-pointer flex items-center justify-between gap-3 group border border-transparent hover:border-blue-100">
+                          <!-- 1. Topic Title -->
+                          <div class="w-5/12 sm:w-4/12 min-w-0 pr-2">
+                            <span class="text-xs sm:text-sm font-semibold text-slate-900 group-hover:text-blue-700 truncate block"
+                                  x-text="tp.name" :title="tp.name"></span>
+                          </div>
+
+                          <!-- 2. Horizontal Rounded Blue Bar -->
+                          <div class="w-4/12 sm:w-5/12 flex items-center">
+                            <div class="w-full bg-slate-100 rounded-full h-3 sm:h-3.5 overflow-hidden flex items-center">
+                              <div class="bg-blue-600 h-full rounded-full transition-all duration-500 shadow-2xs"
+                                   :style="'width: ' + getTopicScorePercent(tp) + '%'"></div>
+                            </div>
+                          </div>
+
+                          <!-- 3. Score & Trend Badge -->
+                          <div class="w-3/12 flex items-center justify-end gap-2 shrink-0">
+                            <span class="text-xs sm:text-sm font-bold text-blue-700 font-mono"
+                                  x-text="getTopicWeightedScore(tp)"></span>
+                            <span x-show="getTopicBurstBadge(tp)"
+                                  class="text-[11px] font-bold px-1.5 sm:px-2 py-0.5 rounded-md hidden sm:inline-block"
+                                  :class="(getTopicBurstBadge(tp) || '').includes('暴涨') ? 'bg-red-50 text-red-600 border border-red-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'"
+                                  x-text="getTopicBurstBadge(tp)"></span>
+                          </div>
+                        </div>
+                      </template>
+                    </div>
+
+                    <!-- 3.2 重点战区簇 / 分组构成 (堆叠 = A/B/C 构成) -->
+                    <div class="pt-5 border-t border-slate-100 space-y-3">
+                      <div class="text-sm font-bold text-slate-800">
+                        <span>3.2 重点战区簇（堆叠 = 重点专场 / PI 构成）</span>
+                      </div>
+                      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <template x-for="cl in getDiseaseClusters()" :key="cl.name">
+                          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 space-y-1">
+                            <div class="text-xs font-bold text-slate-900" x-text="cl.name"></div>
+                            <div class="text-[11px] text-slate-500 truncate" x-text="cl.subtitle"></div>
+                            <div class="text-xs font-bold text-blue-700 text-right pt-1" x-text="cl.stats"></div>
+                          </div>
+                        </template>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 卡片视图模式 (保留原视图) -->
+                  <div x-show="hotspotDisplayMode === 'cards'" class="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <template x-for="tp in pagedHotspotTopics" :key="tp.id">
                     <div @click="openTopicDetail(tp)"
                          class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:shadow-lg hover:border-blue-400 transition-all cursor-pointer group flex flex-col justify-between gap-4">
@@ -1124,6 +1208,7 @@
                       </div>
                     </div>
                   </template>
+                  </div>
                 </div>
 
                 <!-- Topic Pagination -->

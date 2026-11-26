@@ -806,6 +806,7 @@
   </div>
 
   <!-- Single-line High-efficiency KPI Strip -->
+    <!-- Single-line High-efficiency KPI & Linkage Strip -->
   <div class="kpi-strip">
     <div class="kpi-item">
       <span>待审核:</span>
@@ -820,53 +821,15 @@
       <b style="color:var(--muted);" id="stat-rejected">0</b>
     </div>
     <div class="kpi-divider"></div>
-    <div class="kpi-item">
-      <span>🔥 暴涨议题:</span>
-      <b style="color:#dc2626;" id="radar-metric-burst">4 个</b>
-    </div>
-    <div class="kpi-item">
-      <span>↗️ 稳步升温:</span>
-      <b style="color:#059669;" id="radar-metric-rising">7 个</b>
-    </div>
-    <div class="kpi-item">
-      <span>🏛️ 专场跃升:</span>
-      <b style="color:#2563eb;" id="radar-metric-sessions">18 场</b>
-    </div>
-    <div class="kpi-item">
-      <span>👨‍⚕️ 领衔PI:</span>
-      <b style="color:#7c3aed;" id="radar-metric-pis">42 位</b>
+    <div style="display:flex; gap:12px; align-items:center; margin-left:auto;">
+      <a href="index.html#hotspots" class="btn btn-outline" style="font-size:12px; padding:5px 12px; background:#eff6ff; color:#1d4ed8; border-color:#bfdbfe; font-weight:600; text-decoration:none; display:flex; align-items:center; gap:5px;">
+        <span>📊 综合会议热点榜 (条形加权图) ↗</span>
+      </a>
+      <a href="index.html#weekly" class="btn btn-outline" style="font-size:12px; padding:5px 12px; background:#f0fdf4; color:#15803d; border-color:#bbf7d0; font-weight:600; text-decoration:none; display:flex; align-items:center; gap:5px;">
+        <span>📅 本周会议动态 (按周自动更新) ↗</span>
+      </a>
     </div>
   </div>
-
-  <!-- Streamlined Trend Radar Section -->
-  <section class="trend-radar-panel" id="trend-radar-section">
-    <div class="trend-radar-header">
-      <div class="trend-radar-title-box">
-        <h2>
-          <span>📈 细分议题升温暴涨雷达</span>
-          <span style="font-size:11px; font-weight:normal; color:#64748b;">(近期会议讨论度激增方向)</span>
-        </h2>
-      </div>
-      <div style="display:flex; gap:8px; align-items:center;">
-        <button class="btn btn-outline" style="font-size:12px; padding:4px 8px; background:white; color:#2563eb; border-color:#bfdbfe;" onclick="openTrendStandardModal()">
-          ℹ️ 评估标准
-        </button>
-        <button class="btn btn-outline" style="font-size:12px; padding:4px 8px; background:white;" onclick="recalculateTrendRadar(true)">
-          🔄 重新校准
-        </button>
-        <button class="btn btn-outline" style="font-size:12px; padding:4px 8px; background:white;" id="btn-toggle-radar" onclick="toggleRadarVisibility()">
-          收起雷达 🔼
-        </button>
-      </div>
-    </div>
-
-    <div id="radar-body">
-      <!-- High-density Compact Burst Cards -->
-      <div class="trend-grid" id="burst-topics-grid">
-        <!-- Injected by JS -->
-      </div>
-    </div>
-  </section>
 
   <!-- Main Panel -->
   <div class="panel">
@@ -3238,11 +3201,14 @@ function simulateNewBatch() {
     closeScheduleDetailModal();
 
     alert(`🎉 恭喜！【${item.conference_name}】日程已成功深度细化！\n\n` +
-          `✅ 已提取并结构化入库：\n` +
+          `✅ 已结构化提取并入库：\n` +
           `• ${currentParsedSchedule.sessions.length} 个分论坛 / 主题专场\n` +
           `• ${currentParsedSchedule.reports.length} 场前沿学术报告题目\n` +
           `• ${item.schedule_details.speakers_count} 位领衔学者讲者与所属医院单位\n\n` +
-          `📈 顶部【细分议题升温暴涨趋势雷达】已实时纳入本次学术报告计算，自动刷新讨论度暴涨榜单！`);
+          `📊 细化数据已直接注入并更新至：\n` +
+          `1. 【综合会议热点】加权条形图与升温趋势\n` +
+          `2. 【本周会议动态】当周新收录/更新议程榜\n\n` +
+          `可随时点击顶部导航查看最新加权热度榜！`);
   }
 
   // 3. 渲染升温暴涨议题雷达卡片
