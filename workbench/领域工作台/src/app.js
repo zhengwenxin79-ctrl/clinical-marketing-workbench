@@ -2618,16 +2618,7 @@ function formatPIEntry(expert, rating, aiCand) {
         abstract: '基于 680 例前瞻性认知障碍队列外周血浆 cfRNA 测序，鉴定出脑源性神经元与胶质细胞损伤转录本特征，在临床症状出现前 3-5 年实现 AD 早期识别（AUC 0.91），优于传统单一蛋白标志物。',
 
         authors: '宣武医院 / 国际 AD 液体活检联盟', pmid: '40311205', heat: 'IF 58.7 · cfRNA 临床转化', isReal: false,
-        trialOpportunity: {
-          isOpportunity: true,
-          drugTarget: '脑源性神经退行小分子修复剂 / 抗Aβ单抗伴随监测',
-          stageTag: '人源大队列已验证',
-          stageDesc: '680例多中心前瞻队列已证实早期敏感性，正协同神经内科发起无创伴随评价 IIT',
-          indication: '阿尔茨海默病 (AD) 超早期临床前筛查与疾病修饰疗法疗效追踪',
-          trialType: '前瞻性多中心真实世界观察性与干预性 IIT 队列',
-          serviceCapability: '吉因加微量血浆外周血 cfRNA 神经特异性转录组测序平台',
-          targetPI: '首都医科大学宣武医院认知障碍中心 · 华山医院神经内科团队'
-        },
+        
 
         productTags: ['cfRNA / 外泌体'], appType: '临床转化应用', stage: '早筛转化应用',
 
@@ -2646,6 +2637,17 @@ function formatPIEntry(expert, rating, aiCand) {
         domain: '糖尿病与代谢', typeLabel: 'cfRNA / 外泌体队列',
 
         topicName: '糖尿病肾病(DKD)外泌体与 cfRNA 标志物',
+
+        trialOpportunity: {
+          isOpportunity: true,
+          drugTarget: '达格列净 / 非奈利酮 (Finerenone) 联合肾小管保护新药',
+          stageTag: '早期终点IIT冲刺期',
+          stageDesc: '已在512例随访队列验证提前18个月预警肾小管-微血管早期损伤，头部三甲正筹划发起前瞻性干预伴随IIT',
+          indication: '糖尿病肾病 (DKD) 早期肾小管-足细胞联合保护与纤维化预警',
+          trialType: '前瞻性多中心随机双盲干预/伴随诊断 IIT 临床试验',
+          serviceCapability: '吉因加微量尿液/血浆外泌体 RNA 测序 + 4D 靶向质谱代谢 Panel',
+          targetPI: '上海交通大学医学院附属瑞金医院 (王卫庆教授团队) · 四川大学华西医院 (童南伟教授团队)'
+        },
 
         abstract: '在 512 例 2 型糖尿病随访队列中利用血浆游离 cfRNA 与尿液外泌体 RNA 联合建库，精准捕捉肾小管上皮与足细胞早期损伤信号，比尿微量白蛋白异常提前 18 个月预警 DKD 进展。',
 
@@ -5971,26 +5973,23 @@ function formatPIEntry(expert, rating, aiCand) {
 
 
 
+        get trialOpportunityPapersCount() {
+      return this.literatureList.filter(l => l.trialOpportunity && l.trialOpportunity.isOpportunity).length;
+    },
+
     get filteredLiterature() {
-
       const q = this.searchQuery.trim().toLowerCase();
-
       return this.literatureList.filter(l => {
-
-        const matchDomain = this.selectedDomain === '全部' || l.domain === this.selectedDomain;
-
+        const isTrialFilter = this.litSourceFilter === 'trial_opportunity';
+        const matchDomain = isTrialFilter || this.selectedDomain === '全部' || l.domain === this.selectedDomain;
         const matchSource = this.litSourceFilter === 'all'
-
           || (this.litSourceFilter === 'real' && l.isReal)
-
-          || (this.litSourceFilter === 'weekly' && l.isWeekly);
-
-        const matchSearch = !q || [l.title, l.abstract, l.journal, l.authors, l.topicName].join(' ').toLowerCase().includes(q);
-
+          || (this.litSourceFilter === 'weekly' && l.isWeekly)
+          || (isTrialFilter && l.trialOpportunity && l.trialOpportunity.isOpportunity);
+        const targetText = l.trialOpportunity ? `${l.trialOpportunity.drugTarget} ${l.trialOpportunity.indication} ${l.trialOpportunity.targetPI}` : '';
+        const matchSearch = !q || [l.title, l.abstract, l.journal, l.authors, l.topicName, targetText].join(' ').toLowerCase().includes(q);
         return matchDomain && matchSource && matchSearch;
-
       });
-
     },
 
 
