@@ -1,7 +1,5 @@
 'use strict';
 
-
-
 window.workbenchApp = function () {
 
   // 1. Load Embedded Real Snapshot Data (#data)
@@ -26,8 +24,6 @@ window.workbenchApp = function () {
 
   window.DomainWorkbench = { data: D };
 
-
-
   // 2. Six Standard Disease Domains
 
   const DOMAINS = [
@@ -46,13 +42,9 @@ window.workbenchApp = function () {
 
   ];
 
-
-
   const DOMAIN_ID_TO_NAME = Object.fromEntries(DOMAINS.map(d => [d.id, d.name]));
 
   const DOMAIN_NAME_TO_COLOR = Object.fromEntries(DOMAINS.map(d => [d.name, d.color]));
-
-
 
   function getDomainName(fieldId, fallbackTitle = '') {
 
@@ -74,8 +66,6 @@ window.workbenchApp = function () {
 
   }
 
-
-
   function getTierBadgeText(code) {
 
     const map = {
@@ -93,8 +83,6 @@ window.workbenchApp = function () {
     return map[code] || '⭐ C级 · 常规关注';
 
   }
-
-
 
   // 3. Build Lookup Maps from Real Database
 
@@ -114,8 +102,6 @@ window.workbenchApp = function () {
 
   const capMap = new Map(((D.sales && D.sales.capabilities) || []).map(c => [c.id, c]));
 
-
-
   const aiCandidates = (window.PIRecommendations && D.topics && D.experts)
 
     ? window.PIRecommendations.build(D)
@@ -123,8 +109,6 @@ window.workbenchApp = function () {
     : [];
 
   const aiMap = new Map(aiCandidates.map(c => [c.person.key, c]));
-
-
 
   function readStore(key, fallback) {
 
@@ -152,8 +136,6 @@ window.workbenchApp = function () {
 
   }
 
-
-
   // 4. Standard 4D Ratings & PI Formatter & JIT Synthesis Engine (clinical-research-v3 V3.2)
 
   const defaultDims = [
@@ -167,8 +149,6 @@ window.workbenchApp = function () {
     { name: '平台资源禀赋',   maximum: 20, score: null, basis: '待补充实验室及平台可调配条件核验；缺证不填0。' }
 
   ];
-
-
 
 function formatPIEntry(expert, rating, aiCand) {
 
@@ -185,8 +165,6 @@ function formatPIEntry(expert, rating, aiCand) {
         ? expert.institution_source
 
         : (expert && expert.role_basis ? expert.role_basis.split(/[；，,]/)[0] : '国内重点临床医学院/三甲医院');
-
-
 
     const totalScore = (rating && Number.isFinite(rating.total_score)) ? rating.total_score : null;
 
@@ -212,8 +190,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     const hasPartialRating = totalScore === null && scoredDims.length > 0;
 
-
-
     let scoreBadge = '待四维评级';
 
     let dimSummary = '';
@@ -236,8 +212,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     }
 
-
-
     const capLabels = (aiCand ? aiCand.capability_ids : []).map(cid => {
 
       const c = capMap.get(cid);
@@ -245,8 +219,6 @@ function formatPIEntry(expert, rating, aiCand) {
       return c ? `${cid} ${c.name.split('：')[0]}` : cid;
 
     });
-
-
 
     const talks = ((expert && expert.report_ids) || []).map(rid => reportMap.get(rid)).filter(Boolean).slice(0, 6).map(r => ({
 
@@ -268,8 +240,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     }));
 
-
-
     const topicNames = ((expert && expert.topic_ids) || []).map(tid => topicMap.get(tid)?.name).filter(Boolean);
 
     const researchText = (aiCand && aiCand.primary && aiCand.primary.report)
@@ -277,8 +247,6 @@ function formatPIEntry(expert, rating, aiCand) {
       ? `${aiCand.primary.topic.name}（讲题：${aiCand.primary.report.title}）`
 
       : (talks[0] ? `讲题：${talks[0].title}` : (topicNames.join('；') || (rating && dims[0]?.basis) || (expert && expert.role_scope) || '糖尿病与代谢多组学临床研究'));
-
-
 
     const cutInText = (aiCand && aiCand.review && aiCand.review.collaboration_cut_in)
 
@@ -293,8 +261,6 @@ function formatPIEntry(expert, rating, aiCand) {
           ? `结合专家【${dims[0].basis}】切入，推荐匹配吉因加临床队列多组学验证(T10)与转录组/单细胞测序(T03)。`
 
           : '建议围绕专家近期会议报告与临床队列样本条件，沟通多组学标志物发现与验证合作。';
-
-
 
     const confsAttended = (talks && talks.length)
 
@@ -452,8 +418,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
   }
 
-
-
   // JIT Just-In-Time PI Profile Synthesizer (for conference speakers, intelligence leads, or direct search)
 
   function synthesizePIFromClues({ name, hospital, topic, conf, cutIn, role, scoreLabel, intel, piId }) {
@@ -467,8 +431,6 @@ function formatPIEntry(expert, rating, aiCand) {
     const confName = conf || '专科学术年会';
 
     const fullText = `${cleanName} ${cleanHospital} ${mainTopic} ${intel ? intel.content : ''}`.toLowerCase();
-
-
 
     // 智能推断科室
 
@@ -484,8 +446,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     else if (/脑|神经|卒中|帕金森/.test(fullText)) dept = '神经内科';
 
-
-
     // 智能推断吉因加技术能力匹配
 
     const caps = [];
@@ -498,15 +458,11 @@ function formatPIEntry(expert, rating, aiCand) {
 
     if (/队列|验证|t10|多中心/.test(fullText) || caps.length === 0) caps.push('T10 临床队列多组学验证');
 
-
-
     const defaultCut = cutIn || (intel
 
       ? `一线情报提示：${intel.content.slice(0, 52)}...，建议重点推介吉因加${caps[0] || 'T10临床队列'}方案。`
 
       : `结合专家在【${mainTopic.slice(0, 32)}】的研究方向，推介吉因加${caps.join('与')}技术服务，协助申报科研专项。`);
-
-
 
     // 评分解析
 
@@ -527,8 +483,6 @@ function formatPIEntry(expert, rating, aiCand) {
     }
 
     const scoreBadge = scoreLabel || (totalScore ? `${totalScore}分 · ${grade || 'B'}级 (快速画像)` : '动态快速画像 · 待四维复核');
-
-
 
     return {
 
@@ -634,15 +588,11 @@ function formatPIEntry(expert, rating, aiCand) {
 
   }
 
-
-
   function buildPIList() {
 
     const pis = [];
 
     const addedKeys = new Set();
-
-
 
     const sortedRatings = [...((D.pi_ratings && D.pi_ratings.ratings) || [])].sort((a, b) => {
 
@@ -666,8 +616,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     }
 
-
-
     for (const c of aiCandidates) {
 
       if (!addedKeys.has(c.person.key)) {
@@ -679,8 +627,6 @@ function formatPIEntry(expert, rating, aiCand) {
       }
 
     }
-
-
 
     const specialtyPIs = [
 
@@ -1048,8 +994,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     ];
 
-
-
     for (const sp of specialtyPIs) {
 
       pis.push(sp);
@@ -1057,8 +1001,6 @@ function formatPIEntry(expert, rating, aiCand) {
       if (sp.id) addedKeys.add(sp.id);
 
     }
-
-
 
     const knownExperts = (D.experts || []).filter(e => e.tier_code && e.tier_code !== 'undetermined' && !addedKeys.has(e.key));
 
@@ -1070,13 +1012,9 @@ function formatPIEntry(expert, rating, aiCand) {
 
     }
 
-
-
     return pis;
 
   }
-
-
 
   // 5. Build Conference Hotspots Topics (66 Real Diabetes Topics + Specialty Conference Topics, with Academic Leaders!)
 
@@ -1084,13 +1022,9 @@ function formatPIEntry(expert, rating, aiCand) {
 
     const topicsList = [];
 
-
-
     // A. All 66 real topics from D.topics (sorted by report count desc)
 
     const realTopics = [...(D.topics || [])].sort((a, b) => (b.report_ids?.length || 0) - (a.report_ids?.length || 0));
-
-
 
     for (const t of realTopics) {
 
@@ -1102,8 +1036,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
       if (reports.length === 0 && (t.paper_ids || []).length === 0) continue;
 
-
-
       const confCounts = {};
 
       for (const r of reports) {
@@ -1113,8 +1045,6 @@ function formatPIEntry(expert, rating, aiCand) {
       }
 
       const confLabels = Object.entries(confCounts).map(([cid, cnt]) => `${cid}(${cnt}条)`).join(' · ') || '主池文献补充议题';
-
-
 
       // Extract Academic Leaders discussing this topic
 
@@ -1172,13 +1102,9 @@ function formatPIEntry(expert, rating, aiCand) {
 
       }
 
-
-
       const leaders = [...leaderMap.values()].sort((a, b) => b.priorityWeight - a.priorityWeight).slice(0, 10);
 
       const bms = (t.biomarker_ids || []).map(bid => biomarkerMap.get(bid)?.name).filter(Boolean);
-
-
 
       topicsList.push({
 
@@ -1233,8 +1159,6 @@ function formatPIEntry(expert, rating, aiCand) {
       });
 
     }
-
-
 
     // B. Add Curated Specialty Conference Hotspot Topics for the other 5 Domains
 
@@ -1476,13 +1400,9 @@ function formatPIEntry(expert, rating, aiCand) {
 
     ];
 
-
-
     return [...specialtyTopics, ...topicsList];
 
   }
-
-
 
   // 6. Gold-Standard Conference Items (With Real Source Links, Schedule URLs, Venues, Contacts & Two-Stage Scrape State from 06_官方评级金标准参考_20261123周度.csv)
 
@@ -2310,15 +2230,11 @@ function formatPIEntry(expert, rating, aiCand) {
 
   ];
 
-
-
   function buildConferencesAndQueue(piList) {
 
     const library = [];
 
     const audit = [];
-
-
 
     for (const item of GOLD_CONFERENCE_ITEMS) {
 
@@ -2341,8 +2257,6 @@ function formatPIEntry(expert, rating, aiCand) {
           ? [{ label: '🌐 官方会议链接', url: item.official_url, type: 'official' }]
 
           : []);
-
-
 
       if (item.review_status === 'approved') {
 
@@ -2468,13 +2382,9 @@ function formatPIEntry(expert, rating, aiCand) {
 
     }
 
-
-
     return { library, audit };
 
   }
-
-
 
   // 7. Build Literature List & Literature Hotspot Topics (Comprehensive vs Weekly)
 
@@ -2483,8 +2393,6 @@ function formatPIEntry(expert, rating, aiCand) {
     const list = [];
 
     const primaryPapers = (D.papers || []).filter(p => p.primary_counted);
-
-
 
     primaryPapers.forEach((p, idx) => {
 
@@ -2533,8 +2441,6 @@ function formatPIEntry(expert, rating, aiCand) {
       });
 
     });
-
-
 
     const specialtyPapers = [
 
@@ -2602,7 +2508,6 @@ function formatPIEntry(expert, rating, aiCand) {
         }
       },
 
-
       {
 
         id: 'PROD-CFRNA-01',
@@ -2618,7 +2523,6 @@ function formatPIEntry(expert, rating, aiCand) {
         abstract: '基于 680 例前瞻性认知障碍队列外周血浆 cfRNA 测序，鉴定出脑源性神经元与胶质细胞损伤转录本特征，在临床症状出现前 3-5 年实现 AD 早期识别（AUC 0.91），优于传统单一蛋白标志物。',
 
         authors: '宣武医院 / 国际 AD 液体活检联盟', pmid: '40311205', heat: 'IF 58.7 · cfRNA 临床转化', isReal: false,
-        
 
         productTags: ['cfRNA / 外泌体'], appType: '临床转化应用', stage: '早筛转化应用',
 
@@ -2793,8 +2697,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     ];
 
-
-
     function enrichWithProductMeta(item) {
 
       const text = `${item.title || ''} ${item.abstract || ''} ${item.topicName || ''} ${item.typeLabel || ''}`.toLowerCase();
@@ -2853,19 +2755,13 @@ function formatPIEntry(expert, rating, aiCand) {
 
     }
 
-
-
     return [...specialtyPapers, ...list].map(enrichWithProductMeta);
 
   }
 
-
-
   function buildLiteratureTopics(litList) {
 
     const litTopics = [];
-
-
 
     // A. Real Diabetes Literature Topics from D.topics (topics with paper_ids or supporting_paper_ids)
 
@@ -2874,8 +2770,6 @@ function formatPIEntry(expert, rating, aiCand) {
       .filter(t => (t.paper_ids && t.paper_ids.length > 0) || (t.supporting_paper_ids && t.supporting_paper_ids.length > 0))
 
       .sort((a, b) => ((b.paper_ids?.length || 0) * 3 + (b.supporting_paper_ids?.length || 0)) - ((a.paper_ids?.length || 0) * 3 + (a.supporting_paper_ids?.length || 0)));
-
-
 
     paperTopics.forEach((t, idx) => {
 
@@ -2890,8 +2784,6 @@ function formatPIEntry(expert, rating, aiCand) {
       const allPapersForTopic = [...primaryObjs, ...supportObjs];
 
       if (allPapersForTopic.length === 0) return;
-
-
 
       const journalCounts = {};
 
@@ -2910,8 +2802,6 @@ function formatPIEntry(expert, rating, aiCand) {
         .map(([j, c]) => `${j}(${c}篇)`)
 
         .join(' · ');
-
-
 
       // Extract Author Leaders / Teams publishing on this topic
 
@@ -2991,13 +2881,9 @@ function formatPIEntry(expert, rating, aiCand) {
 
       }
 
-
-
       const bms = (t.biomarker_ids || []).map(bid => biomarkerMap.get(bid)?.name).filter(Boolean);
 
       const isWeeklyTopic = idx < 12;
-
-
 
       litTopics.push({
 
@@ -3034,8 +2920,6 @@ function formatPIEntry(expert, rating, aiCand) {
       });
 
     });
-
-
 
     // B. Specialty Literature Hotspot Topics across the other 5 domains (Weekly Updated)
 
@@ -3225,13 +3109,9 @@ function formatPIEntry(expert, rating, aiCand) {
 
     ];
 
-
-
     return [...specLitTopics, ...litTopics];
 
   }
-
-
 
   // 8. Pipelines
 
@@ -3322,8 +3202,6 @@ function formatPIEntry(expert, rating, aiCand) {
     }
 
   ];
-
-
 
     const DEFAULT_BATTLE_CARDS = [
 
@@ -3605,9 +3483,18 @@ function formatPIEntry(expert, rating, aiCand) {
 
   ];
 
-
-
+  const cachedSynthesizedPIs = readStore('clinical-workbench:synthesized-pis:v1', []);
   const initialPIs = buildPIList();
+  if (cachedSynthesizedPIs && cachedSynthesizedPIs.length) {
+    const existingIds = new Set(initialPIs.map(p => p.id || p.name));
+    for (const cp of cachedSynthesizedPIs) {
+      if (!existingIds.has(cp.id) && !existingIds.has(cp.name)) {
+        initialPIs.unshift(cp);
+        existingIds.add(cp.id);
+        existingIds.add(cp.name);
+      }
+    }
+  }
 
   const initialConfData = buildConferencesAndQueue(initialPIs);
 
@@ -3616,8 +3503,6 @@ function formatPIEntry(expert, rating, aiCand) {
   const initialLiterature = buildLiteratureList();
 
   const initialLiteratureTopics = buildLiteratureTopics(initialLiterature);
-
-
 
   const salesPeopleList = ((D.sales && D.sales.salespeople) || [
 
@@ -3637,49 +3522,112 @@ function formatPIEntry(expert, rating, aiCand) {
 
   }));
 
-
-
-  const defaultVisitReports = [
-
+    const defaultVisitReports = [
     {
-
-      id: 'vr1',
-
+      id: 'vr_ge_03',
       repName: '张敏 (华东大区)',
-
-      date: '2026-11-23',
-
-      piName: '王卫庆',
-
-      qualityTag: '四维评分 82分·B级 · 瑞金医院',
-
-      content: '围绕 CDS 2026 大会报告沟通了瑞金内分泌代谢队列的多组学检测需求，王教授团队对大规模临床样本的转录组与血浆蛋白质组验证(T10/T14)表示明确兴趣。',
-
-      nextStep: '下周二前协同吉因加医学技术支持提交《代谢队列多组学联合验证技术方案》'
-
+      date: '2026-11-26',
+      piName: '葛均波',
+      hospital: '复旦大学附属中山医院',
+      stageLabel: '第3次 · 院内深访 / 技术交流',
+      qualityTag: '四维评分 91分·A级 · 中山医院',
+      ongoingProject: '国家自然科学基金重大专项 (泛血管多模态衰老多组学研究)',
+      cohort: '已前瞻性冻存 600 例动脉粥样硬化伴斑块破裂血浆配对标本',
+      content: '与心内科课题组骨干及样本库主管深入对接。核实样本冻存质量良好，已敲定下周三由吉因加医学经理进院进行《微量血浆 cfRNA 测序与靶向质谱联合方案》闭门试讲。',
+      nextStep: '下周三前输出定制化技术交流 PPT 及 50 例预实验建库测序报价单'
     },
-
     {
-
-      id: 'vr2',
-
+      id: 'vr_ge_02',
       repName: '张敏 (华东大区)',
-
+      date: '2026-11-20',
+      piName: '葛均波',
+      hospital: '复旦大学附属中山医院',
+      stageLabel: '第2次 · 科室初访 / 课题摸底',
+      qualityTag: '四维评分 91分·A级 · 中山医院',
+      ongoingProject: '泛血管疾病大队列研究',
+      cohort: '在库血浆样本约 600 例',
+      content: '在中山医院心内科病房与骨干副主任沟通，确认团队正在筹备启动多组学外送盲筛，对常规基因检测不感冒，对转录组动态追踪与无创斑块评估高度关注。',
+      nextStep: '调阅吉因加泛血管 cfRNA 最新 Nature Medicine 级参考文献并寄送打印本'
+    },
+    {
+      id: 'vr_ge_01',
+      repName: '张敏 (华东大区)',
+      date: '2026-11-15',
+      piName: '葛均波',
+      hospital: '复旦大学附属中山医院',
+      stageLabel: '第1次 · 大会现场破冰',
+      qualityTag: '四维评分 91分·A级 · 中山医院',
+      ongoingProject: '泛血管医学学科交叉转化',
+      cohort: '大队列建设中',
+      content: '在第五届泛血管医学大会(PMC)报告厅门外蹲点成功，向葛院士递送吉因加彩页，简要沟通微量外周血多组学平台。葛院士表示“关注前瞻队列无创液体活检，让学生联系对接”。',
+      nextStep: '跟进科室秘书，预约院内初次拜访时间'
+    },
+    {
+      id: 'vr_ji_02',
+      repName: '李娜 (华北大区)',
+      date: '2026-11-25',
+      piName: '吉训明',
+      hospital: '首都医科大学宣武医院',
+      stageLabel: '第2次 · 院内摸底',
+      qualityTag: '四维评分 88分·B级 · 宣武医院',
+      ongoingProject: '脑卒中百万减残国家重大工程 / 缺血耐受多中心队列',
+      cohort: '宣武医院认知与脑血管病前瞻队列 450 例',
+      content: '拜访宣武医院神经疾病国家医学中心实验室，与团队骨干交流。团队关注超早期卒中复发预警分子 Panel，对吉因加外泌体 RNA + 神经特异性标记物非常认可。',
+      nextStep: '出具脑卒中外泌体转录组预实验方案'
+    },
+    {
+      id: 'vr_ji_01',
+      repName: '李娜 (华北大区)',
+      date: '2026-11-18',
+      piName: '吉训明',
+      hospital: '首都医科大学宣武医院',
+      stageLabel: '第1次 · 会场破冰',
+      qualityTag: '四维评分 88分·B级 · 宣武医院',
+      ongoingProject: '脑卒中临床多中心队列',
+      cohort: '核实中',
+      content: '在脑卒中大会主会场外围建立联系，吉院士肯定了液体活检在急重症神经监护中的潜在价值，指示团队与企业联合攻关。',
+      nextStep: '落实宣武医院院内科室拜访'
+    },
+    {
+      id: 'vr1',
+      repName: '张敏 (华东大区)',
+      date: '2026-11-23',
+      piName: '王卫庆',
+      hospital: '上海交通大学医学院附属瑞金医院',
+      stageLabel: '第2次 · 院内深度沟通',
+      qualityTag: '四维评分 82分·B级 · 瑞金医院',
+      ongoingProject: '国家代谢性疾病临床医学研究中心多组学队列',
+      cohort: '瑞金糖尿病随访队列 512 例外周血与尿液',
+      content: '围绕 CDS 2026 大会报告沟通了瑞金内分泌代谢队列的多组学检测需求，王教授团队对大规模临床样本的转录组与血浆蛋白质组验证(T10/T14)表示明确兴趣。',
+      nextStep: '下周二前协同吉因加医学技术支持提交《代谢队列多组学联合验证技术方案》'
+    },
+    {
+      id: 'vr1_old',
+      repName: '张敏 (华东大区)',
+      date: '2026-11-16',
+      piName: '王卫庆',
+      hospital: '上海交通大学医学院附属瑞金医院',
+      stageLabel: '第1次 · 会议破冰',
+      qualityTag: '四维评分 82分·B级 · 瑞金医院',
+      ongoingProject: '代谢性疾病精准分型',
+      cohort: '500+ 例随访标本',
+      content: '在 CDS 2026 会场围绕 DKD 早期器官损伤标志物简短交谈，约定院内深入沟通。',
+      nextStep: '准备代谢队列方案'
+    },
+    {
+      id: 'vr2',
+      repName: '张敏 (华东大区)',
       date: '2026-11-22',
-
       piName: '黄斌',
-
+      hospital: '中国科学技术大学附属第一医院（安徽省立医院）',
+      stageLabel: '第1次 · 会前拜访',
       qualityTag: '四维评分 62分·C级 · 安徽省立医院',
-
+      ongoingProject: '省自然青年基金课题',
+      cohort: '320 例配对标本',
       content: '针对 CDS 2026 口头报告 OR_003（DKD早期损伤与转录组验证）进行了会前拜访，核实其省自然青年基金课题手头已有 320 例具备完整随访的 DKD 尿液与血浆配对标本。',
-
       nextStep: '已将标本可用性回传至【客户画像校准】，准备寄送尿液外泌体建库质控SOP'
-
     }
-
   ];
-
-
 
   const defaultIntelList = [
 
@@ -3721,8 +3669,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
   ];
 
-
-
   return {
 
     dbStats: {
@@ -3741,13 +3687,9 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     currentView: 'home',      // 'home' | 'workspace'
 
     activeModule: 'hotspots', // 'hotspots' | 'map' | 'tasks' | 'closedloop'
-
-
 
     hotspotTab: 'academic',   // 'academic' | 'literature' | 'pipeline' | 'fund'
 
@@ -3756,8 +3698,6 @@ function formatPIEntry(expert, rating, aiCand) {
     scheduleSubTab: 'published', // 'published' (已发布日程) | 'unpublished' (未发布日程)
 
     showAnchorsPanel: false,
-
-
 
     // Comprehensive vs Weekly Conference Hotspots state
 
@@ -3773,8 +3713,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     weeklyReportFormat: 'talks',
 
-
-
     hotspotScope: 'all',      // 'all' | 'domestic' | 'intl'
 
     selectedBoard: '全部',
@@ -3783,19 +3721,13 @@ function formatPIEntry(expert, rating, aiCand) {
 
     topicPageSize: 10,
 
-
-
     taskTab: 'conferences',
 
     loopTab: 'reports',
 
-
-
     selectedDomain: '全部',
 
     confTierFilter: 'all',
-
-
 
     // Literature Hotspots (Comprehensive vs Weekly) & Library state
 
@@ -3811,15 +3743,11 @@ function formatPIEntry(expert, rating, aiCand) {
 
     litTopicPageSize: 10,
 
-
-
     litSourceFilter: 'all',
 
     litPage: 1,
 
     litPageSize: 12,
-
-
 
     mapDomain: '全部',
 
@@ -3829,17 +3757,11 @@ function formatPIEntry(expert, rating, aiCand) {
 
     piPageSize: 15,
 
-
-
     searchQuery: '',
-
-
 
     domains: DOMAINS,
 
     salespeople: salesPeopleList,
-
-
 
     conferences: readStore('clinical-workbench:conferences:v1', initialConfData.library),
 
@@ -3867,15 +3789,9 @@ function formatPIEntry(expert, rating, aiCand) {
 
     showTaskDetailModal: false,
 
-
-
-    
-
     // === 用户指定的【三、疾病热度与议题加权条形图】相关计算属性与方法 ===
 
     hotspotDisplayMode: 'bars', // 默认优先采用高信息密度横向条形柱状图
-
-
 
     getTopicWeightedScore(tp) {
 
@@ -3929,8 +3845,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     getTopicScorePercent(tp) {
 
       const score = parseFloat(this.getTopicWeightedScore(tp)) || 0;
@@ -3938,8 +3852,6 @@ function formatPIEntry(expert, rating, aiCand) {
       return Math.min(100, Math.max(6, Math.round((score / 50.0) * 100)));
 
     },
-
-
 
     getTopicBurstBadge(tp) {
 
@@ -3966,8 +3878,6 @@ function formatPIEntry(expert, rating, aiCand) {
       return badges[tp.id] || (parseFloat(this.getTopicWeightedScore(tp)) > 20 ? '+35% ↗ 升温' : null);
 
     },
-
-
 
     getDiseaseClusters() {
 
@@ -4006,8 +3916,6 @@ function formatPIEntry(expert, rating, aiCand) {
       ];
 
     },
-
-
 
     init() {
 
@@ -4053,8 +3961,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     toasts: [],
 
     showToast(message, type = 'info') {
@@ -4071,23 +3977,17 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     getDomainColor(domainName) {
 
       return DOMAIN_NAME_TO_COLOR[domainName] || '#2563eb';
 
     },
 
-
-
     getTierBadge(code) {
 
       return getTierBadgeText(code);
 
     },
-
-
 
     openModule(moduleName, subTab = null, mode = null) {
 
@@ -4115,8 +4015,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     goHome() {
 
       this.currentView = 'home';
@@ -4131,23 +4029,17 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     get pendingScrapeCount() {
 
       return this.conferences.filter(c => c.schedulePublished && (c.topicScrapeStatus === 'pending' || (c.topicScrapeStatus === 'done' && c.piScrapeStatus === 'pending'))).length;
 
     },
 
-
-
     get weekRangeLabel() {
 
       return `${this.weekStart} — ${this.weekEnd}`;
 
     },
-
-
 
     shiftWeek(deltaWeeks) {
 
@@ -4169,8 +4061,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     resetCurrentWeek() {
 
       this.weekStart = '2026-11-23';
@@ -4182,8 +4072,6 @@ function formatPIEntry(expert, rating, aiCand) {
       this.topicPage = 1;
 
     },
-
-
 
     get weeklyOccurringConferences() {
 
@@ -4203,8 +4091,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     get weeklyUpdatedConferences() {
 
       return this.conferences.filter(c => {
@@ -4219,8 +4105,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     get weeklyActiveConferences() {
 
       return this.weeklySubTab === 'occurring'
@@ -4230,8 +4114,6 @@ function formatPIEntry(expert, rating, aiCand) {
         : this.weeklyUpdatedConferences;
 
     },
-
-
 
     get weeklyHotspotTopics() {
 
@@ -4249,13 +4131,9 @@ function formatPIEntry(expert, rating, aiCand) {
 
       if (activeIds.size === 0) return [];
 
-
-
       const formatRatio = this.weeklyReportFormat === 'posters' ? 0.35 : (this.weeklyReportFormat === 'all' ? 1.15 : 1);
 
       const list = [];
-
-
 
       for (const tp of this.hotspotTopics) {
 
@@ -4264,8 +4142,6 @@ function formatPIEntry(expert, rating, aiCand) {
         const matchedEntries = Object.entries(counts).filter(([cid]) => activeIds.has(cid));
 
         if (matchedEntries.length === 0) continue;
-
-
 
         const rawSum = matchedEntries.reduce((acc, [, cnt]) => acc + cnt, 0);
 
@@ -4285,8 +4161,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
           .join(' · ');
 
-
-
         list.push({
 
           ...tp,
@@ -4299,21 +4173,15 @@ function formatPIEntry(expert, rating, aiCand) {
 
       }
 
-
-
       return list.sort((a, b) => (b.weeklyReportCount || 0) - (a.weeklyReportCount || 0));
 
     },
-
-
 
     get activeModeTopicBase() {
 
       return this.hotspotViewMode === 'weekly' ? this.weeklyHotspotTopics : this.hotspotTopics;
 
     },
-
-
 
     getDomainCount(domainName) {
 
@@ -4345,8 +4213,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     getDomainPercentage(domainName) {
 
       const total = this.getDomainCount('全部');
@@ -4358,8 +4224,6 @@ function formatPIEntry(expert, rating, aiCand) {
       return Math.round((count / total) * 100);
 
     },
-
-
 
     // STAGE 1 Action: Approve Audit Conference -> Enters Selected Domain & Splits into Published vs Unpublished Schedule
 
@@ -4376,8 +4240,6 @@ function formatPIEntry(expert, rating, aiCand) {
         const hasSchedule = Boolean(item.schedulePublished);
 
         const domainPIs = this.piList.filter(p => p.domain === item.domain).slice(0, 2);
-
-
 
         const startParts = String(item.date || '').split('~').map(x => x.trim());
 
@@ -4461,8 +4323,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
         writeStore('clinical-workbench:audit-conferences:v1', this.auditConferences);
 
-
-
         if (hasSchedule) {
 
           this.scheduleSubTab = 'published';
@@ -4481,8 +4341,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     rejectAudit(id) {
 
       this.auditConferences = this.auditConferences.filter(c => c.id !== id);
@@ -4495,13 +4353,9 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     // 勾选会议导出 Excel (UTF-8 BOM CSV)
 
     selectedAuditIds: [],
-
-
 
     toggleAuditSelect(id) {
 
@@ -4516,8 +4370,6 @@ function formatPIEntry(expert, rating, aiCand) {
       }
 
     },
-
-
 
     toggleSelectAllAudit() {
 
@@ -4535,8 +4387,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     exportSelectedAuditToExcel(exportAll = false) {
 
       const rank = { A: 1, B: 2, C: 3, D: 4 };
@@ -4549,8 +4399,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
         : this.filteredAuditConferences.filter(c => this.selectedAuditIds.includes(c.id));
 
-
-
       if (!targets.length) {
 
         this.showToast('请先勾选至少 1 场要导出的会议！', 'warning');
@@ -4559,11 +4407,7 @@ function formatPIEntry(expert, rating, aiCand) {
 
       }
 
-
-
       targets.sort((a, b) => (rank[a.tierCode] || 5) - (rank[b.tierCode] || 5));
-
-
 
       const esc = (v) => {
 
@@ -4572,8 +4416,6 @@ function formatPIEntry(expert, rating, aiCand) {
         return (s.includes(',') || s.includes('"')) ? `"${s.replace(/"/g, '""')}"` : s;
 
       };
-
-
 
       const headers = ['序号', '优先级', '会议名称', '领域大类', '会议时间', '会议地点', '联系人', '日程状态', '官方链接', '日程链接', '评级依据与备注'];
 
@@ -4613,8 +4455,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
       });
 
-
-
       const csvContent = '\uFEFF' + rows.join('\r\n');
 
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
@@ -4637,19 +4477,13 @@ function formatPIEntry(expert, rating, aiCand) {
 
       URL.revokeObjectURL(url);
 
-
-
       this.showToast(`📥 已成功导出 ${targets.length} 场会议（按 A>B>C>D 排序），可用 Excel 直接打开！`, 'success');
 
     },
 
-
-
     // 已批准审核后会议（② 日程分流 & 抓取）勾选导出 Excel
 
     selectedApprovedIds: [],
-
-
 
     toggleApprovedSelect(id) {
 
@@ -4664,8 +4498,6 @@ function formatPIEntry(expert, rating, aiCand) {
       }
 
     },
-
-
 
     toggleSelectAllApproved() {
 
@@ -4683,8 +4515,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     exportApprovedConferencesToExcel(exportAll = false) {
 
       const rank = { A: 1, B: 2, C: 3, D: 4 };
@@ -4697,8 +4527,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
         : this.filteredConferences.filter(c => this.selectedApprovedIds.includes(c.id));
 
-
-
       if (!targets.length) {
 
         this.showToast('请先勾选至少 1 场已批准的会议！', 'warning');
@@ -4707,11 +4535,7 @@ function formatPIEntry(expert, rating, aiCand) {
 
       }
 
-
-
       targets.sort((a, b) => (rank[a.tierCode] || 5) - (rank[b.tierCode] || 5));
-
-
 
       const esc = (v) => {
 
@@ -4720,8 +4544,6 @@ function formatPIEntry(expert, rating, aiCand) {
         return (s.includes(',') || s.includes('"')) ? `"${s.replace(/"/g, '""')}"` : s;
 
       };
-
-
 
       const headers = ['序号', '优先级', '会议名称', '领域大类', '会议时间', '会议地点', '联系人', '日程状态', '官方链接', '日程链接', '评级依据与重点方向'];
 
@@ -4761,8 +4583,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
       });
 
-
-
       const csvContent = '\uFEFF' + rows.join('\r\n');
 
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
@@ -4785,13 +4605,9 @@ function formatPIEntry(expert, rating, aiCand) {
 
       URL.revokeObjectURL(url);
 
-
-
       this.showToast(`📥 已成功导出 ${targets.length} 场已批准审核会议（按 A>B>C>D 排序）！`, 'success');
 
     },
-
-
 
     // STAGE 2 Actions: Scrape Topics from Schedule / Ignore Scrape / Scrape PIs / Simulate Schedule Release
 
@@ -4813,8 +4629,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     getScheduleLinkLabel(conf) {
 
       if (!this.isScheduleReady(conf)) return '🌐 会议主页（详细日程未公布）';
@@ -4823,8 +4637,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     saveUpdatedScheduleUrl(conf) {
 
       if (!conf || !conf.scheduleUrl) return;
@@ -4832,8 +4644,6 @@ function formatPIEntry(expert, rating, aiCand) {
       const cleanUrl = String(conf.scheduleUrl).trim();
 
       conf.scheduleUrl = cleanUrl;
-
-
 
       if (!conf.sourceLinks) conf.sourceLinks = [];
 
@@ -4859,8 +4669,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
       }
 
-
-
       if (/hoohui|schedule|program|agenda/i.test(cleanUrl)) {
 
         conf.schedulePublished = true;
@@ -4868,8 +4676,6 @@ function formatPIEntry(expert, rating, aiCand) {
         conf.scheduleStatusNote = '已更正为官方日程微站';
 
       }
-
-
 
       writeStore('clinical-workbench:conferences:v1', this.conferences);
 
@@ -4889,13 +4695,9 @@ function formatPIEntry(expert, rating, aiCand) {
 
       }
 
-
-
       this.showToast('✅ 官方日程网址更正成功并已保存！', 'success');
 
     },
-
-
 
     showScheduleScrapeModal: false,
 
@@ -4920,8 +4722,6 @@ function formatPIEntry(expert, rating, aiCand) {
     },
 
     _schedPollTimer: null,
-
-
 
     async parsePdfLocally(file) {
 
@@ -4977,8 +4777,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     async processScheduleFile(file) {
 
       if (!file) return;
@@ -4986,8 +4784,6 @@ function formatPIEntry(expert, rating, aiCand) {
       const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
 
       this.showToast(`📄 正在提取【${file.name}】日程内容...`, 'info');
-
-
 
       if (isPdf) {
 
@@ -5012,8 +4808,6 @@ function formatPIEntry(expert, rating, aiCand) {
           console.warn('本地 pdf.js 解析遇阻，启用后台网关兜底:', localErr);
 
         }
-
-
 
         // 2. 兜底调用后台 8899 网关 Python pypdf 提取
 
@@ -5089,8 +4883,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     handleSchedulePDFUpload(event) {
 
       this.isDraggingScheduleFile = false;
@@ -5112,8 +4904,6 @@ function formatPIEntry(expert, rating, aiCand) {
       }
 
     },
-
-
 
     openScheduleScrapeModal(conf) {
 
@@ -5139,8 +4929,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     async startScheduleDeepScrape(isManual = false) {
 
       if (this.isScheduleScraping || !this.selectedScrapeConf) return;
@@ -5163,8 +4951,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
       };
 
-
-
       try {
 
         const payload = {
@@ -5183,8 +4969,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
         };
 
-
-
         const res = await fetch('http://127.0.0.1:8899/api/mailbox/dispatch-schedule-deep-scrape', {
 
           method: 'POST',
@@ -5194,8 +4978,6 @@ function formatPIEntry(expert, rating, aiCand) {
           body: JSON.stringify(payload)
 
         });
-
-
 
         const data = await res.json();
 
@@ -5210,8 +4992,6 @@ function formatPIEntry(expert, rating, aiCand) {
           return;
 
         }
-
-
 
         if (this._schedPollTimer) clearInterval(this._schedPollTimer);
 
@@ -5235,8 +5015,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
               }
 
-
-
               if (pd.status === 'done') {
 
                 clearInterval(this._schedPollTimer);
@@ -5244,8 +5022,6 @@ function formatPIEntry(expert, rating, aiCand) {
                 this._schedPollTimer = null;
 
                 this.isScheduleScraping = false;
-
-
 
                 const schedData = pd.schedule_data || {};
 
@@ -5273,8 +5049,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
         }, 1500);
 
-
-
       } catch (err) {
 
         this.isScheduleScraping = false;
@@ -5293,8 +5067,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     applyScrapedScheduleData(conf, schedData) {
 
       const topics = schedData.topics || [];
@@ -5302,8 +5074,6 @@ function formatPIEntry(expert, rating, aiCand) {
       const speakers = schedData.speakers || [];
 
       const schedStatus = schedData.schedule_status || '已公布详细日程';
-
-
 
       conf.topicScrapeStatus = 'done';
 
@@ -5330,8 +5100,6 @@ function formatPIEntry(expert, rating, aiCand) {
         conf.speakers = speakers;
 
       }
-
-
 
       topics.forEach((tp, idx) => {
 
@@ -5403,8 +5171,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
       });
 
-
-
       if (speakers.length) {
 
         this.scrapeConferencePIs(conf);
@@ -5414,8 +5180,6 @@ function formatPIEntry(expert, rating, aiCand) {
         this.scrapeConferenceTopics(conf);
 
       }
-
-
 
       writeStore('clinical-workbench:conferences:v1', this.conferences);
 
@@ -5429,15 +5193,11 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     scrapeConferenceTopics(conf) {
 
       conf.topicScrapeStatus = 'done';
 
       if (!conf.reportCount) conf.reportCount = 24;
-
-
 
       // Also synthesize/push a hotspot topic into Stage 3 (会议热点主界面)
 
@@ -5466,8 +5226,6 @@ function formatPIEntry(expert, rating, aiCand) {
           talkTitle: sp.topic
 
         }));
-
-
 
         this.hotspotTopics.unshift({
 
@@ -5515,13 +5273,9 @@ function formatPIEntry(expert, rating, aiCand) {
 
       }
 
-
-
       this.showToast(`已从【${conf.abbreviation}】日程成功抓取 ${conf.reportCount} 条报告与核心议题，并同步至【③ 会议热点主界面】！`, 'success');
 
     },
-
-
 
     ignoreConferenceScrape(conf) {
 
@@ -5530,8 +5284,6 @@ function formatPIEntry(expert, rating, aiCand) {
       this.showToast(`已忽略【${conf.abbreviation}】的日程深抓，仅保留会议基础卡片`, 'info');
 
     },
-
-
 
     scrapeConferencePIs(conf) {
 
@@ -5699,8 +5451,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     simulateSchedulePublished(conf) {
 
       conf.schedulePublished = true;
@@ -5716,8 +5466,6 @@ function formatPIEntry(expert, rating, aiCand) {
       this.showToast(`🔔 【${conf.abbreviation}】官方已发布详细日程！已自动转入“已发布日程”并生成议题抓取提醒！`, 'warning');
 
     },
-
-
 
     // Computed Conference Lists (按优先级 A > B > C > D 从高到低排序)
 
@@ -5741,23 +5489,17 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     get publishedConferences() {
 
       return this.filteredConferences.filter(c => c.schedulePublished);
 
     },
 
-
-
     get unpublishedConferences() {
 
       return this.filteredConferences.filter(c => !c.schedulePublished);
 
     },
-
-
 
     get filteredAuditConferences() {
 
@@ -5779,8 +5521,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     // STAGE 3 Computed: Hotspot Topics & Boards
 
     get availableBoards() {
@@ -5798,8 +5538,6 @@ function formatPIEntry(expert, rating, aiCand) {
       return Object.entries(counts).map(([name, count]) => ({ name, count }));
 
     },
-
-
 
     get filteredHotspotTopics() {
 
@@ -5829,15 +5567,11 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     get topicTotalPages() {
 
       return Math.max(1, Math.ceil(this.filteredHotspotTopics.length / this.topicPageSize));
 
     },
-
-
 
     get pagedHotspotTopics() {
 
@@ -5847,15 +5581,11 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     get recommendedConferences() {
 
       return this.conferences.filter(c => c.schedulePublished && (c.tierCode === 'B' || c.tierCode === 'A') && c.speakers && c.speakers.length > 0);
 
     },
-
-
 
     // Literature Hotspots (Comprehensive vs Weekly) & Library Computed
 
@@ -5873,8 +5603,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     get weeklyLiteratureTopics() {
 
       return this.literatureTopics.filter(lt => {
@@ -5887,15 +5615,11 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     get activeLitTopicBase() {
 
       return this.litViewMode === 'weekly' ? this.weeklyLiteratureTopics : this.literatureTopics;
 
     },
-
-
 
     get availableLitBoards() {
 
@@ -5912,8 +5636,6 @@ function formatPIEntry(expert, rating, aiCand) {
       return Object.entries(counts).map(([name, count]) => ({ name, count }));
 
     },
-
-
 
     get filteredLiteratureTopics() {
 
@@ -5953,15 +5675,11 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     get litTopicTotalPages() {
 
       return Math.max(1, Math.ceil(this.filteredLiteratureTopics.length / this.litTopicPageSize));
 
     },
-
-
 
     get pagedLiteratureTopics() {
 
@@ -5970,8 +5688,6 @@ function formatPIEntry(expert, rating, aiCand) {
       return this.filteredLiteratureTopics.slice(start, start + this.litTopicPageSize);
 
     },
-
-
 
         get trialOpportunityPapersCount() {
       return this.literatureList.filter(l => l.trialOpportunity && l.trialOpportunity.isOpportunity).length;
@@ -5992,15 +5708,11 @@ function formatPIEntry(expert, rating, aiCand) {
       });
     },
 
-
-
     get litTotalPages() {
 
       return Math.max(1, Math.ceil(this.filteredLiterature.length / this.litPageSize));
 
     },
-
-
 
     get pagedLiterature() {
 
@@ -6009,8 +5721,6 @@ function formatPIEntry(expert, rating, aiCand) {
       return this.filteredLiterature.slice(start, start + this.litPageSize);
 
     },
-
-
 
     // Pipelines Computed
 
@@ -6029,8 +5739,6 @@ function formatPIEntry(expert, rating, aiCand) {
       });
 
     },
-
-
 
     // PI Battle Map Computed
 
@@ -6066,15 +5774,11 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     get piTotalPages() {
 
       return Math.max(1, Math.ceil(this.filteredPIs.length / this.piPageSize));
 
     },
-
-
 
     get pagedPIs() {
 
@@ -6083,8 +5787,6 @@ function formatPIEntry(expert, rating, aiCand) {
       return this.filteredPIs.slice(start, start + this.piPageSize);
 
     },
-
-
 
     togglePIStar(piId) {
 
@@ -6100,8 +5802,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     updatePITaskStatus(pi, status) {
 
       pi.taskStatus = status;
@@ -6109,8 +5809,6 @@ function formatPIEntry(expert, rating, aiCand) {
       this.showToast(`【${pi.name}】跟进状态已更新为：${status}`, status === '已触达' ? 'success' : 'info');
 
     },
-
-
 
     syncIntelToPI(intelItem) {
 
@@ -6150,8 +5848,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     // Modals & Drawers
 
     showTopicModal: false,
@@ -6165,8 +5861,6 @@ function formatPIEntry(expert, rating, aiCand) {
       this.showTopicModal = true;
 
     },
-
-
 
     // =========================================================================
 
@@ -6190,8 +5884,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     _prodLitPollTimer: null,
 
-
-
     get allProductLiterature() {
 
       const merged = [...(this.crawledProductLit || []), ...(this.literatureList || [])];
@@ -6211,8 +5903,6 @@ function formatPIEntry(expert, rating, aiCand) {
       });
 
     },
-
-
 
     get filteredProductLiterature() {
 
@@ -6236,8 +5926,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     getProductLitCount(tag) {
 
       const base = this.allProductLiterature.filter(p => this.selectedDomain === '全部' || p.domain === this.selectedDomain);
@@ -6247,8 +5935,6 @@ function formatPIEntry(expert, rating, aiCand) {
       return base.filter(p => (p.productTags || []).includes(tag)).length;
 
     },
-
-
 
     copySalesPitch(text) {
 
@@ -6262,8 +5948,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     showLitDetailModal: false,
 
     selectedLit: null,
@@ -6275,8 +5959,6 @@ function formatPIEntry(expert, rating, aiCand) {
       this.showLitDetailModal = true;
 
     },
-
-
 
     getLitExternalUrl(lit) {
 
@@ -6291,8 +5973,6 @@ function formatPIEntry(expert, rating, aiCand) {
       return `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(lit.title || '')}`;
 
     },
-
-
 
     jumpToProductLiterature(productTag) {
 
@@ -6320,8 +6000,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     getRelatedLiteratureForTopic(tp) {
 
       if (!tp) return { stageSummary: '', recommendedProducts: [], papers: [] };
@@ -6329,8 +6007,6 @@ function formatPIEntry(expert, rating, aiCand) {
       const all = this.allProductLiterature;
 
       const kw = `${tp.name || ''} ${tp.boardName || ''} ${tp.summary || ''} ${tp.cutIn || ''}`.toLowerCase();
-
-
 
       const terms = [
 
@@ -6342,8 +6018,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
       ];
 
-
-
       const scored = all.map(p => {
 
         let score = 0;
@@ -6353,8 +6027,6 @@ function formatPIEntry(expert, rating, aiCand) {
         const isExactTopic = Boolean(tp.id && p.topicId && p.topicId === tp.id);
 
         const isSameDomain = Boolean(tp.domain && p.domain === tp.domain);
-
-
 
         if (isExactTopic) {
 
@@ -6372,13 +6044,9 @@ function formatPIEntry(expert, rating, aiCand) {
 
         }
 
-
-
         // 严格防跨领域误关联：既不同议题也不同领域时直接排除
 
         if (!isExactTopic && !isSameDomain) return { p, score: 0 };
-
-
 
         const pText = `${p.title || ''} ${p.topicName || ''} ${p.abstract || ''} ${(p.productTags || []).join(' ')}`.toLowerCase();
 
@@ -6406,15 +6074,11 @@ function formatPIEntry(expert, rating, aiCand) {
 
         if (p.isWeekly) score += 3;
 
-
-
         const matchLevel = isExactTopic
 
           ? '强关联 · 同底库议题'
 
           : (hitTerms.length > 0 ? '高相关 · 同领域+病种/技术命中' : '同领域参考');
-
-
 
         return {
 
@@ -6425,8 +6089,6 @@ function formatPIEntry(expert, rating, aiCand) {
         };
 
       }).filter(x => x.score >= 20).sort((a, b) => b.score - a.score);
-
-
 
       const topPapers = scored.slice(0, 3).map(x => x.p);
 
@@ -6458,8 +6120,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     getRelatedLiteratureForConf(conf) {
 
       if (!conf) return { stageSummary: '', recommendedProducts: [], papers: [] };
@@ -6479,8 +6139,6 @@ function formatPIEntry(expert, rating, aiCand) {
       });
 
     },
-
-
 
     async startProductLitCrawl() {
 
@@ -6626,8 +6284,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     showConferenceModal: false,
 
     selectedConf: null,
@@ -6639,8 +6295,6 @@ function formatPIEntry(expert, rating, aiCand) {
       this.showConferenceModal = true;
 
     },
-
-
 
     showAssignModal: false,
 
@@ -6654,36 +6308,148 @@ function formatPIEntry(expert, rating, aiCand) {
 
     assignTargetPI: null,
 
-        get filteredBattleCards() {
-
+            get filteredBattleCards() {
       return (this.battleCards || []).filter(c => {
-
+        const visits = this.getPIVisitTimeline(c.piName);
         if (this.taskFilterStatus === 'all') return true;
-
-        if (this.taskFilterStatus === 'pending') return c.status === 'assigned' || c.status === 'in_progress';
-
-        if (this.taskFilterStatus === 'contacted') return c.status === 'contacted';
-
+        if (this.taskFilterStatus === 'pending') return c.status !== 'closed' && visits.length === 0;
+        if (this.taskFilterStatus === 'contacted') return c.status !== 'closed' && (c.status === 'contacted' || visits.length > 0);
+        if (this.taskFilterStatus === 'closed') return c.status === 'closed';
         return true;
-
       });
-
     },
 
     get taskKPIs() {
-
       const cards = this.battleCards || [];
-
       const total = cards.length;
+      const closed = cards.filter(c => c.status === 'closed').length;
+      const contacted = cards.filter(c => c.status !== 'closed' && (c.status === 'contacted' || this.getPIVisitTimeline(c.piName).length > 0)).length;
+      const pending = cards.filter(c => c.status !== 'closed' && this.getPIVisitTimeline(c.piName).length === 0).length;
+      const rate = total > 0 ? Math.round(((closed + contacted) / total) * 100) : 0;
+      return { total, closed, contacted, pending, rate };
+    },
 
-      const contacted = cards.filter(c => c.status === 'contacted').length;
+    // === 拜访时间轴与状态机方法 ===
+    showAddVisitModal: false,
+    visitForm: {
+      piName: '',
+      hospital: '',
+      date: '',
+      stageLabel: '院内深入拜访',
+      repName: '张敏 (华东大区)',
+      ongoingProject: '',
+      cohort: '',
+      content: '',
+      nextStep: ''
+    },
 
-      const pending = cards.filter(c => c.status === 'assigned' || c.status === 'in_progress').length;
+    getPIVisitTimeline(piName) {
+      if (!piName) return [];
+      const target = String(piName).trim();
+      return (this.visitReports || []).filter(r => {
+        const n = String(r.piName || '').trim();
+        return n === target || (n && target && (n.includes(target) || target.includes(n)));
+      });
+    },
 
-      const rate = total > 0 ? Math.round((contacted / total) * 100) : 0;
+    openAddVisitModal(pi) {
+      const today = new Date().toISOString().slice(0, 10);
+      const visits = pi ? this.getPIVisitTimeline(pi.name) : [];
+      const nextCount = visits.length + 1;
+      this.visitForm = {
+        piName: pi ? pi.name : '',
+        hospital: pi ? (pi.hospital || '') : '',
+        date: today,
+        stageLabel: `第${nextCount}次 · 院内深入拜访`,
+        repName: '张敏 (华东大区)',
+        ongoingProject: '',
+        cohort: '',
+        content: '',
+        nextStep: ''
+      };
+      this.showAddVisitModal = true;
+    },
 
-      return { total, contacted, pending, rate };
+    openAddVisitModalByName(piName, hospital = '') {
+      const today = new Date().toISOString().slice(0, 10);
+      const visits = this.getPIVisitTimeline(piName);
+      const nextCount = visits.length + 1;
+      this.visitForm = {
+        piName: piName || '',
+        hospital: hospital || '',
+        date: today,
+        stageLabel: `第${nextCount}次 · 院内深入拜访`,
+        repName: '张敏 (华东大区)',
+        ongoingProject: '',
+        cohort: '',
+        content: '',
+        nextStep: ''
+      };
+      this.showAddVisitModal = true;
+    },
 
+    saveVisitReport() {
+      if (!this.visitForm.content && !this.visitForm.ongoingProject && !this.visitForm.cohort) {
+        this.showToast('请填写本次拜访的核心沟通进展或摸底事实', 'error');
+        return;
+      }
+      const today = this.visitForm.date || new Date().toISOString().slice(0, 10);
+      const ongoing = this.visitForm.ongoingProject || '';
+      const cohortText = this.visitForm.cohort || '';
+      const contentText = this.visitForm.content || `【在研课题】${ongoing || '已核实'}；【样本底数】${cohortText || '已确认'}`;
+
+      const newReport = {
+        id: 'vr_' + Date.now(),
+        date: today,
+        piName: this.visitForm.piName,
+        hospital: this.visitForm.hospital,
+        stageLabel: this.visitForm.stageLabel || '深入拜访',
+        repName: this.visitForm.repName || '责任销售',
+        ongoingProject: ongoing,
+        cohort: cohortText,
+        content: contentText,
+        nextStep: this.visitForm.nextStep || ''
+      };
+
+      this.visitReports.unshift(newReport);
+      writeStore('clinical-workbench:visit-reports:v2', this.visitReports);
+
+      // Sync to battle cards if matching
+      const card = (this.battleCards || []).find(c => {
+        return c.piName === newReport.piName || (c.piName && newReport.piName && c.piName.includes(newReport.piName));
+      });
+      if (card) {
+        if (card.status !== 'closed') {
+          card.status = 'contacted';
+        }
+        card.feedback = contentText;
+        card.feedbackDate = today;
+        writeStore('clinical-workbench:battle-cards:v2', this.battleCards);
+      }
+
+      // Sync to intelList
+      this.intelList.unshift({
+        id: 'intel_' + Date.now(),
+        piName: newReport.piName,
+        hospital: newReport.hospital,
+        type: '一线跟进 · ' + newReport.stageLabel,
+        content: contentText,
+        date: today,
+        synced: false
+      });
+      writeStore('clinical-workbench:intel-list:v2', this.intelList);
+
+      this.showAddVisitModal = false;
+      this.showToast(`✓ 已成功为【${newReport.piName}】追加第 ${this.getPIVisitTimeline(newReport.piName).length} 次拜访进展！`, 'success');
+    },
+
+    closeTask(cardId) {
+      const card = (this.battleCards || []).find(c => c.id === cardId);
+      if (card) {
+        card.status = 'closed';
+        writeStore('clinical-workbench:battle-cards:v2', this.battleCards);
+        this.showToast(`✓ 商机【${card.piName}】已确认为已闭环归档！`, 'success');
+      }
     },
 
     openTaskDetail(card) {
@@ -6732,8 +6498,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
       else if (this.assignedRep.includes('王强') || this.assignedRep.includes('华南')) repId = 'sales_south_wang';
 
-
-
       if (this.assignTargetPI) {
 
         this.assignTargetPI.assignee = this.assignedRep;
@@ -6744,15 +6508,11 @@ function formatPIEntry(expert, rating, aiCand) {
 
       }
 
-
-
       // Sync newly assigned Battle Card to 销售工作台.html (clinical-workbench:battle-cards:v2)
 
       const pi = this.assignTargetPI;
 
       const cards = readStore('clinical-workbench:battle-cards:v2', []);
-
-      
 
       // Build authentic squat info from talks or conference tracks
 
@@ -6791,8 +6551,6 @@ function formatPIEntry(expert, rating, aiCand) {
         actionAdvice: `建议销售代表于【${squatConference}】会议现场蹲点，提前30分钟在演讲会场侧方等候，围绕议题《${squatTopic}》现场破冰！`
 
       };
-
-
 
       cards.unshift({
 
@@ -6866,15 +6624,11 @@ function formatPIEntry(expert, rating, aiCand) {
 
       writeStore('clinical-workbench:battle-cards:v2', cards);
 
-
-
       this.showAssignModal = false;
 
       this.showToast(`作战任务已派发给【${this.assignedRep}】，已同步至【销售代表工作台】！`, 'success');
 
     },
-
-
 
     showUploadModal: false,
 
@@ -7000,8 +6754,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     showDailyReportModal: false,
 
     newReport: { piName: '王卫庆', content: '', nextStep: '', createIntel: true },
@@ -7048,8 +6800,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
       writeStore('clinical-workbench:visit-reports:v2', this.visitReports);
 
-
-
       if (this.newReport.createIntel) {
 
         this.intelList.unshift({
@@ -7074,8 +6824,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
       }
 
-
-
       this.showDailyReportModal = false;
 
       this.newReport = { piName: '王卫庆', content: '', nextStep: '', createIntel: true };
@@ -7083,8 +6831,6 @@ function formatPIEntry(expert, rating, aiCand) {
       this.showToast('拜访日报已归档，并已自动提取客户画像校准条目！', 'success');
 
     },
-
-
 
     showPIDrawer: false,
 
@@ -7154,177 +6900,117 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-    openPIByName(name) {
-
-      if (!name) return;
-
-      const clean = String(name).replace(/教授|院士|主任|博士|医师|组长|副主委|主委/g, '').trim();
-
-      if (!clean) return;
-
-
-
-      // 1. L1 活跃主池与缓存精准/模糊命中
-
-      let found = this.piList.find(p => p.name === clean || p.name.includes(clean) || clean.includes(p.name));
-
-      if (found) {
-
-        this.openPIDrawer(found);
-
-        return;
-
-      }
-
-
-
-      // 2. L2 全局专家字典大池检索 (D.experts / expertMap)
-
-      for (const [key, exp] of expertMap.entries()) {
-
-        const expName = String(exp.display_name || '').replace(/教授|院士|主任|博士/g, '').trim();
-
-        if (expName === clean || expName.includes(clean) || clean.includes(expName)) {
-
-          const rating = ratingMap.get(key) || null;
-
-          const ai = aiMap.get(key) || null;
-
-          found = formatPIEntry(exp, rating, ai);
-
-          if (found) {
-
-            this.piList.unshift(found);
-
-            this.showToast(`已从专家大库调取：${found.name}`, 'success');
-
-            this.openPIDrawer(found);
-
-            return;
-
-          }
-
-        }
-
-      }
-
-
-
-      // 3. L3 穿透全量会议讲者库 (this.conferences[].speakers)
-
-      let speakerMatch = null;
-
-      let matchedConf = null;
-
-      for (const conf of (this.conferences || [])) {
-
-        if (conf.speakers && conf.speakers.length) {
-
-          const spk = conf.speakers.find(s => {
-
-            const sn = String(s.name || '').replace(/教授|院士|主任|博士/g, '').trim();
-
-            return sn === clean || sn.includes(clean) || clean.includes(sn);
-
-          });
-
-          if (spk) {
-
-            speakerMatch = spk;
-
-            matchedConf = conf;
-
-            break;
-
-          }
-
-        }
-
-      }
-
-
-
-      // 4. L4 穿透一线情报回流库 (this.intelList 与 visitReports)
-
-      const intelMatch = (this.intelList || []).find(i => {
-
-        const iname = String(i.piName || '').replace(/教授|院士|主任|博士/g, '').trim();
-
-        return iname === clean || iname.includes(clean) || clean.includes(iname);
-
-      });
-
-
-
-      // 5. JIT 即时动态画像合成 (若在会议讲者或情报库中捕捉到线索)
-
-      if (speakerMatch || intelMatch) {
-
-        const synthesizedPI = synthesizePIFromClues({
-
-          name: clean,
-
-          hospital: (speakerMatch && speakerMatch.hospital) || (intelMatch && intelMatch.hospital),
-
-          topic: (speakerMatch && speakerMatch.topic) || (intelMatch && intelMatch.content),
-
-          conf: matchedConf ? matchedConf.name : (speakerMatch ? '学术年会' : '一线拜访调研'),
-
-          cutIn: speakerMatch && speakerMatch.cutIn,
-
-          role: speakerMatch && speakerMatch.role,
-
-          scoreLabel: speakerMatch && speakerMatch.scoreLabel,
-
-          intel: intelMatch,
-
-          piId: speakerMatch && speakerMatch.piId
-
-        });
-
-        this.piList.unshift(synthesizedPI);
-
-        this.showToast(`已为您即时构建【${clean}】全景画像`, 'success');
-
-        this.openPIDrawer(synthesizedPI);
-
-        return;
-
-      }
-
-
-
-      // 6. L5 完全未知姓名终极兜底：智能建档引导
-
-      const blankPI = synthesizePIFromClues({
-
-        name: clean,
-
-        hospital: '国内三甲综合医院 / 重点医学院',
-
-        topic: '临床转化医学多组学标志物前瞻性研究',
-
-        conf: '手动检索即时建档',
-
-        cutIn: '建议一线代表拜访核实专家手头队列规模与近期科研立项意向。',
-
-        role: '新登记专家',
-
-        scoreLabel: null,
-
-        intel: null
-
-      });
-
-      this.piList.unshift(blankPI);
-
-      this.showToast(`未在已有会议中找到“${name}”，已为您生成新专家档案`, 'info');
-
-      this.openPIDrawer(blankPI);
-
+    // Stage 1 Inverted Hash Index & Local Storage Caching
+    saveSynthesizedPI(pi) {
+      if (!pi || !pi.id) return;
+      try {
+        const cached = readStore('clinical-workbench:synthesized-pis:v1', []);
+        const filtered = cached.filter(p => p.id !== pi.id && p.name !== pi.name);
+        filtered.unshift(pi);
+        if (filtered.length > 100) filtered.length = 100; // LRU cap 100
+        writeStore('clinical-workbench:synthesized-pis:v1', filtered);
+      } catch (e) {}
     },
 
+    buildInvertedIndex() {
+      if (this._nameIndexMap) return this._nameIndexMap;
+      const map = new Map();
+      // 1. Index all conference speakers
+      for (const conf of (this.conferences || [])) {
+        for (const spk of (conf.speakers || [])) {
+          const sn = String(spk.name || '').replace(/教授|院士|主任|博士|医师|组长|副主委|主委/g, '').trim();
+          if (sn && !map.has(sn)) {
+            map.set(sn, { type: 'speaker', speaker: spk, conf });
+          }
+        }
+      }
+      // 2. Index all field intelligence
+      for (const item of (this.intelList || [])) {
+        const iname = String(item.piName || '').replace(/教授|院士|主任|博士|医师|组长|副主委|主委/g, '').trim();
+        if (iname) {
+          const ex = map.get(iname);
+          if (ex) ex.intel = item;
+          else map.set(iname, { type: 'intel', intel: item });
+        }
+      }
+      // 3. Index global expert dictionary (2277 records)
+      for (const [key, exp] of expertMap.entries()) {
+        const expName = String(exp.display_name || '').replace(/教授|院士|主任|博士|医师|组长|副主委|主委/g, '').trim();
+        if (expName && !map.has(expName)) {
+          map.set(expName, { type: 'expert', expert: exp, key });
+        }
+      }
+      this._nameIndexMap = map;
+      return map;
+    },
 
+    openPIByName(name) {
+      if (!name) return;
+      const clean = String(name).replace(/教授|院士|主任|博士|医师|组长|副主委|主委/g, '').trim();
+      if (!clean) return;
+
+      // 1. L1 活跃主池极速命中 (包含已合并的 LocalStorage 缓存)
+      let found = this.piList.find(p => p.name === clean || p.name.includes(clean) || clean.includes(p.name));
+      if (found) {
+        this.openPIDrawer(found);
+        return;
+      }
+
+      // 2. O(1) 倒排哈希索引瞬时命中 (秒级穿透全库讲者、情报与大库)
+      const idxMap = this.buildInvertedIndex();
+      const entry = idxMap.get(clean);
+      if (entry) {
+        if (entry.type === 'expert') {
+          const rating = ratingMap.get(entry.key) || null;
+          const ai = aiMap.get(entry.key) || null;
+          found = formatPIEntry(entry.expert, rating, ai);
+          if (found) {
+            this.piList.unshift(found);
+            this.saveSynthesizedPI(found);
+            this.showToast(`已从专家大库调取：${found.name}`, 'success');
+            this.openPIDrawer(found);
+            return;
+          }
+        } else {
+          // speaker or intel JIT instant synthesis
+          const spk = entry.speaker;
+          const conf = entry.conf;
+          const intel = entry.intel;
+          const synthesizedPI = synthesizePIFromClues({
+            name: clean,
+            hospital: (spk && spk.hospital) || (intel && intel.hospital),
+            topic: (spk && spk.topic) || (intel && intel.content),
+            conf: conf ? conf.name : (spk ? '学术年会' : '一线拜访调研'),
+            cutIn: spk && spk.cutIn,
+            role: spk && spk.role,
+            scoreLabel: spk && spk.scoreLabel,
+            intel,
+            piId: spk && spk.piId
+          });
+          this.piList.unshift(synthesizedPI);
+          this.saveSynthesizedPI(synthesizedPI);
+          this.showToast(`已为您即时构建【${clean}】全景画像并存入本地`, 'success');
+          this.openPIDrawer(synthesizedPI);
+          return;
+        }
+      }
+
+      // 3. 终极兜底：智能建档引导
+      const blankPI = synthesizePIFromClues({
+        name: clean,
+        hospital: '国内三甲综合医院 / 重点医学院',
+        topic: '临床转化医学多组学标志物前瞻性研究',
+        conf: '手动检索即时建档',
+        cutIn: '建议一线代表拜访核实专家手头队列规模与近期科研立项意向。',
+        role: '新登记专家',
+        scoreLabel: null,
+        intel: null
+      });
+      this.piList.unshift(blankPI);
+      this.saveSynthesizedPI(blankPI);
+      this.showToast(`未在已有会议中找到“${name}”，已为您生成新专家档案`, 'info');
+      this.openPIDrawer(blankPI);
+    },
 
     // =========================================================================
 
@@ -7337,8 +7023,6 @@ function formatPIEntry(expert, rating, aiCand) {
     workbuddyTokenInput: localStorage.getItem('clinical-workbench:workbuddy-token') || '',
 
     workbuddyApiStatus: { configured: Boolean(localStorage.getItem('clinical-workbench:workbuddy-token')), online: false },
-
-
 
     showScheduleModal: false,
 
@@ -7356,8 +7040,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     syncDingTalkInterval: null,
 
-
-
     crawlScope: 'all_59', // 'all_59' | 'upcoming_week' | 'domain_focus'
 
     crawlTargetWeek: '2026-11-30 ~ 2026-12-06',
@@ -7373,8 +7055,6 @@ function formatPIEntry(expert, rating, aiCand) {
     latestCrawlCsvName: '',
 
     lastCrawlTime: readStore('clinical-workbench:last-crawl-time', '2026-11-24 08:30'),
-
-
 
     scheduleConfig: readStore('clinical-workbench:crawl-schedule:v1', {
 
@@ -7392,8 +7072,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     }),
 
-
-
     workbuddyPromptText: `【任务角色与定位】
 
 你是一名专业的临床科研学术会议情报采集与初评助手。请按照吉因加《会议收集初评》规范，全网排查目标周度（59个官方学会与美迪康sciconf/钛会务tiemeeting/cnconf/互会科技等微官网锚点）的医学学术会议：
@@ -7405,8 +7083,6 @@ function formatPIEntry(expert, rating, aiCand) {
 3. 自动提取【会议来源链接】与【在线日程链接（schedule_url）】，区分“已发布日程”与“未发布日程”，给出 A/B/C/D 四级初评及评级依据。
 
 4. 完成后保存至 crawled_batches/ 或导出 CSV/JSON 上传至工作台【① 来源与审核】。`,
-
-
 
     async openCrawlModal() {
 
@@ -7472,8 +7148,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     downloadLatestCrawlExcel() {
 
       window.open('http://127.0.0.1:8899/api/mailbox/download/latest', '_blank');
@@ -7481,8 +7155,6 @@ function formatPIEntry(expert, rating, aiCand) {
       this.showToast(`📥 正在下载 ${this.latestCrawlCsvName || '最新抓取表格'}，下载后用 Excel 直接打开即可！`, 'success');
 
     },
-
-
 
     copyWorkBuddyPrompt() {
 
@@ -7496,8 +7168,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     async saveWorkBuddyApiToken() {
 
       const token = (this.workbuddyTokenInput || '').trim();
@@ -7505,8 +7175,6 @@ function formatPIEntry(expert, rating, aiCand) {
       localStorage.setItem('clinical-workbench:workbuddy-token', token);
 
       this.workbuddyApiStatus.configured = Boolean(token);
-
-      
 
       // 尝试通知本地网关
 
@@ -7531,8 +7199,6 @@ function formatPIEntry(expert, rating, aiCand) {
       }
 
     },
-
-
 
     async testWorkBuddyApiOnline() {
 
@@ -7564,8 +7230,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     copySkillMailboxPrompt() {
 
       const prompt = `请加载专属技能【D:\\Users\\skills\\conference-collection-rating\\SKILL.md】，读取工单【workbench/agent_mailbox/inbox/task.json】，严格按照吉因加六大领域口径进行全网深度会议与日程采集，并将最新进度写入 workbench/agent_mailbox/outbox/progress.json。`;
@@ -7580,11 +7244,7 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     _crawlPollTimer: null,
-
-
 
     stopCrawlPolling() {
 
@@ -7597,8 +7257,6 @@ function formatPIEntry(expert, rating, aiCand) {
       }
 
     },
-
-
 
     pollMailboxProgress() {
 
@@ -7620,8 +7278,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
           if (data.latest_csv_name) this.latestCrawlCsvName = data.latest_csv_name;
 
-
-
           if (data.status === 'done') {
 
             this.stopCrawlPolling();
@@ -7635,8 +7291,6 @@ function formatPIEntry(expert, rating, aiCand) {
             this.lastCrawlTime = nowStr;
 
             writeStore('clinical-workbench:last-crawl-time', nowStr);
-
-
 
             let added = 0;
 
@@ -7676,8 +7330,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     async startWorkBuddyCrawl() {
 
       if (this.isCrawling) return;
@@ -7689,8 +7341,6 @@ function formatPIEntry(expert, rating, aiCand) {
       this.crawlStatusText = '正在连接本地信箱网关 (127.0.0.1:8899) 并拉起 CodeBuddy CLI...';
 
       this.crawlLogs = ['📡 正在向本地信箱网关派发真实抓取工单...'];
-
-
 
       try {
 
@@ -7790,15 +7440,11 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     openScheduleModal() {
 
       this.showScheduleModal = true;
 
     },
-
-
 
     saveScheduleConfig() {
 
@@ -7826,8 +7472,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     get approvedConferencesCount() {
 
       const list = Array.isArray(this.auditConferences) ? this.auditConferences : [];
@@ -7835,8 +7479,6 @@ function formatPIEntry(expert, rating, aiCand) {
       return list.filter(c => c.status === 'approved' || c.review_status === 'approved' || c.is_approved).length || 16;
 
     },
-
-
 
     openSyncDingTalkModal() {
 
@@ -7856,8 +7498,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     stopSyncDingTalkPolling() {
 
       if (this.syncDingTalkInterval) {
@@ -7869,8 +7509,6 @@ function formatPIEntry(expert, rating, aiCand) {
       }
 
     },
-
-
 
     pollSyncDingTalkProgress() {
 
@@ -7932,8 +7570,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     async startWorkBuddySyncDingTalk() {
 
       if (this.isSyncingDingTalk) return;
@@ -7952,15 +7588,11 @@ function formatPIEntry(expert, rating, aiCand) {
 
       ];
 
-
-
       try {
 
         const approvedItems = (Array.isArray(this.auditConferences) ? this.auditConferences : [])
 
           .filter(c => c.status === 'approved' || c.review_status === 'approved');
-
-
 
         const res = await fetch('http://127.0.0.1:8899/api/mailbox/dispatch-sync-dingtalk', {
 
@@ -8016,8 +7648,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     copySyncDingTalkPrompt() {
 
       const text = `python -X utf8 tools/export_pages.py && python tools/sync_dingtalk_api.py`;
@@ -8036,15 +7666,11 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     openConfExcelModal() {
 
       this.showConfExcelModal = true;
 
     },
-
-
 
     // Helper: Parse CSV lines respecting quoted fields
 
@@ -8114,15 +7740,11 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-
-
     ingestConferenceItemsFromRows(items) {
 
       let addedCount = 0;
 
       let linkCount = 0;
-
-
 
       for (const raw of items) {
 
@@ -8130,13 +7752,9 @@ function formatPIEntry(expert, rating, aiCand) {
 
         if (!title) continue;
 
-
-
         const rawField = raw.field_id || raw.domain || raw['领域大类'] || raw['疾病方向'] || '';
 
         const domainName = getDomainName(rawField, title + ' ' + rawField);
-
-
 
         const rawPriority = String(raw.tier_code || raw.priority || raw['优先级'] || 'B').trim();
 
@@ -8150,13 +7768,9 @@ function formatPIEntry(expert, rating, aiCand) {
 
         else if (rawPriority === 'D' || rawPriority.includes('低')) tierCode = 'D';
 
-
-
         const rawTime = String(raw.date || raw.start_date || raw['会议时间'] || '2026-11-27').trim();
 
         const dateStr = rawTime.replace(/(\d{2}-\d{2})\s*至\s*(\d{2}-\d{2})/, '2026-$1 ~ 2026-$2');
-
-
 
         const rawVenue = String(raw.venue || raw.city || raw['会议地点'] || '国内核心城市').trim();
 
@@ -8165,8 +7779,6 @@ function formatPIEntry(expert, rating, aiCand) {
         const contacts = String(raw.contacts || raw['联系人'] || '详见会议通知原文').trim();
 
         const remark = String(raw.review_note || raw.summary || raw['备注'] || '').trim();
-
-
 
         // Extract all URLs from remark or explicit url fields
 
@@ -8192,8 +7804,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
         linkCount += sourceLinks.length;
 
-
-
         // Extract（日程状态）from remark if present
 
         const schedMatch = remark.match(/（日程状态）([^（]+)/);
@@ -8202,15 +7812,11 @@ function formatPIEntry(expert, rating, aiCand) {
 
         const schedulePublished = !/尚未找到|未公布/.test(scheduleStatusNote);
 
-
-
         // Extract（来源）from remark if present
 
         const srcMatch = remark.match(/（来源）([^（]+)/);
 
         const sourceAnchor = srcMatch ? srcMatch[1].split(/[；;。]/)[0].trim().slice(0, 38) : 'Excel/CSV 批量导入来源';
-
-
 
         // Deduplicate against existing auditConferences & conferences
 
@@ -8241,8 +7847,6 @@ function formatPIEntry(expert, rating, aiCand) {
           continue;
 
         }
-
-
 
         this.auditConferences.unshift({
 
@@ -8288,8 +7892,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
       }
 
-
-
       if (addedCount > 0 || linkCount > 0) {
 
         writeStore('clinical-workbench:audit-conferences:v1', this.auditConferences);
@@ -8298,21 +7900,15 @@ function formatPIEntry(expert, rating, aiCand) {
 
       }
 
-
-
       return { addedCount, linkCount, totalParsed: items.length };
 
     },
-
-
 
     handleConfFileUpload(event) {
 
       const file = event.target.files && event.target.files[0];
 
       if (!file) return;
-
-
 
       const reader = new FileReader();
 
@@ -8321,8 +7917,6 @@ function formatPIEntry(expert, rating, aiCand) {
         const content = String(e.target.result || '');
 
         let parsedItems = [];
-
-
 
         if (file.name.endsWith('.json')) {
 
@@ -8368,8 +7962,6 @@ function formatPIEntry(expert, rating, aiCand) {
 
         }
 
-
-
         const res = this.ingestConferenceItemsFromRows(parsedItems);
 
         this.showConfExcelModal = false;
@@ -8383,8 +7975,6 @@ function formatPIEntry(expert, rating, aiCand) {
       reader.readAsText(file, 'UTF-8');
 
     },
-
-
 
     loadGoldStandardSampleCSV() {
 
@@ -8443,4 +8033,3 @@ function formatPIEntry(expert, rating, aiCand) {
   };
 
 };
-

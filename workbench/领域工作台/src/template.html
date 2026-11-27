@@ -1876,7 +1876,7 @@
                 <!-- TAB 0: 📋 商机流转跟踪看板 (统一经典医疗蓝 · 极简低噪 · 点击弹窗钻取) -->
         <div x-show="taskTab === 'flow'" class="space-y-4">
           
-          <!-- 1. 顶部紧凑指标条 (统一经典医疗蓝) -->
+          <!-- 1. 顶部紧凑指标条 (极简一行胶囊) -->
           <div class="bg-white rounded-2xl border border-blue-100 p-4 shadow-xs">
             <div class="flex items-center justify-between pb-3 border-b border-blue-50 flex-wrap gap-2">
               <div class="flex items-center gap-2">
@@ -1887,12 +1887,13 @@
               <div class="flex items-center gap-4 text-xs font-bold">
                 <span class="text-slate-600">总派发 <strong class="text-blue-600 font-black text-sm" x-text="taskKPIs.total"></strong></span>
                 <span class="text-slate-600">待跟进 <strong class="text-blue-500 font-black text-sm" x-text="taskKPIs.pending"></strong></span>
-                <span class="text-slate-600">已反馈 <strong class="text-blue-700 font-black text-sm" x-text="taskKPIs.contacted"></strong></span>
+                <span class="text-slate-600">已有反馈 <strong class="text-blue-700 font-black text-sm" x-text="taskKPIs.contacted"></strong></span>
+                <span class="text-slate-600">已闭环 <strong class="text-emerald-700 font-black text-sm" x-text="taskKPIs.closed"></strong></span>
                 <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200/60 text-xs font-bold" x-text="'闭环率 ' + taskKPIs.rate + '%'"></span>
               </div>
             </div>
 
-            <!-- 快速状态过滤胶囊 (蓝白相间) -->
+            <!-- 快速状态过滤胶囊 -->
             <div class="flex items-center justify-between pt-3 text-xs flex-wrap gap-2">
               <div class="flex items-center gap-1.5">
                 <button @click="taskFilterStatus = 'all'"
@@ -1903,49 +1904,92 @@
                         class="px-3.5 py-1.5 rounded-lg transition-all" x-text="'⏳ 待跟进 (' + taskKPIs.pending + ')'"></button>
                 <button @click="taskFilterStatus = 'contacted'"
                         :class="taskFilterStatus === 'contacted' ? 'bg-blue-600 text-white font-bold shadow-xs' : 'bg-blue-50/60 text-blue-700 hover:bg-blue-100 font-medium'"
-                        class="px-3.5 py-1.5 rounded-lg transition-all" x-text="'✓ 已反馈 (' + taskKPIs.contacted + ')'"></button>
+                        class="px-3.5 py-1.5 rounded-lg transition-all" x-text="'📝 已有反馈 (' + taskKPIs.contacted + ')'"></button>
+                <button @click="taskFilterStatus = 'closed'"
+                        :class="taskFilterStatus === 'closed' ? 'bg-emerald-600 text-white font-bold shadow-xs' : 'bg-emerald-50/60 text-emerald-800 hover:bg-emerald-100 font-medium'"
+                        class="px-3.5 py-1.5 rounded-lg transition-all" x-text="'✓ 已闭环 (' + taskKPIs.closed + ')'"></button>
               </div>
-              <span class="text-xs text-slate-400">💡 点击任意卡片可弹窗查看详细摸底情报与 PI 全息画像</span>
+              <span class="text-xs text-slate-400">💡 点击任意卡片可查看完整拜访脉络与 PI 全息画像</span>
             </div>
           </div>
 
-          <!-- 2. 极致精简卡片流 (统一度量衡的科技蓝灰色调) -->
+          <!-- 2. 卡片流 (带累计拜访次数与快速操作) -->
           <div class="space-y-2.5">
             <template x-for="card in filteredBattleCards" :key="card.id">
               <div @click="openTaskDetail(card)"
-                   class="bg-white rounded-xl border p-3.5 flex items-center justify-between gap-3 cursor-pointer shadow-2xs hover:border-blue-500 hover:shadow-xs transition-all"
-                   :class="card.status === 'contacted' ? 'border-blue-200/90' : 'border-slate-200'">
+                   class="bg-white rounded-xl border p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 cursor-pointer shadow-2xs hover:border-blue-500 hover:shadow-xs transition-all"
+                   :class="card.status === 'closed' ? 'border-emerald-200 bg-emerald-50/20' : (getPIVisitTimeline(card.piName).length > 0 ? 'border-blue-200/90' : 'border-slate-200')">
                 
-                <div class="flex items-center gap-3.5">
-                  <div class="w-10 h-10 rounded-xl font-extrabold flex items-center justify-center text-sm shadow-xs shrink-0"
-                       :class="card.status === 'contacted' ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-700 border border-blue-200/60'"
+                <div class="flex items-start gap-3.5 flex-1 min-w-0">
+                  <div class="w-10 h-10 rounded-xl font-extrabold flex items-center justify-center text-sm shadow-xs shrink-0 mt-0.5"
+                       :class="card.status === 'closed' ? 'bg-emerald-600 text-white' : (getPIVisitTimeline(card.piName).length > 0 ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-700 border border-blue-200/60')"
                        x-text="card.piName ? card.piName.substring(0, 1) : '专'">
                   </div>
-                  <div>
+                  <div class="space-y-1 flex-1 min-w-0">
                     <div class="flex items-center gap-2 flex-wrap">
                       <span class="font-bold text-sm text-slate-900" x-text="card.piName"></span>
                       <span class="text-xs text-slate-500" x-text="card.hospital + ' · ' + (card.domain || '专科')"></span>
+                      
+                      <!-- 累计拜访次数标签 -->
+                      <template x-if="getPIVisitTimeline(card.piName).length > 0">
+                        <span class="px-2 py-0.2 rounded-md text-[11px] font-bold bg-blue-100 text-blue-800"
+                              x-text="'📝 累计拜访 ' + getPIVisitTimeline(card.piName).length + ' 次'"></span>
+                      </template>
+                      <template x-if="getPIVisitTimeline(card.piName).length === 0">
+                        <span class="px-2 py-0.2 rounded-md text-[11px] font-bold bg-slate-100 text-slate-600">⏳ 待初次拜访</span>
+                      </template>
+
+                      <!-- 跨会标签 -->
                       <template x-if="card.conferencesAttended && card.conferencesAttended.length > 1">
-                        <span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200"
+                        <span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-200"
                               x-text="'跨 ' + card.conferencesAttended.length + ' 会'"></span>
                       </template>
                     </div>
-                    <div class="text-xs mt-1 font-medium"
-                         :class="card.status === 'contacted' ? 'text-blue-700' : 'text-slate-500'">
-                      <span x-text="card.status === 'contacted' ? ('✓ 拜访已完成 · ' + (card.feedback ? card.feedback.slice(0, 36) + '...' : '已摸清在研项目与样本')) : ('📍 现场蹲点：' + ((card.squatInfo && card.squatInfo.conference) ? card.squatInfo.conference : '近期专科顶会现场'))"></span>
+
+                    <!-- 动态最新进展摘要 -->
+                    <div class="text-xs font-medium truncate"
+                         :class="card.status === 'closed' ? 'text-emerald-800' : (getPIVisitTimeline(card.piName).length > 0 ? 'text-blue-900' : 'text-slate-500')">
+                      <template x-if="getPIVisitTimeline(card.piName).length > 0">
+                        <span>
+                          <strong class="text-blue-700" x-text="'最新进展 (' + getPIVisitTimeline(card.piName)[0].date + ' · ' + (getPIVisitTimeline(card.piName)[0].stageLabel || '拜访') + ')：'"></strong>
+                          <span x-text="getPIVisitTimeline(card.piName)[0].content"></span>
+                        </span>
+                      </template>
+                      <template x-if="getPIVisitTimeline(card.piName).length === 0">
+                        <span>
+                          <strong class="text-slate-700">📍 现场蹲点指引：</strong>
+                          <span x-text="((card.squatInfo && card.squatInfo.conference) ? card.squatInfo.conference : '近期专科顶会现场') + ' · ' + ((card.squatInfo && card.squatInfo.actionAdvice) ? card.squatInfo.actionAdvice : '提前蹲点')"></span>
+                        </span>
+                      </template>
                     </div>
                   </div>
                 </div>
 
-                <div class="flex items-center gap-3 shrink-0 text-right">
-                  <div>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold"
-                          :class="card.status === 'contacted' ? 'bg-blue-100 text-blue-800 border border-blue-200' : 'bg-slate-100 text-slate-600 border border-slate-200'"
-                          x-text="card.status === 'contacted' ? '✓ 已反馈' : '⏳ 待跟进'">
-                    </span>
-                    <div class="text-[11px] text-slate-400 mt-0.5 font-mono" x-text="(card.repName || '责任销售') + ' · ' + (card.dueDate || '跟进中')"></div>
+                <!-- 右侧操作与状态区 -->
+                <div class="flex items-center gap-2.5 shrink-0 self-end md:self-center" @click.stop>
+                  <div class="text-right hidden sm:block">
+                    <div class="text-[11px] text-slate-500 font-mono" x-text="card.repName || '责任销售'"></div>
+                    <div class="text-[10px] text-slate-400 font-mono" x-text="'截止 ' + (card.dueDate || '跟进中')"></div>
                   </div>
-                  <span class="text-blue-400 text-xs font-bold">&rarr;</span>
+
+                  <!-- 追加录入拜访按钮 -->
+                  <button @click.stop="openAddVisitModalByName(card.piName, card.hospital)"
+                          class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 transition-colors cursor-pointer">
+                    + 录拜访
+                  </button>
+
+                  <!-- 确认闭环按钮 -->
+                  <template x-if="card.status !== 'closed'">
+                    <button @click.stop="closeTask(card.id)"
+                            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 hover:bg-emerald-600 text-white transition-all shadow-xs cursor-pointer">
+                      ✓ 确认闭环
+                    </button>
+                  </template>
+                  <template x-if="card.status === 'closed'">
+                    <span class="px-3 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                      ✓ 已闭环
+                    </span>
+                  </template>
                 </div>
               </div>
             </template>
@@ -2670,7 +2714,81 @@
     </div>
   </div>
 
-    <!-- Modal 2.5: 📌 商机跟进进度与情报详情 Modal (统一蓝白色调) -->
+    
+  <!-- ========================================================== -->
+  <!-- Modal: 📝 录入/追加一线拜访记录 Modal                          -->
+  <!-- ========================================================== -->
+  <div x-show="showAddVisitModal"
+       x-cloak
+       x-transition.opacity
+       class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div @click.outside="showAddVisitModal = false"
+         class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-blue-200 space-y-4 my-8">
+      
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-lg font-bold">📝</div>
+          <div>
+            <h3 class="text-base font-black text-slate-900">追加一线拜访与客情记录</h3>
+            <p class="text-xs text-slate-500" x-text="'为【' + visitForm.piName + ' · ' + visitForm.hospital + '】沉淀沟通履历'"></p>
+          </div>
+        </div>
+        <button @click="showAddVisitModal = false" class="text-slate-400 hover:text-slate-600 text-lg font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">拜访日期</label>
+            <input type="date" x-model="visitForm.date" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-hidden">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">拜访阶段 / 形式</label>
+            <select x-model="visitForm.stageLabel" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-hidden font-medium">
+              <option value="第1次 · 大会现场破冰">第1次 · 大会现场破冰</option>
+              <option value="第2次 · 院内科室初访">第2次 · 院内科室初访</option>
+              <option value="第3次 · 深入技术交流">第3次 · 深入技术交流</option>
+              <option value="常规跟进 · 课题/样本摸底">常规跟进 · 课题/样本摸底</option>
+              <option value="关键节点 · 合作意向达成">关键节点 · 合作意向达成</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">责任销售 / 拜访人</label>
+          <input type="text" x-model="visitForm.repName" placeholder="例如：张敏 (华东大区)" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-hidden font-medium">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">🔬 目前在研项目 / 课题基金</label>
+            <input type="text" x-model="visitForm.ongoingProject" placeholder="如：国自然重点专项/重大课题" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-hidden">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">🧬 临床样本队列底数</label>
+            <input type="text" x-model="visitForm.cohort" placeholder="如：已冻存血浆600例" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-hidden">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">💬 本次沟通核心进展与医生原话 <span class="text-red-500">*</span></label>
+          <textarea x-model="visitForm.content" rows="3" placeholder="详细记录见到了谁、重点聊了什么方案、医生对哪项多组学技术感兴趣..." class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-hidden leading-relaxed"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">👉 下一步行动推进计划</label>
+          <input type="text" x-model="visitForm.nextStep" placeholder="如：下周二前协调医学经理进院出具详细技术方案" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-hidden">
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2.5">
+        <button @click="showAddVisitModal = false" class="px-4 py-2 border border-slate-200 hover:bg-slate-50 text-slate-700 rounded-xl text-xs font-bold transition-all cursor-pointer">取消</button>
+        <button @click="saveVisitReport()" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer">保存并追加至时间轴</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2.5: 📌 商机跟进进度与情报详情 Modal (统一蓝白色调) -->
   <div x-show="showTaskDetailModal"
        x-cloak
        x-transition.opacity
@@ -3103,15 +3221,77 @@
               <p class="text-xs text-blue-950 leading-relaxed font-medium" x-text="selectedPI.cutIn || selectedPI.research"></p>
             </div>
 
-            <!-- Section 5: 销售一线回流校准记录 (若有) -->
-            <div x-show="selectedPI.syncedIntel && selectedPI.syncedIntel.length" class="space-y-1.5">
-              <span class="text-xs font-bold text-emerald-700 block">🔄 销售一线回流校准记录</span>
-              <template x-for="intel in selectedPI.syncedIntel" :key="intel.id">
-                <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-900 text-xs">
-                  <div class="font-bold" x-text="'[' + intel.type + '] ' + intel.date"></div>
-                  <div class="mt-0.5" x-text="intel.content"></div>
+            <!-- Section 5: 📝 一线跟进脉络与拜访时间轴 (Sales Timeline) -->
+            <div class="bg-white rounded-2xl p-4.5 border border-slate-200/80 shadow-2xs space-y-3">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-base">📝</span>
+                  <span class="text-xs font-black text-slate-900 uppercase tracking-wider">一线跟进脉络与拜访时间轴</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold"
+                        :class="getPIVisitTimeline(selectedPI.name).length > 0 ? 'bg-blue-50 text-blue-700 border border-blue-200' : 'bg-slate-100 text-slate-500'"
+                        x-text="getPIVisitTimeline(selectedPI.name).length > 0 ? ('已累计拜访 ' + getPIVisitTimeline(selectedPI.name).length + ' 次') : '尚未拜访'"></span>
                 </div>
-              </template>
+                <button @click="openAddVisitModal(selectedPI)"
+                        class="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer">
+                  <span>+ 录入新拜访</span>
+                </button>
+              </div>
+
+              <!-- 时间轴节点列表 -->
+              <div class="space-y-3 pt-2">
+                <template x-for="(rep, rIdx) in getPIVisitTimeline(selectedPI.name)" :key="rep.id || rIdx">
+                  <div class="relative pl-6 pb-2 border-l-2 border-blue-200 last:border-transparent last:pb-0">
+                    <!-- 圆点 -->
+                    <div class="absolute -left-[7px] top-0.5 w-3 h-3 rounded-full bg-blue-600 ring-4 ring-blue-100"></div>
+
+                    <div class="bg-slate-50 hover:bg-blue-50/40 transition-colors p-3.5 rounded-xl border border-slate-200/70 space-y-2 text-xs">
+                      <!-- 头部元数据 -->
+                      <div class="flex items-center justify-between flex-wrap gap-1.5">
+                        <div class="flex items-center gap-2">
+                          <span class="font-bold text-slate-900 font-mono" x-text="rep.date"></span>
+                          <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800"
+                                x-text="rep.stageLabel || ('第 ' + (getPIVisitTimeline(selectedPI.name).length - rIdx) + ' 次拜访')"></span>
+                        </div>
+                        <span class="text-[11px] text-slate-500 font-medium" x-text="rep.repName || '责任销售'"></span>
+                      </div>
+
+                      <!-- 核心进展内容 -->
+                      <p class="text-slate-700 leading-relaxed font-medium" x-text="rep.content"></p>
+
+                      <!-- 课题与样本信息 (若有) -->
+                      <template x-if="rep.ongoingProject || rep.cohort">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t border-slate-200/60 text-[11px]">
+                          <div x-show="rep.ongoingProject" class="text-slate-600">
+                            <strong class="text-slate-700">在研课题：</strong>
+                            <span x-text="rep.ongoingProject"></span>
+                          </div>
+                          <div x-show="rep.cohort" class="text-slate-600">
+                            <strong class="text-slate-700">样本底数：</strong>
+                            <span class="text-blue-700 font-bold" x-text="rep.cohort"></span>
+                          </div>
+                        </div>
+                      </template>
+
+                      <!-- 下一步动作 -->
+                      <template x-if="rep.nextStep">
+                        <div class="flex items-center gap-1.5 text-[11px] text-emerald-700 pt-0.5 font-medium">
+                          <span>👉 下一步：</span>
+                          <span x-text="rep.nextStep"></span>
+                        </div>
+                      </template>
+                    </div>
+                  </div>
+                </template>
+
+                <!-- 暂无记录时的引导占位 -->
+                <template x-if="getPIVisitTimeline(selectedPI.name).length === 0">
+                  <div class="text-center py-6 bg-slate-50/70 rounded-xl border border-dashed border-slate-200 text-xs text-slate-400 space-y-1.5">
+                    <div class="text-xl">📭</div>
+                    <div class="font-bold text-slate-600">该专家暂无一线拜访履历</div>
+                    <div class="text-[11px] text-slate-400">点击右上角「+ 录入新拜访」为该 PI 沉淀首次接触事实</div>
+                  </div>
+                </template>
+              </div>
             </div>
 
           </div>
