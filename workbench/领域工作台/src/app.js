@@ -13930,7 +13930,7 @@ function formatPIEntry(expert, rating, aiCand) {
 
       this.extractedGroupReports = results;
       this.isExtractingGroupReports = false;
-      this.showToast(成功智能抽取  条群日报，请核对后确认归档, 'success');
+      this.showToast(`成功智能抽取 ${results.length} 条群日报，请核对后确认归档`, 'success');
     },
 
     confirmBatchGroupReports() {
