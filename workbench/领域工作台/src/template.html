@@ -1539,8 +1539,9 @@
                   </div>
                   <button @click="startProductLitCrawl()"
                           :disabled="isCrawlingProductLit"
-                          class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white rounded-xl text-xs font-bold shadow-xs transition-all">
-                    <span x-text="isCrawlingProductLit ? '🔄 正在检索顶刊...' : '⚡ 一键抓取最新产品文献'"></span>
+                          :class="productLitTimeMode === 'weekly' ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-indigo-600 hover:bg-indigo-700'"
+                          class="px-4 py-2 disabled:opacity-50 text-white rounded-xl text-xs font-bold shadow-xs transition-all">
+                    <span x-text="isCrawlingProductLit ? '🔄 正在检索顶刊...' : (productLitTimeMode === 'weekly' ? '⚡ 一键抓取本周最新文献' : '⚡ 一键抓取最新产品文献')"></span>
                   </button>
                 </div>
               </div>

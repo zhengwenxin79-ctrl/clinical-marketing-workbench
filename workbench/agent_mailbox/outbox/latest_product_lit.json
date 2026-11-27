@@ -1,0 +1,190 @@
+{
+  "updated_at": "2026-11-27 11:13:10",
+  "count": 16,
+  "items": [
+    {
+      "title": "Cell-free chromatin state tracing reveals disease origin and therapy responses（cf-EpiTracing游离染色质状态溯源）",
+      "journal": "Nature",
+      "pubDate": "2026-03",
+      "domain": "心血管/CHIP",
+      "productTag": "GM-seq 甲基化",
+      "appType": "临床转化应用",
+      "stage": "多中心队列验证",
+      "takeaway": "北大何爱彬团队开发cf-EpiTracing，<100 μL血浆检测H3K9ac/H3K27ac/H3K4me3构建18种整合染色质状态，在结直肠癌、冠心病、淋巴瘤真实队列实现无创溯源、早发现、分型与预后评估。",
+      "salesPitch": "对标吉因加GM-seq表观液体活检产品线，切入心内/泛血管门诊做冠心病及多器官损伤的无创溯源，以“早预警-精溯源-辅助决策”替代单一生化指标滞后监测。",
+      "url": "http://www.aais.pku.edu.cn/info/1355/18631.htm"
+    },
+    {
+      "title": "Spatial single-cell atlas reveals regional variations in healthy and diseased human lung（健康与COPD肺组织空间单细胞图谱）",
+      "journal": "Nature Communications",
+      "pubDate": "2025-11",
+      "domain": "呼吸慢病COPD",
+      "productTag": "Stereo-seq 时空组学",
+      "appType": "科研机制应用",
+      "stage": "科研机制发现",
+      "takeaway": "用HybISS/SCRINSHOT等高多重空间转录组对比4例健康与4例COPD肺叶，揭示气道壁拓扑结构与特定空间生态位中的促炎细胞生态系统及可干预靶点。",
+      "salesPitch": "以吉因加时空组学切入呼吸科/病理科，做COPD与哮喘气道壁“空间生态位”课题，把离体单细胞升级为带原位定位的靶点发现，支撑空间标志物与分层。",
+      "url": "https://doi.org/10.1038/s41467-025-65704-0"
+    },
+    {
+      "title": "Molecular Evidence of Multiorgan Damage in Patients with Immune-Related Adverse Events（irAE患者多器官损伤的分子证据）",
+      "journal": "NEJM",
+      "pubDate": "2025-12",
+      "domain": "泛血管及器官损伤",
+      "productTag": "GM-seq 甲基化",
+      "appType": "临床转化应用",
+      "stage": "早筛转化应用",
+      "takeaway": "14例免疫检查点抑制剂治疗实体瘤患者（6例irAE）用 cfDNA 全基因组甲基化做组织溯源，6例均在临床诊断前/同期检出器官损伤，且全部存在多器官损伤，组织特异性cfDNA中位升高6.1倍。",
+      "salesPitch": "用吉因加GM-seq甲基化“在血液里看见受损器官”，切入肿瘤免疫治疗毒性管理与新药早期毒性筛查，主打早于临床症状/生化指标预警并区分药物毒性与原发病进展。",
+      "url": "https://m.x-mol.com/news/941094"
+    },
+    {
+      "title": "Co-infusion of CD19-targeting and BCMA-targeting CAR-T cells for treatment-refractory systemic lupus erythematosus: a phase 1 trial",
+      "journal": "Nature Medicine",
+      "pubDate": "2025-09",
+      "domain": "风湿免疫SLE/RA",
+      "productTag": "免疫组库 V(D)J",
+      "appType": "临床转化应用",
+      "stage": "多中心队列验证",
+      "takeaway": "浙大一院黄河团队I期试验纳入15例难治性SLE，单细胞BCR测序证实致病抗体来自CD19⁺BCMA⁻记忆B与CD19⁻BCMA⁺长寿浆细胞“双工厂”，12周80%达LLDAS/DORIS缓解，中位随访712天无复发。",
+      "salesPitch": "以吉因加单细胞BCR免疫组库做“致病克隆追踪+疗效监测”，切入风湿免疫科难治性SLE/狼疮肾炎，用治疗前后优势克隆清除与IGHM/IGHD重建作为免疫重置的伴随证据。",
+      "url": "http://hi.zju.edu.cn/2025/1226/c16769a3123641/page.htm"
+    },
+    {
+      "title": "Comprehensive profiling of smoke-induced T cells in mice implicates clonal γδT17 cells as a hallmark of COPD",
+      "journal": "Nature Communications",
+      "pubDate": "2025-12",
+      "domain": "呼吸慢病COPD",
+      "productTag": "免疫组库 V(D)J",
+      "appType": "科研机制应用",
+      "stage": "科研机制发现",
+      "takeaway": "广州实验室团队用scRNA-seq联合TCR测序解析烟雾暴露T细胞，发现克隆扩增的γ6δ4 γδT17细胞高表达Il17a并具组织保护作用，过继转移可缓解肺气肿，为COPD早防早治提供新靶点。",
+      "salesPitch": "用吉因加单细胞免疫组库V(D)J+转录组，切入呼吸科COPD稳定期/急性加重期队列，做TCR克隆扩增与IL-17通路的机制课题和抗炎靶点验证。",
+      "url": "https://www.nature.com/articles/s41467-025-67120-w"
+    },
+    {
+      "title": "Single-cell multiome and spatial profiling reveals pancreas cell type-specific gene regulatory programs of type 1 diabetes progression",
+      "journal": "Science Advances",
+      "pubDate": "2025-09",
+      "domain": "糖尿病与代谢",
+      "productTag": "单细胞测序",
+      "appType": "科研机制应用",
+      "stage": "科研机制发现",
+      "takeaway": "对32例非糖尿病/自身抗体阳性/1型糖尿病供者胰腺做单核多组学+空间转录组，绘制853,005个细胞、12类细胞图谱，锁定β细胞抗原呈递等因果通路与细胞通讯紊乱。",
+      "salesPitch": "以吉因加单细胞+空间多组学切入内分泌科T1D队列，做β细胞质量与自身免疫生态位课题，承接国自然/重点研发标书并沉淀可转化的胰岛功能保护靶点。",
+      "url": "https://doi.org/10.1126/sciadv.ady0080"
+    },
+    {
+      "title": "An ultrasensitive method for detection of cell-free RNA（超敏cfRNA检测及非肿瘤组织损伤监测，RARE-seq）",
+      "journal": "Nature",
+      "pubDate": "2025-04",
+      "domain": "泛血管及器官损伤",
+      "productTag": "cfRNA / 外泌体",
+      "appType": "临床转化应用",
+      "stage": "早筛转化应用",
+      "takeaway": "斯坦福团队聚焦约5000个健康血中不表达的稀有丰度基因，灵敏度提升>50倍，肺癌检出率73%，同时可捕捉非肿瘤病因的健康组织损伤信号。",
+      "salesPitch": "用吉因加cfRNA液体活检做“动态实时快照”，面向心内/重症/新药安全性监测，突出早于影像与生化指标预警器官损伤、可回溯冻存样本做回顾性队列。",
+      "url": "https://doi.org/10.1038/s41586-025-08834-1"
+    },
+    {
+      "title": "Blood-based circular RNAs for early diagnosis of Alzheimer's disease（血液环状RNA用于阿尔茨海默病早期诊断）",
+      "journal": "Nature Medicine",
+      "pubDate": "2026-07",
+      "domain": "神经精神AD/卒中",
+      "productTag": "cfRNA / 外泌体",
+      "appType": "临床转化应用",
+      "stage": "多中心队列验证",
+      "takeaway": "华盛顿大学Cruchaga团队在>3500例独立血液队列（Knight-ADRC n=551、A4 n=1767）验证34种脑富集circRNA，诊断AUC 0.945优于血浆pTau217的0.877，联合模型0.977，预测进展HR 2.92。",
+      "salesPitch": "以吉因加cfRNA超敏捕获平台做“无创脑活检”：circRNA单独或叠加pTau217切入神经内科/老年科门诊早筛与抗淀粉样单抗疗效监测，主打脑源性信号、ammyloid非依赖与用药前分层。",
+      "url": "https://www.vbdata.cn/intelDetail/1043681"
+    },
+    {
+      "title": "Maternal plasma cell-free RNA as a predictor of early and late-onset preeclampsia throughout pregnancy",
+      "journal": "Nature Communications",
+      "pubDate": "2025",
+      "domain": "泛血管及器官损伤",
+      "productTag": "cfRNA / 外泌体",
+      "appType": "临床转化应用",
+      "stage": "多中心队列验证",
+      "takeaway": "前瞻队列9586例妊娠，42例早发型+43例晚发型子痫前期与131例正常对照，孕早期cfRNA提前18周预测EOPE（AUC 0.88，外部验证0.87），并呈现肝/肾/蜕膜器官特异性转录改变。",
+      "salesPitch": "以产科子痫前期早筛切入妇幼与生殖中心，推吉因加母体血浆cfRNA早孕风险panel；用器官来源信号（肝/肾/蜕膜）做差异化卖点，先做单中心前瞻小队列再扩多中心。"
+    },
+    {
+      "title": "Epigenome-wide DNA methylation association study of CHIP provides insight into perturbed gene regulation",
+      "journal": "Nature Communications",
+      "pubDate": "2025",
+      "domain": "心血管/CHIP",
+      "productTag": "GM-seq 甲基化",
+      "appType": "科研机制应用",
+      "stage": "科研机制发现",
+      "takeaway": "多族裔meta-EWAS发现数千个与CHIP及DNMT3A/TET2/ASXL1亚型相关CpG位点，孟德尔随机化提示部分位点与心梗、血压、血脂及全因死亡有潜在因果关联。",
+      "salesPitch": "以CHIP心血管风险分层切入体检与心内科，推吉因加GM-seq甲基化检测作为cfDNA突变检测的表观补充，主打老年人群早筛和炎症靶向干预的科研合作。"
+    },
+    {
+      "title": "Circulating Extracellular Vesicles in the Pathogenesis of Heart Failure in Patients With Chronic Kidney Disease",
+      "journal": "Circulation",
+      "pubDate": "2025-11",
+      "domain": "心血管/CHIP",
+      "productTag": "cfRNA / 外泌体",
+      "appType": "科研机制应用",
+      "stage": "科研机制发现",
+      "takeaway": "35例CKD患者+18例健康对照，患者血浆EV诱导心肌细胞凋亡与收缩障碍，EV携带肾源性心毒性miRNA（miR-2110、miR-320b、miR-484等），与NT-proBNP、hs-TnI相关，敲减EV可改善小鼠心功能。",
+      "salesPitch": "以心肾综合征早期心损伤预警切入心内科/肾内科，推吉因加血浆外泌体small RNA测序，重点做CKD人群亚临床心衰分层，可与NT-proBNP联合做产品组合。"
+    },
+    {
+      "title": "Urinary extracellular vesicle RNAs as novel biomarkers for diagnosis and prognosis of lupus nephritis",
+      "journal": "Clinical Kidney Journal",
+      "pubDate": "2025-09",
+      "domain": "风湿免疫SLE/RA",
+      "productTag": "cfRNA / 外泌体",
+      "appType": "临床转化应用",
+      "stage": "多中心队列验证",
+      "takeaway": "27例活动性LN+13例缓解期尿液EV RNA测序，三种机器学习筛选并在143例独立尿液RT-qPCR验证：LINC01127、RUNDC3A-AS1、LRRN3区分活动/缓解（AUC>0.80），后两者还能鉴别III/IV型与V型。",
+      "salesPitch": "以狼疮肾炎无创分型替代重复肾活检切入风湿免疫科与肾内科，推吉因加尿液EV长RNApanel，先做100例横向验证，再做成疗效监测产品。"
+    },
+    {
+      "title": "Extracellular vesicles from bronchoalveolar lavage fluid provide insights into the inhaled corticosteroids treatment response in COPD",
+      "journal": "Respiratory Research",
+      "pubDate": "2025-07",
+      "domain": "呼吸慢病COPD",
+      "productTag": "cfRNA / 外泌体",
+      "appType": "临床转化应用",
+      "stage": "多中心队列验证",
+      "takeaway": "34例COPD患者BALF来源EV蛋白组发现CST家族（尤其CST1）与ICS治疗6个月后FEV1%改善显著相关（r=0.61），可提示ICS应答者。",
+      "salesPitch": "以ICS个体化用药切入呼吸科，推吉因加BALF/痰液外泌体多组学检测；用30-50例随访队列做应答分层，衔接现有雾化/激素治疗方案选择。"
+    },
+    {
+      "title": "SECmeres outperform extracellular vesicles as potential blood RNA biomarkers for Alzheimer’s disease",
+      "journal": "Nature Communications",
+      "pubDate": "2026",
+      "domain": "神经精神AD/卒中",
+      "productTag": "cfRNA / 外泌体",
+      "appType": "科研机制应用",
+      "stage": "科研机制发现",
+      "takeaway": "26例配对脑与血样本（10例病理确诊AD、16例对照）中，亚50nm SECmeres相关RNA区分AD优于小EV（21 vs 11个RNA，P=0.0002），大EV无差异，且SECmeres富集血脑屏障内皮转录本。",
+      "salesPitch": "以AD血液早筛切入神经内科/体检中心，推吉因加血浆EVP-cfRNA分离与测序方案；先与临床合作做小样本盲法验证，主打比传统外泌体更优的血管脑源信号。"
+    },
+    {
+      "title": "An ultrasensitive method for detection of cell-free RNA",
+      "journal": "Nature",
+      "pubDate": "2025-04",
+      "domain": "泛血管及器官损伤",
+      "productTag": "cfRNA / 外泌体",
+      "appType": "临床转化应用",
+      "stage": "多中心队列验证",
+      "takeaway": "RARE-seq对肿瘤来源cfRNA灵敏度较常规RNA-seq高约50倍、检测限0.05%，在369人437份血浆中除肿瘤外还验证了良性肺病评估、组织来源判定、ICU/COVID-19组织损伤及mRNA疫苗应答监测。",
+      "salesPitch": "以RARE-seq同类高灵敏cfRNA检测切入重症/呼吸/移植科的组织损伤无创监测，强调血小板校正与库存样本回溯能力，用少量血浆做概念验证再谈多中心合作。"
+    },
+    {
+      "title": "A microRNA-based dynamic risk score for type 1 diabetes",
+      "journal": "Nature Medicine",
+      "pubDate": "2025-06",
+      "domain": "糖尿病与代谢",
+      "productTag": "cfRNA / 外泌体",
+      "appType": "临床转化应用",
+      "stage": "多中心队列验证",
+      "takeaway": "澳/丹/中国香港/印度4国多中心2204例发现队列+662例独立验证，生成式AI增强的miRNA动态风险评分区分T1D AUC=0.84，并可预测伊马替尼应答和胰岛移植后胰岛素需求。",
+      "salesPitch": "以内分泌科T1D早期分层与误诊鉴别为切口，推吉因加血浆cfRNA/miRNA panel，先做20-30例回顾性样本验证DRS在中国人群表现，再扩展至疗效监测。"
+    }
+  ]
+}
