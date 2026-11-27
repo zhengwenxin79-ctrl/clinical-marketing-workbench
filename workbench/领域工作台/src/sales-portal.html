@@ -71,7 +71,7 @@
         <button @click="activeTab = 'feedback'"
                 :class="activeTab === 'feedback' ? 'bg-white text-blue-600 shadow-xs font-bold' : 'text-slate-600 hover:text-slate-900 font-medium'"
                 class="px-4 py-1.5 rounded-lg text-sm transition-all flex items-center gap-2">
-          <span>📝 拜访日报</span>
+          <span>📝 会场触达与沟通反馈</span>
           <span class="px-2 py-0.2 rounded-full text-xs"
                 :class="activeTab === 'feedback' ? 'bg-blue-50 text-blue-600 font-bold' : 'bg-slate-200 text-slate-600'"
                 x-text="myFeedbacks.length"></span>
@@ -218,7 +218,7 @@
 
                 <button @click="openFeedbackModal(selectedCard)"
                         class="px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl text-sm font-bold shadow-sm transition-all shrink-0 self-start sm:self-center">
-                  📝 填写拜访反馈
+                  📝 填写触达与沟通反馈
                 </button>
               </div>
 
@@ -261,7 +261,7 @@
                      x-text="selectedCard.breakIceScript"></div>
               </div>
 
-              <!-- 3. Two-Column Key Points: 为什么找他 & 进院必问 3 件事 (Short Bullet Tags!) -->
+              <!-- 3. Two-Column Key Points: 为什么找他 & 会场触达必摸清 3 要点 (Short Bullet Tags!) -->
               <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <!-- Left Box: 切入契机与痛点 -->
                 <div class="bg-slate-50/70 rounded-2xl p-5 border border-slate-200/70 space-y-3">
@@ -275,9 +275,9 @@
                   </div>
                 </div>
 
-                <!-- Right Box: 首次进院必摸清 3 件事 (Checklist instead of paragraph!) -->
+                <!-- Right Box: 会场碰面必摸清 3 要点 (Checklist instead of paragraph!) -->
                 <div class="bg-slate-50/70 rounded-2xl p-5 border border-slate-200/70 space-y-3">
-                  <div class="text-sm font-bold text-slate-500">📋 03 · 本次拜访必摸清 3 件事</div>
+                  <div class="text-sm font-bold text-slate-500">📋 03 · 会场碰面必摸清 3 要点</div>
                   <ul class="space-y-2.5 text-sm text-slate-700 font-medium">
                     <template x-for="(chk, idx) in selectedCard.checklist" :key="idx">
                       <li class="flex items-start gap-2.5 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/60">
@@ -491,7 +491,7 @@
                 </div>
               </div>
 
-              <!-- 课题与队列底数要点 (进院必读要点) -->
+              <!-- 课题与队列底数要点 (会场触达必读要点) -->
               <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 space-y-1.5 text-xs">
                 <div class="flex items-start gap-1.5 text-slate-700">
                   <span class="font-bold text-slate-500 shrink-0">🔬 课题:</span>
@@ -535,14 +535,14 @@
     </div>
 
     <!-- ========================================================== -->
-    <!-- TAB 3: 📝 拜访日报 (Clean Timeline Cards)                   -->
+    <!-- TAB 3: 📝 会场触达与沟通反馈 (Clean Timeline Cards)                   -->
     <!-- ========================================================== -->
     <div x-show="activeTab === 'feedback'" class="space-y-5">
       <div class="flex items-center justify-between">
-        <h3 class="font-bold text-slate-900 text-lg">我的拜访记录（已实时同步市场部）</h3>
+        <h3 class="font-bold text-slate-900 text-lg">我的触达与跟进记录（已实时同步市场部）</h3>
         <button @click="openFeedbackModal(selectedCard || myBattleCards[0])"
                 class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-bold shadow-xs transition-all">
-          + 新增拜访日报
+          + 新增触达记录
         </button>
       </div>
 
@@ -594,7 +594,7 @@
     <div @click.outside="showFeedbackModal = false"
          class="bg-white rounded-3xl max-w-xl w-full p-7 shadow-2xl border border-slate-200 space-y-5">
       <div class="flex items-center justify-between border-b border-slate-100 pb-4">
-        <h3 class="text-xl font-bold text-slate-900">📝 记录拜访反馈</h3>
+        <h3 class="text-xl font-bold text-slate-900">📝 记录会场触达与沟通反馈</h3>
         <button @click="fillDemoFeedback()"
                 type="button"
                 class="px-3.5 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-xl text-xs font-bold transition-all">
@@ -605,7 +605,7 @@
       <div class="space-y-4 text-sm">
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <label class="block font-bold text-slate-700 mb-1.5">拜访专家 PI</label>
+            <label class="block font-bold text-slate-700 mb-1.5">触达专家 PI</label>
             <input type="text" x-model="fbForm.piName" class="w-full p-2.5 bg-slate-100 border border-slate-200 rounded-xl font-bold text-slate-900">
           </div>
           <div>
@@ -749,7 +749,7 @@
             <!-- Section 3: 推荐商业切入点与破冰话术 -->
             <div class="bg-gradient-to-r from-blue-50/80 to-indigo-50/80 rounded-2xl p-4 border border-blue-200/70 space-y-2">
               <div class="flex items-center justify-between text-xs font-bold text-blue-900">
-                <span class="flex items-center gap-1.5"><span>💡</span> 推荐拜访破冰话术与切入点</span>
+                <span class="flex items-center gap-1.5"><span>💡</span> 推荐会场破冰与微信跟通话术</span>
                 <button @click="copyIceBreaker(selectedPIModal.iceBreaker || selectedPIModal.breakIceScript)" class="text-blue-600 hover:text-blue-800 text-xs cursor-pointer">📋 复制话术</button>
               </div>
               <p class="text-xs text-blue-950 leading-relaxed font-medium" x-text="selectedPIModal.iceBreaker || selectedPIModal.breakIceScript || ('“' + selectedPIModal.name + '主任您好，拜读了您在近期专科年会上的精彩报告！吉因加在微量样本高通量多组学建库与队列建模上有完备成熟的质控体系，希望能为团队提供技术支持！”')">
@@ -1170,7 +1170,7 @@
           grants: '国家重点研发计划慢阻肺专项 + 国自然重点项目',
           cohort: '慢阻肺早期分子分型大队列 (>800例 诱导痰+外周血)',
           checklist: [
-            '在长沙呼吸年会现场拜访团队核心课题秘书',
+            '在长沙呼吸年会现场接洽团队核心课题秘书并加微信',
             '核实慢阻肺急性加重队列的诱导痰/BALF存量',
             '提供呼吸道双组学联检实测质控报告'
           ],
@@ -1204,7 +1204,7 @@
           grants: '广东省重点领域研发计划 / 国自然面上项目在研',
           cohort: '华南脑小血管病与认知障碍队列 (700例 血浆+脑脊液)',
           checklist: [
-            '在中山论坛期间拜访陆主任随行博后与科研秘书',
+            '在中山论坛期间接洽陆主任随行博后并加微信',
             '确认首期 100 例样本外泌体转录组建库排期',
             '对接中山三院科研经费报销标准'
           ],
@@ -1911,7 +1911,7 @@
           this.fbForm.contactStatusLabel = '已接触面访';
           this.fbForm.ongoingProject = `国家自然科学基金面上项目 / 省级临床医学研究中心重点专项（${name}课题组在研，经费充足）`;
           this.fbForm.cohort = `一线核实：${name}教授团队已冻存 260 例具备完整随访终点的配对血浆与体液样本，对 T10 多组学队列验证很感兴趣，拟下月启动初筛。`;
-          this.fbForm.nextStep = `下周三携医学部同事二次进院提交 200 例蛋白组+转录组报价方案`;
+          this.fbForm.nextStep = `微信发送方案PPT并预约腾讯会议沟通 200 例蛋白组+转录组报价方案`;
         },
 
         submitFeedback() {
@@ -1944,7 +1944,7 @@
             id: 'intel_' + Date.now(),
             piName: this.fbForm.piName,
             hospital: this.fbForm.hospital,
-            type: '销售拜访摸底 · 在研项目与样本队列核实',
+            type: '会场触达与跟进 · 在研项目与样本队列核实',
             content: `【在研项目】${ongoing}；【样本队列】${cohortText}`,
             date: today,
             synced: false
@@ -1958,7 +1958,7 @@
           }
 
           this.showFeedbackModal = false;
-          this.showToast('✓ 拜访反馈已保存并同步至市场部主台！', 'success');
+          this.showToast('✓ 触达与沟通反馈已保存并同步至市场部主台！', 'success');
         }
       };
     };
