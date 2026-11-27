@@ -2721,7 +2721,8 @@
   <div x-show="showAddVisitModal"
        x-cloak
        x-transition.opacity
-       class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+       style="z-index: 80;"
+       class="fixed inset-0 z-[80] bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div @click.outside="showAddVisitModal = false"
          class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-blue-200 space-y-4 my-8">
       
