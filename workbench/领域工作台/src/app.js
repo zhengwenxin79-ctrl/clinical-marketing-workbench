@@ -13846,10 +13846,8 @@ function formatPIEntry(expert, rating, aiCand) {
       for (const block of blocks) {
         // 1. 销售姓名
         let repName = '一线销售代表';
-        const repMatch = block.match(/(?:销售|代表|汇报人|发信人)[：:\s]*([^\s
-,，(（]+)/) ||
-                         block.match(/【(?:拜访日报|日报)】\s*([^\s
-(（]+(?:\s*\([^)]+\))?)/);
+        const repMatch = block.match(/(?:销售|代表|汇报人|发信人)[：:\s]*([^\s\r\n,，(（]+)/) ||
+                         block.match(/【(?:拜访日报|日报)】\s*([^\s\r\n(（]+(?:\s*\([^)]+\))?)/);
         if (repMatch && repMatch[1]) {
           repName = repMatch[1].replace(/【|】/g, '').trim();
         } else {
@@ -13865,8 +13863,7 @@ function formatPIEntry(expert, rating, aiCand) {
 
         // 3. 专家姓名
         let piName = '';
-        const piMatch = block.match(/(?:拜访专家|专家|医生|主任|教授|客户|PI)[：:\s]*([^\s
-,，(（]+)/);
+        const piMatch = block.match(/(?:拜访专家|专家|医生|主任|教授|客户|PI)[：:\s]*([^\s\r\n,，(（]+)/);
         if (piMatch && piMatch[1]) {
           piName = piMatch[1].replace(/教授|院士|主任|博士|医师/g, '').trim();
         } else {
@@ -13889,24 +13886,21 @@ function formatPIEntry(expert, rating, aiCand) {
 
         // 4. 医院
         let hospital = '重点合作三甲医院';
-        const hospMatch = block.match(/(?:医院|就职|单位)[：:\s]*([^\s
-,，]+(?:医院|中心|所|大学))/);
+        const hospMatch = block.match(/(?:医院|就职|单位)[：:\s]*([^\s\r\n,，]+(?:医院|中心|所|大学))/);
         if (hospMatch && hospMatch[1]) {
           hospital = hospMatch[1].trim();
         } else {
           const matchedPI = this.piList.find(p => p.name === piName);
           if (matchedPI) hospital = matchedPI.hospital;
           else {
-            const hDirect = block.match(/([^\s
-,，(（]{2,16}(?:医院|医科大学附属医院|医学中心))/);
+            const hDirect = block.match(/([^\s\r\n,，(（]{2,16}(?:医院|医科大学附属医院|医学中心))/);
             if (hDirect) hospital = hDirect[1].trim();
           }
         }
 
         // 5. 下一步计划
         let nextStep = '协同技术支持提供方案并持续跟进';
-        const nextMatch = block.match(/(?:下一步|后续|计划|待办)[：:\s]*([^
-]+)/);
+        const nextMatch = block.match(/(?:下一步|后续|计划|待办)[：:\s]*([^\r\n]+)/);
         if (nextMatch && nextMatch[1]) nextStep = nextMatch[1].trim();
 
         // 6. 识别匹配产品能力
@@ -13919,9 +13913,7 @@ function formatPIEntry(expert, rating, aiCand) {
 
         // 7. 提取要点内容
         let content = block.replace(/【[^】]+】/g, '')
-          .replace(/(?:销售|代表|汇报人|拜访专家|下一步|后续计划)[：:][^
-]*
-?/g, '')
+          .replace(/(?:销售|代表|汇报人|拜访专家|下一步|后续计划)[：:][^\r\n]*/g, '')
           .trim();
         if (content.length < 10) content = block.trim();
 
@@ -13938,7 +13930,7 @@ function formatPIEntry(expert, rating, aiCand) {
 
       this.extractedGroupReports = results;
       this.isExtractingGroupReports = false;
-      this.showToast(`成功智能抽取 ${results.length} 条群日报，请核对后确认归档`, 'success');
+      this.showToast(成功智能抽取  条群日报，请核对后确认归档, 'success');
     },
 
     confirmBatchGroupReports() {
