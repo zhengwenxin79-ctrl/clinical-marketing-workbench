@@ -625,7 +625,7 @@ def run_product_literature_worker(task_id, product_tag, cli_path):
         f"请立刻使用 WebSearch 检索 2025-2026 年在 Nature/Science/Cell/Lancet/NEJM/JAMA/Circulation/Diabetes Care/Nature Medicine/Immunity 等顶刊发表的、"
         f"聚焦【{prod_desc}】在非肿瘤六大临床领域（糖尿病与代谢、神经精神AD/卒中、呼吸慢病COPD、风湿免疫SLE/RA、心血管/CHIP、泛血管及器官损伤）的最新临床转化与科研应用代表性论文（5至8篇）。"
         f"不需要调用 Write/Bash 写文件，请直接在最终回复末尾输出一个标准 JSON 代码块（以 ```json 开头、``` 结尾），格式为 "
-        f"{{\"items\": [{{\"title\": \"英文或中英文标题\", \"journal\": \"期刊名\", \"pubDate\": \"2025或2026-MM\", \"domain\": \"六大领域之一\", \"productTag\": \"cfRNA / 外泌体|GM-seq 甲基化|单细胞测序|Stereo-seq 时空组学|免疫组库 V(D)J之一\", \"appType\": \"临床转化应用|科研机制应用\", \"stage\": \"早筛转化应用|多中心队列验证|科研机制发现\", \"takeaway\": \"一句话核心临床发现与样本规模\", \"salesPitch\": \"吉因加对应产品销售切入话术\", \"url\": \"https://...\"}}]}}，确保 JSON 语法合法。"
+        f"{{\"items\": [{{\"title\": \"英文或中英文标题\", \"journal\": \"期刊名\", \"pubDate\": \"2025或2026-MM\", \"domain\": \"六大领域之一\", \"productTag\": \"cfRNA / 外泌体 或 GM-seq 甲基化 或 单细胞测序 或 Stereo-seq 时空组学 或 免疫组库 V(D)J之一\", \"appType\": \"临床转化应用 或 科研机制应用\", \"stage\": \"早筛转化应用 或 多中心队列验证 或 科研机制发现\", \"takeaway\": \"一句话核心临床发现与样本规模\", \"salesPitch\": \"吉因加对应产品销售切入话术\", \"url\": \"https://...\"}}]}}，确保 JSON 语法合法。"
     )
 
     logs = [
@@ -647,7 +647,8 @@ def run_product_literature_worker(task_id, product_tag, cli_path):
     env['NO_PROXY'] = '*'
     env['PYTHONIOENCODING'] = 'utf-8'
 
-    cmd = [cli_path, '-p', prompt, '-y', '--output-format', 'json']
+    safe_prompt = prompt.replace('|', ' 或 ').replace('&', ' 与 ').replace('^', '').replace('<', '').replace('>', '')
+    cmd = [cli_path, '-p', safe_prompt, '-y', '--output-format', 'json']
     try:
         stdout_log = os.path.join(OUTBOX_DIR, f"{task_id}_stdout.log")
         stderr_log = os.path.join(OUTBOX_DIR, f"{task_id}_stderr.log")
@@ -1098,7 +1099,7 @@ def run_schedule_deep_scrape_worker(task_id, conf_data, cli_path):
         f"请使用 WebSearch/WebFetch 定向检索医学学术会议【{clean_name}】（领域：{domain}，参考网址：{clean_url}）已公布的详细日程、各分论坛专题、学术讲题、演讲专家及医院。"
         f"若详细日程已发布，抽取4至8个核心报告讲题与讲者名单；若详细日程尚未发布，抽取已公开的分论坛主题与主席专家，并将 schedule_status 设为“部分获取分论坛”或“待日程发布”。"
         f"不需要调用 Write/Bash 写文件，请直接在最终回复末尾输出一个标准 JSON 代码块（以 ```json 开头、``` 结尾），格式为："
-        f"{{\"conference_id\": \"{conf_id}\", \"conference_name\": \"{clean_name}\", \"schedule_status\": \"已公布详细日程|部分获取分论坛|待日程发布\", \"detailed_schedule_url\": \"有效日程链接\", \"topics\": [{{\"name\": \"议题/分论坛名称\", \"boardName\": \"{domain}\", \"summary\": \"核心研讨内容简述\", \"sampleTalk\": \"代表性报告题目\"}}], \"speakers\": [{{\"name\": \"专家姓名\", \"hospital\": \"就职三甲医院/科研机构\", \"topic\": \"报告题目/研讨方向\", \"role\": \"全国学术带头人|专科学术骨干\", \"scoreLabel\": \"重点讲者\"}}]}}，确保 JSON 语法合法。"
+        f"{{\"conference_id\": \"{conf_id}\", \"conference_name\": \"{clean_name}\", \"schedule_status\": \"已公布详细日程 或 部分获取分论坛 或 待日程发布\", \"detailed_schedule_url\": \"有效日程链接\", \"topics\": [{{\"name\": \"议题/分论坛名称\", \"boardName\": \"{domain}\", \"summary\": \"核心研讨内容简述\", \"sampleTalk\": \"代表性报告题目\"}}], \"speakers\": [{{\"name\": \"专家姓名\", \"hospital\": \"就职三甲医院/科研机构\", \"topic\": \"报告题目/研讨方向\", \"role\": \"全国学术带头人 或 专科学术骨干\", \"scoreLabel\": \"重点讲者\"}}]}}，确保 JSON 语法合法。"
     )
 
     logs = [
@@ -1122,7 +1123,8 @@ def run_schedule_deep_scrape_worker(task_id, conf_data, cli_path):
     env['NO_PROXY'] = '*'
     env['PYTHONIOENCODING'] = 'utf-8'
 
-    cmd = [cli_path, '-p', prompt, '-y', '--output-format', 'json']
+    safe_prompt = prompt.replace('|', ' 或 ').replace('&', ' 与 ').replace('^', '').replace('<', '').replace('>', '')
+    cmd = [cli_path, '-p', safe_prompt, '-y', '--output-format', 'json']
     try:
         stdout_log = os.path.join(OUTBOX_DIR, f"{task_id}_stdout.log")
         stderr_log = os.path.join(OUTBOX_DIR, f"{task_id}_stderr.log")

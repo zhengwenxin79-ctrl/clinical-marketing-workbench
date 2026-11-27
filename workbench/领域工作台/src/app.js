@@ -3615,6 +3615,19 @@ function formatPIEntry(expert, rating, aiCand) {
       nextStep: '准备代谢队列方案'
     },
     {
+      id: 'vr_zhang_01',
+      repName: '张敏 (华东大区)',
+      date: '2026-11-22',
+      piName: '张学礼',
+      hospital: '上海市第六人民医院',
+      stageLabel: '第1次 · 课题立项摸底',
+      qualityTag: '四维评分 78分·B级 · 上海六院',
+      ongoingProject: '糖尿病微血管并发症（视网膜+肾病共病）临床转化专项',
+      cohort: '已入组 200 例伴随视网膜病变的糖尿病高深度血浆标本',
+      content: '一线拜访摸底：团队计划针对糖尿病微血管并发症（视网膜+肾病共病）申报新一批临床转化专项，手头有 200 例视网膜病变队列样本，急需高深度血浆蛋白质组学(T14)与转录组学初筛方案报价。',
+      nextStep: '协同吉因加医学部提供 200 例高通量血浆蛋白质组学(T14)整体技术方案与项目报价'
+    },
+    {
       id: 'vr2',
       repName: '张敏 (华东大区)',
       date: '2026-11-22',
@@ -5810,42 +5823,41 @@ function formatPIEntry(expert, rating, aiCand) {
 
     },
 
-    syncIntelToPI(intelItem) {
-
+        syncIntelToPI(intelItem) {
       intelItem.synced = true;
-
       writeStore('clinical-workbench:intel-list:v2', this.intelList);
-
       const targetPI = this.piList.find(p => p.name.includes(intelItem.piName) || intelItem.piName.includes(p.name));
-
       if (targetPI) {
-
         if (!targetPI.syncedIntel) targetPI.syncedIntel = [];
-
         targetPI.syncedIntel.unshift({
-
           id: intelItem.id,
-
           type: intelItem.type,
-
           content: intelItem.content,
-
           date: intelItem.date
-
         });
-
         targetPI.syncedIntelCount = targetPI.syncedIntel.length;
-
         if (targetPI.dimensions && targetPI.dimensions[0]) {
-
           targetPI.dimensions[0].basis += ` [一线回流核实：${intelItem.content}]`;
-
         }
-
       }
 
-      this.showToast(`已将情报回流并校准【${intelItem.piName}】在作战地图中的四维档案！`, 'success');
+      // 同步追加写入 visitReports，确保时间轴与闭环流转即刻呈现
+      const exists = (this.visitReports || []).some(r => r.piName === intelItem.piName && r.content === intelItem.content);
+      if (!exists) {
+        this.visitReports.unshift({
+          id: 'vr_intel_' + (intelItem.id || Date.now()),
+          date: intelItem.date || new Date().toISOString().slice(0, 10),
+          piName: intelItem.piName,
+          hospital: intelItem.hospital || (targetPI ? targetPI.hospital : ''),
+          stageLabel: intelItem.type || '一线情报回流 · 课题与样本摸底',
+          repName: '张敏 (华东大区)',
+          content: intelItem.content,
+          nextStep: '市场部已完成回流校准，协同推进转化方案'
+        });
+        writeStore('clinical-workbench:visit-reports:v2', this.visitReports);
+      }
 
+      this.showToast(`已将情报回流并同步至【${intelItem.piName}】拜访时间轴与四维档案！`, 'success');
     },
 
     // Modals & Drawers
@@ -6346,10 +6358,71 @@ function formatPIEntry(expert, rating, aiCand) {
     getPIVisitTimeline(piName) {
       if (!piName) return [];
       const target = String(piName).trim();
-      return (this.visitReports || []).filter(r => {
-        const n = String(r.piName || '').trim();
-        return n === target || (n && target && (n.includes(target) || target.includes(n)));
+      const list = [];
+      const seen = new Set();
+
+      const normalize = s => String(s || '').trim();
+      const matchName = (n) => {
+        const a = normalize(n);
+        const b = normalize(target);
+        return a === b || (a && b && (a.includes(b) || b.includes(a)));
+      };
+
+      // 1. 优先聚合已录入的拜访报告 (visitReports)
+      (this.visitReports || []).forEach(r => {
+        if (matchName(r.piName)) {
+          const key = normalize(r.date) + '_' + normalize(r.content).slice(0, 30);
+          if (!seen.has(key)) {
+            seen.add(key);
+            list.push(r);
+          }
+        }
       });
+
+      // 2. 深度聚合一线回流情报池 (intelList)
+      (this.intelList || []).forEach(i => {
+        if (matchName(i.piName)) {
+          const key = normalize(i.date) + '_' + normalize(i.content).slice(0, 30);
+          if (!seen.has(key)) {
+            seen.add(key);
+            list.push({
+              id: 'intel_' + i.id,
+              date: i.date || '2026-11-23',
+              piName: i.piName,
+              hospital: i.hospital,
+              stageLabel: i.type || '一线情报回流 · 课题与样本摸底',
+              repName: i.repName || '责任销售 (华东大区)',
+              content: i.content,
+              nextStep: '市场部已完成回流校准，持续协同推进转化方案'
+            });
+          }
+        }
+      });
+
+      // 3. 聚合目标 PI 身上已挂载的 syncedIntel (若有)
+      const targetPI = (this.piList || []).find(p => matchName(p.name));
+      if (targetPI && targetPI.syncedIntel) {
+        targetPI.syncedIntel.forEach(si => {
+          const key = normalize(si.date) + '_' + normalize(si.content).slice(0, 30);
+          if (!seen.has(key)) {
+            seen.add(key);
+            list.push({
+              id: 'synced_' + si.id,
+              date: si.date || '2026-11-23',
+              piName: targetPI.name,
+              hospital: targetPI.hospital,
+              stageLabel: si.type || '已校准回流情报',
+              repName: '责任销售',
+              content: si.content,
+              nextStep: '已沉淀入专家画像'
+            });
+          }
+        });
+      }
+
+      // 按拜访日期倒序排序
+      list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      return list;
     },
 
     openAddVisitModal(pi) {
