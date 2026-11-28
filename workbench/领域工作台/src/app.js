@@ -7849,73 +7849,37 @@ function formatPIEntry(expert, rating, aiCand) {
 
 
       const applyHash = () => {
-
-
-
-        const h = (window.location.hash || '').replace(/^#/, '').split('?')[0];
-
-
-
-        if (!h || h === 'overview' || h === 'home') {
-
-
-
-          this.currentView = 'home';
-
-
-
-        } else if (h === 'topics') {
-
-
-
-          this.openModule('hotspots', 'academic', 'hotspots');
-
-
-
-        } else if (h === 'conferences' || h === 'weekly') {
-
-
-
-          this.openModule('hotspots', 'academic', 'library');
-
-
-
-        } else if (h === 'papers') {
-
-
-
-          this.openModule('hotspots', 'literature');
-
-
-
-        } else if (h === 'experts' || h === 'map') {
-
-
-
-          this.openModule('map');
-
-
-
-        } else if (h === 'market' || h === 'tasks') {
-
-
-
-          this.openModule('tasks', 'conferences');
-
-
-
-        } else if (h === 'sales' || h === 'closedloop') {
-
-
-
-          this.openModule('closedloop', 'reports');
-
-
-
+        const rawHash = (window.location.hash || '').replace(/^#/, '');
+        const [h, hashQuery] = rawHash.split('?');
+        const params = new URLSearchParams(hashQuery || window.location.search || '');
+        const fieldParam = params.get('field') || params.get('domain');
+        if (fieldParam) {
+          if (DOMAIN_ID_TO_NAME[fieldParam]) {
+            this.selectedDomain = DOMAIN_ID_TO_NAME[fieldParam];
+          } else if (DOMAIN_NAME_TO_COLOR[fieldParam] || fieldParam === '全部') {
+            this.selectedDomain = fieldParam;
+          }
         }
 
-
-
+        if (!h || h === 'overview' || h === 'home') {
+          this.currentView = 'home';
+        } else if (h === 'topics') {
+          this.openModule('hotspots', 'academic', 'hotspots');
+        } else if (h === 'conferences' || h === 'weekly') {
+          this.openModule('hotspots', 'academic', 'library');
+        } else if (h === 'audit') {
+          this.openModule('hotspots', 'academic', 'audit');
+        } else if (h === 'schedule') {
+          this.openModule('hotspots', 'academic', 'schedule');
+        } else if (h === 'papers') {
+          this.openModule('hotspots', 'literature');
+        } else if (h === 'experts' || h === 'map') {
+          this.openModule('map');
+        } else if (h === 'market' || h === 'tasks') {
+          this.openModule('tasks', 'conferences');
+        } else if (h === 'sales' || h === 'closedloop') {
+          this.openModule('closedloop', 'reports');
+        }
       };
 
 
@@ -9418,7 +9382,7 @@ function formatPIEntry(expert, rating, aiCand) {
 
     scheduleScrapeMode: 'auto', // 'auto' | 'paste'
 
-
+    forceRegenerateSchema: false,
 
     scheduleScrapePastedText: '',
 
@@ -9830,7 +9794,7 @@ function formatPIEntry(expert, rating, aiCand) {
 
       this.scheduleScrapeMode = 'auto';
 
-
+      this.forceRegenerateSchema = false;
 
       this.scheduleScrapePastedText = '';
 
@@ -9938,7 +9902,11 @@ function formatPIEntry(expert, rating, aiCand) {
 
           schedule_url: conf.scheduleUrl || conf.officialUrl || '',
 
+          expected_dates: conf.date || '',
 
+          source_links: conf.sourceLinks || [],
+
+          force_regenerate: Boolean(this.forceRegenerateSchema),
 
           pasted_text: isManual ? (this.scheduleScrapePastedText || '') : ''
 
@@ -10016,7 +9984,7 @@ function formatPIEntry(expert, rating, aiCand) {
 
 
 
-            if (pd.task_type === 'schedule_deep_scrape') {
+            if (pd.task_type === 'schedule_deep_scrape' && (!data.task_id || !pd.task_id || pd.task_id === data.task_id)) {
 
 
 
@@ -10145,253 +10113,92 @@ function formatPIEntry(expert, rating, aiCand) {
 
 
     applyScrapedScheduleData(conf, schedData) {
-
-
-
       const topics = schedData.topics || [];
-
-
-
       const speakers = schedData.speakers || [];
-
-
-
+      const fullReports = Array.isArray(schedData.reports) ? schedData.reports : [];
       const schedStatus = schedData.schedule_status || '已公布详细日程';
 
-
-
       conf.topicScrapeStatus = 'done';
-
-
-
       conf.schedulePublished = (schedStatus === '已公布详细日程');
+      const realReportCount = Number(schedData.report_count || schedData.total_reports || fullReports.length || 0);
+      const realSessionsCount = Number(schedData.sessions_count || topics.length || 0);
+      const realSpeakersTotal = Number(schedData.speakers_total_count || schedData.speakers_count || speakers.length || 0);
+      const realHospitalsCount = Number(schedData.hospitals_count || 0);
 
+      conf.reportCount = realReportCount > 0 ? realReportCount : (topics.length ? topics.length * 6 : (conf.reportCount || 24));
+      if (realSessionsCount > 0) conf.sessionsCount = realSessionsCount;
+      if (realSpeakersTotal > 0) conf.speakersTotalCount = realSpeakersTotal;
+      if (realHospitalsCount > 0) conf.hospitalsCount = realHospitalsCount;
+      if (schedData.schema_path) conf.schemaPath = schedData.schema_path;
 
-
-      conf.scheduleStatusNote = schedStatus;
-
-
+      conf.scheduleStatusNote = realReportCount > 0
+        ? `全量获取：共解析 ${conf.reportCount} 篇学术报告${realSessionsCount ? ' · ' + realSessionsCount + ' 场专场' : ''}${realSpeakersTotal ? ' · ' + realSpeakersTotal + ' 位讲者' : ''}${realHospitalsCount ? '（覆盖 ' + realHospitalsCount + ' 家机构）' : ''}`
+        : schedStatus;
 
       if (schedData.detailed_schedule_url && schedData.detailed_schedule_url !== '#') {
-
-
-
         conf.scheduleUrl = schedData.detailed_schedule_url;
-
-
-
       }
-
-
-
+      if (fullReports.length) {
+        this.confFullReportsMap = { ...this.confFullReportsMap, [conf.id]: fullReports };
+      }
       if (topics.length) {
-
-
-
         conf.topics = topics.map(t => t.name).join('、');
-
-
-
-        conf.reportCount = Math.max(conf.reportCount || 0, topics.length * 6);
-
-
-
       }
-
-
-
       if (speakers.length) {
-
-
-
         conf.speakers = speakers;
-
-
-
       }
 
-
-
-      topics.forEach((tp, idx) => {
-
-
-
+      topics.slice(0, 12).forEach((tp, idx) => {
         const tid = `TP-DEEP-${conf.id}-${idx}`;
-
-
-
+        const tpRepCnt = Number(tp.reportCount || 8);
         if (!this.hotspotTopics.some(t => t.name === tp.name || t.id === tid)) {
-
-
-
           this.hotspotTopics.unshift({
-
-
-
             id: tid,
-
-
-
             name: `【${conf.abbreviation || conf.title}】${tp.name}`,
-
-
-
             domain: conf.domain,
-
-
-
             boardName: `${conf.domain}前沿专题`,
-
-
-
-            reportCount: 8,
-
-
-
+            reportCount: tpRepCnt,
             paperCount: 2,
-
-
-
-            confCounts: { [conf.id]: 8 },
-
-
-
+            confCounts: { [conf.id]: tpRepCnt },
             confIds: [conf.id],
-
-
-
-            confLabels: `${conf.abbreviation || conf.title}(8条)`,
-
-
-
+            confLabels: `${conf.abbreviation || conf.title}(${tpRepCnt}条)`,
             hasDomestic: true,
-
-
-
             hasIntl: false,
-
-
-
             leaders: (speakers || []).slice(0, 3).map((sp, sidx) => ({
-
-
-
               key: `${conf.id}-SPK-${sidx}`,
-
-
-
               name: sp.name,
-
-
-
               hospital: sp.hospital,
-
-
-
               tierCode: 'national',
-
-
-
               roleLabel: sp.role || '全国学术带头人',
-
-
-
               roleBasis: `${conf.title} 特邀讲者`,
-
-
-
-              scoreLabel: '重点讲者',
-
-
-
+              scoreLabel: sp.scoreLabel || '重点讲者',
               conf: conf.abbreviation || conf.title,
-
-
-
               talkTitle: sp.topic || tp.sampleTalk || tp.name
-
-
-
             })),
-
-
-
             biomarkers: ['多组学分子分型 Panel', '外周血/组织转录组特征'],
-
-
-
             sampleTalk: tp.sampleTalk || tp.name,
-
-
-
             sampleReports: [
-
-
-
               { id: tid + '-R1', conf: conf.abbreviation || conf.title, code: '学术报告', title: tp.sampleTalk || tp.name, date: conf.date ? conf.date.slice(0, 10) : '2026-11' }
-
-
-
             ],
-
-
-
             cutIn: conf.cutIn || `围绕【${conf.title}】${tp.name}，切入吉因加多组学临床转化与队列验证方案。`
-
-
-
           });
-
-
-
         }
-
-
-
       });
 
-
-
       if (speakers.length) {
-
-
-
         this.scrapeConferencePIs(conf);
-
-
-
       } else {
-
-
-
         this.scrapeConferenceTopics(conf);
-
-
-
       }
 
-
-
       writeStore('clinical-workbench:conferences:v1', this.conferences);
-
-
-
-      this.showToast(`🎉【${conf.title}】日程深抓成功！已入库 ${topics.length} 个核心专题与 ${speakers.length} 位讲者 PI！`, 'success');
-
-
-
+      this.showToast(
+        `🎉【${conf.title}】全量日程抓取成功！共提取 ${conf.reportCount} 篇报告${realSessionsCount ? '、' + realSessionsCount + ' 场专场' : ''}与 ${realSpeakersTotal || speakers.length} 位讲者！`,
+        'success'
+      );
       setTimeout(() => {
-
-
-
         this.showScheduleScrapeModal = false;
-
-
-
       }, 1000);
-
-
-
     },
 
 
@@ -10604,7 +10411,7 @@ function formatPIEntry(expert, rating, aiCand) {
 
 
 
-        const existingPI = this.piList.find(p => p.name === cleanName || p.name.includes(cleanName) || cleanName.includes(p.name));
+        const existingPI = this.piList.find(p => p.name === cleanName);
 
 
 
@@ -10696,11 +10503,9 @@ function formatPIEntry(expert, rating, aiCand) {
 
 
 
-        } else {
+        } else if (addedCount < 30) {
 
-
-
-          this.piList.unshift({
+          this.piList.push({
 
 
 
@@ -12584,24 +12389,46 @@ function formatPIEntry(expert, rating, aiCand) {
 
     showConferenceModal: false,
 
-
-
     selectedConf: null,
 
+    confFullReportsMap: {},
 
+    confReportSearchQuery: '',
 
-    openConferenceDetail(conf) {
+    isLoadingConfReports: false,
 
-
-
+    async openConferenceDetail(conf) {
       this.selectedConf = conf;
-
-
-
+      this.confReportSearchQuery = '';
       this.showConferenceModal = true;
+      if (conf && conf.id && (!this.confFullReportsMap[conf.id] || !this.confFullReportsMap[conf.id].length)) {
+        this.isLoadingConfReports = true;
+        try {
+          const res = await fetch('http://127.0.0.1:8899/api/mailbox/schedule-archive?conf_id=' + encodeURIComponent(conf.id));
+          const payload = await res.json();
+          if (payload && payload.success && payload.data && Array.isArray(payload.data.reports)) {
+            this.confFullReportsMap = { ...this.confFullReportsMap, [conf.id]: payload.data.reports };
+          }
+        } catch (e) {
+          // 离线状态忽略归档拉取
+        } finally {
+          this.isLoadingConfReports = false;
+        }
+      }
+    },
 
-
-
+    getFilteredConfReports(conf) {
+      if (!conf || !conf.id) return [];
+      const list = this.confFullReportsMap[conf.id] || [];
+      const q = (this.confReportSearchQuery || '').trim().toLowerCase();
+      if (!q) return list;
+      return list.filter(r =>
+        (r.topic && r.topic.toLowerCase().includes(q)) ||
+        (r.speaker && r.speaker.toLowerCase().includes(q)) ||
+        (r.hospital && r.hospital.toLowerCase().includes(q)) ||
+        (r.session && r.session.toLowerCase().includes(q)) ||
+        (r.date && r.date.toLowerCase().includes(q))
+      );
     },
 
 

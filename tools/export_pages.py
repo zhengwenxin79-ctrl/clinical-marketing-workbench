@@ -20,13 +20,15 @@ ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 WORKBENCH = ROOT / "workbench"
 
-def copy_folder_clean(src: Path, dst: Path):
+def copy_folder_clean(src: Path, dst: Path, skip_names=()):
     if not src.is_dir():
         return
     dst.mkdir(parents=True, exist_ok=True)
     for item in src.iterdir():
-        # skip git, node_modules, temp or pycache
-        if item.name.startswith(".") or item.name in ("__pycache__", "node_modules"):
+        # skip git, node_modules, temp, pycache, or dev-server junctions
+        if item.name.startswith(".") or item.name in ("__pycache__", "node_modules") or item.name in skip_names:
+            continue
+        if item.is_symlink() or getattr(item.stat(follow_symlinks=False), "st_reparse_tag", 0) != 0:
             continue
         dest_item = dst / item.name
         if item.is_dir():
@@ -47,7 +49,7 @@ def export_all():
     # 2. Copy workbench/领域工作台
     domain_wb = WORKBENCH / "领域工作台"
     dist_domain_wb = DIST / "workbench/领域工作台"
-    copy_folder_clean(domain_wb, dist_domain_wb)
+    copy_folder_clean(domain_wb, dist_domain_wb, skip_names=("标志物视图", "论文视图", "会议视图", "会议总入口", "领域工作台"))
     print("  -> Staged workbench/领域工作台/ (index.html, src, etc.).")
 
     # 3. Create root index.html:

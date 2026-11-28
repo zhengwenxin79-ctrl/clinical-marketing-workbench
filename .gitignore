@@ -14,3 +14,12 @@ Desktop.ini
 handoff/acceptance/build-preview/
 .handoff_tmp/
 collector/monitoring/runs/
+workbench/领域工作台/标志物视图
+workbench/领域工作台/论文视图
+workbench/领域工作台/会议视图
+workbench/领域工作台/会议总入口
+workbench/领域工作台/领域工作台/
+workbench/agent_mailbox/inbox/schedule_task.json
+workbench/agent_mailbox/outbox/TASK-SCHED-*
+workbench/agent_mailbox/outbox/latest_sample_snapshot.json
+workbench/agent_mailbox/outbox/schedules/

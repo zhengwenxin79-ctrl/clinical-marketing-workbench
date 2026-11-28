@@ -1,8 +1,8 @@
 {
   "result": "generated",
   "database_sha256": "645adc48a9af2eb67a9df04a0f4990fce706a5a4fcf2fe467c8e2372f0e78568",
-  "html_sha256": "0cdba28a1b890b451dd1bde37a9ef368a64c6981636e62161cbf8b31964424a9",
-  "snapshot_sha256": "8d779b25bf001724c85c8df945f03f8e7eef60d8fd83ad580b08c9a1782eea0a",
+  "html_sha256": "fc6b4887b8a39b1c1cd4194e2906402cb48b4ce80e9c6bbf631fb1e74d925857",
+  "snapshot_sha256": "cc66fd15393034dabeea652ceba3b6dd153e3b9c9733e61578dc78980b93310e",
   "counts": {
     "boards": 12,
     "topics": 66,

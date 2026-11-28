@@ -1,0 +1,57 @@
+{
+  "schema_id": "cnconf_msite_schedule",
+  "domain_patterns": [
+    "cnconf.com"
+  ],
+  "mode": "crawl4ai_css",
+  "entry_rule": {
+    "auto_discover_schedule_link": true,
+    "url_path_override": "/msite/program/details/cn/?d=&h=&g=&r=",
+    "render_js": false,
+    "follow_date_links_selector": ""
+  },
+  "session_selector": "div.program-item-title div.left",
+  "crawl4ai_schema": {
+    "name": "ConferenceScheduleReports",
+    "baseSelector": "tbody > tr",
+    "fields": [
+      {
+        "name": "sn",
+        "selector": "td:nth-child(1)",
+        "type": "text"
+      },
+      {
+        "name": "time",
+        "selector": "td:nth-child(2)",
+        "type": "text"
+      },
+      {
+        "name": "talk_type",
+        "selector": "td:nth-child(3)",
+        "type": "text"
+      },
+      {
+        "name": "topic",
+        "selector": "td:nth-child(4) p, td:nth-child(4)",
+        "type": "text"
+      },
+      {
+        "name": "speakers",
+        "selector": "table.childTable tr",
+        "type": "nested_list",
+        "fields": [
+          {
+            "name": "name",
+            "selector": "td:nth-child(1) span, td:nth-child(1) a",
+            "type": "text"
+          },
+          {
+            "name": "hospital",
+            "selector": "td:nth-child(2) span, td:nth-child(2)",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -2,6 +2,12 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+  <script>
+    // 默认无缝重定向至最新 V3 四步闭环工作台内置审核中心（如需访问旧版离线沙盒，附加 ?legacy=1）
+    if (window.location.search.indexOf('legacy=1') === -1) {
+      window.location.replace('index.html#audit');
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>会议审核与动态入库 - 临床科研智能营销工作台</title>
   <style>

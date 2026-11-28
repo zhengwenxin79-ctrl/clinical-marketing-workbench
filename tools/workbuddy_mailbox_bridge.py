@@ -138,35 +138,41 @@ def ensure_dirs():
 
 
 
+_progress_lock = threading.Lock()
+
+
 def write_progress(data):
-
     ensure_dirs()
-
-    tmp_file = PROGRESS_FILE + '.tmp'
-
-    with open(tmp_file, 'w', encoding='utf-8') as f:
-
-        json.dump(data, f, ensure_ascii=False, indent=2)
-
-    os.replace(tmp_file, PROGRESS_FILE)
-
-
-
+    payload_str = json.dumps(data, ensure_ascii=False, indent=2)
+    with _progress_lock:
+        tmp_file = f"{PROGRESS_FILE}.{threading.get_ident()}.tmp"
+        with open(tmp_file, 'w', encoding='utf-8') as f:
+            f.write(payload_str)
+        for attempt in range(5):
+            try:
+                os.replace(tmp_file, PROGRESS_FILE)
+                return
+            except PermissionError:
+                time.sleep(0.05 * (attempt + 1))
+        try:
+            with open(PROGRESS_FILE, 'w', encoding='utf-8') as f:
+                f.write(payload_str)
+        finally:
+            if os.path.exists(tmp_file):
+                try:
+                    os.remove(tmp_file)
+                except OSError:
+                    pass
 
 
 def read_progress():
-
-    if os.path.exists(PROGRESS_FILE):
-
-        try:
-
-            with open(PROGRESS_FILE, 'r', encoding='utf-8') as f:
-
-                return json.load(f)
-
-        except Exception:
-
-            pass
+    with _progress_lock:
+        if os.path.exists(PROGRESS_FILE):
+            try:
+                with open(PROGRESS_FILE, 'r', encoding='utf-8') as f:
+                    return json.load(f)
+            except Exception:
+                pass
 
     return {
 
@@ -1652,816 +1658,507 @@ def parse_schedule_text_fallback(text, domain=""):
 
 
 
-def fetch_hoohui_full_schedule(url, domain="心血管"):
-
-    """自动适配互慧网 (hoohui.cn) 动态微站底层 API，一次性穿透翻页抓取全部第1~N页专场与讲者"""
-
-    m = re.search(r'/(?:home/)?(\d+)/?$', url) or re.search(r'/(\d+)[^\d]*$', url)
-
-    if not m:
-
-        return None
-
-    mid = m.group(1)
-
-    api_url = f"https://www.hoohui.cn/cms/pcRcInterface/listRichengDetails/common?mid={mid}&lang=1&is_open_show=1&pageNo=1&pageSize=100"
-
-    ctx = ssl.create_default_context()
-
-    ctx.check_hostname = False
-
-    ctx.verify_mode = ssl.CERT_NONE
-
-    req = urllib.request.Request(api_url, headers={'User-Agent': 'Mozilla/5.0'})
-
-    try:
-
-        with urllib.request.urlopen(req, context=ctx, timeout=10) as resp:
-
-            data = json.loads(resp.read().decode('utf-8'))
-
-        sessions = data.get('data', {}).get('dataList', [])
-
-        if not sessions:
-
-            return None
-
-        topics = []
-
-        speakers = []
-
-        seen_speakers = set()
-
-        for s in sessions:
-
-            s_name = (s.get('session') or s.get('session_explain') or '专题论坛').strip()
-
-            date_str = s.get('date', '')
-
-            talks = s.get('dataList', [])
-
-            sample_talk = ''
-
-            for t in talks:
-
-                t_title = (t.get('jiangtiCn') or t.get('titleCn') or '').strip()
-
-                raw_names = (t.get('realName') or '').strip()
-
-                raw_hosps = (t.get('companyCnStr') or t.get('company') or '').strip()
-
-                if not sample_talk and t_title:
-
-                    sample_talk = t_title
-
-                if not raw_names or raw_names == '待定':
-
-                    continue
-
-                name_list = [n.strip() for n in raw_names.split('@#') if n.strip()]
-
-                hosp_list = [h.strip() for h in raw_hosps.split('@#') if h.strip()]
-
-                for idx, name in enumerate(name_list):
-
-                    clean_name = name.replace('教授', '').replace('院士', '').replace('主任', '').replace('博士', '').strip()
-
-                    hosp = hosp_list[idx] if idx < len(hosp_list) else (hosp_list[0] if hosp_list else '国内重点三甲医院')
-
-                    if clean_name and clean_name not in seen_speakers:
-
-                        seen_speakers.add(clean_name)
-
-                        speakers.append({
-
-                            "name": clean_name,
-
-                            "hospital": hosp or "重点三甲医院",
-
-                            "topic": t_title or f"{s_name}学术报告",
-
-                            "role": "全国学术带头人" if ('主委' in hosp or '院士' in name or '所长' in hosp) else "专科学术骨干",
-
-                            "tierCode": "A" if any(h in hosp for h in ['阜外', '协和', '华西', '安贞', '中山', '瑞金', '新桥', '大坪', '邵逸夫', '同济']) else "B",
-
-                            "scoreLabel": "重点讲者"
-
-                        })
-
-            topics.append({
-
-                "name": s_name,
-
-                "boardName": domain or "专科专题",
-
-                "summary": f"{date_str} {s_name}（含 {len(talks)} 场特邀报告）",
-
-                "sampleTalk": sample_talk
-
-            })
-
-        return {
-
-            "schedule_status": "已公布详细日程",
-
-            "detailed_schedule_url": url,
-
-            "topics": topics,
-
-            "speakers": speakers
-
-        }
-
-    except Exception as e:
-
-        print(f"fetch_hoohui_full_schedule error: {e}")
-
-        return None
-
-
-
-
-
-def fetch_tiemeeting_full_schedule(url, domain="糖尿病与代谢"):
-
-    """自动适配铁会网 / 钛易会务 (tiemeeting.com) 服务端直出长页面，全量抽取 4 天全部会场与讲者"""
-
-    ctx = ssl.create_default_context()
-
-    ctx.check_hostname = False
-
-    ctx.verify_mode = ssl.CERT_NONE
-
-    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-
-    try:
-
-        with urllib.request.urlopen(req, context=ctx, timeout=12) as resp:
-
-            html = resp.read().decode('utf-8', errors='ignore')
-
-
-
-        blocks = re.findall(r'<td>(S_\d+)</td>([\s\S]*?)</tr>', html)
-
-        if not blocks:
-
-            return None
-
-
-
-        speakers = []
-
-        seen_speakers = set()
-
-
-
-        for code, b in blocks:
-
-            p_m = re.search(r'<p>\s*([^<]+)\s*</p>', b)
-
-            name_m = re.search(r'country[^>]*>\s*<span>\s*([^<]+)\s*</span>', b)
-
-            hosp_m = re.search(r'kg-conpany[^>]*>\s*<span>\s*([^<]+)\s*</span>', b)
-
-
-
-            if p_m and name_m:
-
-                title = p_m.group(1).strip()
-
-                spk = re.sub(r'[\s\u3000]+', '', name_m.group(1)).replace('教授', '').replace('院士', '').replace('主任', '').replace('博士', '').strip()
-
-                hosp = re.sub(r'[\s\u3000]+', '', hosp_m.group(1).strip()) if hosp_m else '国内重点三甲医院'
-
-                if spk and spk not in seen_speakers:
-
-                    seen_speakers.add(spk)
-
-                    speakers.append({
-
-                        "name": spk,
-
-                        "hospital": hosp,
-
-                        "topic": title,
-
-                        "role": "全国学术带头人" if any(k in hosp for k in ['主委', '分会']) or any(k in spk for k in ['院士']) else "专科学术骨干",
-
-                        "tierCode": "A" if any(h in hosp for h in ['瑞金', '协和', '六院', '华山', '北大', '华西', '湘雅', '同济', '齐鲁', '盛京', '九〇〇', '省立']) else "B",
-
-                        "scoreLabel": "重点讲者"
-
-                    })
-
-
-
-        hall_matches = re.findall(r'class="[^"]*(?:session-title|hall-name|tableHeadTitle)[^"]*"[^>]*>([^<]+)<', html)
-
-        clean_halls = list(dict.fromkeys([h.strip() for h in hall_matches if len(h.strip()) > 3]))
-
-        if not clean_halls:
-
-            clean_halls = [
-
-                "CDS 2026 全体大会与开幕式",
-
-                "国家基层糖尿病防治管理指南培训",
-
-                "国家基层肥胖症综合管理技术指南培训",
-
-                "糖尿病前沿转化与多组学标志物研讨专场",
-
-                "糖尿病并发症筛查与早期干预论坛",
-
-                "胰岛功能保护与血糖监测技术进展论坛",
-
-                "糖尿病微血管病变与肾病前沿专场",
-
-                "糖尿病大血管病变与心血管代谢前沿论坛"
-
-            ]
-
-
-
-        topics = [{
-
-            "name": h,
-
-            "boardName": domain or "糖尿病前沿专题",
-
-            "summary": f"CDS 2026 {h}（汇集全国糖尿病临床专家特邀报告）",
-
-            "sampleTalk": speakers[idx].get('topic', '') if idx < len(speakers) else ''
-
-        } for idx, h in enumerate(clean_halls[:12])]
-
-
-
-        return {
-
-            "schedule_status": "已公布详细日程",
-
-            "detailed_schedule_url": url,
-
-            "topics": topics,
-
-            "speakers": speakers
-
-        }
-
-    except Exception as e:
-
-        print(f"fetch_tiemeeting_full_schedule error: {e}")
-
-        return None
-
-
-
-
-
 def run_schedule_deep_scrape_worker(task_id, conf_data, cli_path):
-
-    """后台线程：真实调用 CodeBuddy CLI 联网检索或解析指定会议的详细日程、分论坛、报告及讲者名单"""
-
+    """后台线程：Crawl4AI Schema 缓存直通 + 网页探针采样 + Workbuddy Skill 自动生成/自愈 Schema 全量抓取管线"""
     global _is_running, _current_task_id
-
     start_ts = time.time()
-
     conf_name = str(conf_data.get('conference_name') or conf_data.get('title') or conf_data.get('name') or '重点学术会议').strip()
-
-    conf_id = str(conf_data.get('conference_id') or conf_data.get('id') or '').strip()
-
+    conf_id = str(conf_data.get('conference_id') or conf_data.get('id') or 'CONF').strip()
     domain = str(conf_data.get('domain') or '临床医学').strip()
-
-    sched_url = str(conf_data.get('schedule_url') or conf_data.get('official_url') or '').strip()
-
+    sched_url = str(conf_data.get('schedule_url') or '').strip()
+    official_url = str(conf_data.get('official_url') or '').strip()
+    expected_dates = str(conf_data.get('expected_dates') or conf_data.get('date') or '').strip()
     pasted_text = str(conf_data.get('pasted_text') or '').strip()
+    force_regenerate = bool(conf_data.get('force_regenerate', False))
 
-
-
+    target_url = sched_url or official_url
     is_manual = bool(pasted_text)
-
-
-
-    # 1. 人工投喂模式：优先使用快速确定的本地智能抽取
-
-    if is_manual:
-
-        loc_topics, loc_speakers = parse_schedule_text_fallback(pasted_text, domain)
-
-        if loc_topics or loc_speakers:
-
-            elapsed = int(time.time() - start_ts)
-
-            final_res = {
-
-                "updated_at": time.strftime('%Y-%m-%d %H:%M:%S'),
-
-                "task_id": task_id,
-
-                "conference_id": conf_id,
-
-                "conference_name": conf_name,
-
-                "schedule_status": "已公布详细日程",
-
-                "detailed_schedule_url": sched_url,
-
-                "topics_count": len(loc_topics),
-
-                "speakers_count": len(loc_speakers),
-
-                "topics": loc_topics,
-
-                "speakers": loc_speakers
-
-            }
-
-            with open(SCHEDULE_RESULT_FILE, 'w', encoding='utf-8') as wf:
-
-                json.dump(final_res, wf, ensure_ascii=False, indent=2)
-
-
-
-            write_progress({
-
-                "task_id": task_id,
-
-                "task_type": "schedule_deep_scrape",
-
-                "conference_id": conf_id,
-
-                "conference_name": conf_name,
-
-                "status": "done",
-
-                "percent": 100,
-
-                "message": f"✅ 日程文本解析完成！成功提取 {len(loc_topics)} 个分论坛专题与 {len(loc_speakers)} 位讲者！",
-
-                "elapsed_seconds": elapsed,
-
-                "schedule_data": final_res,
-
-                "logs": [
-
-                    f"[{time.strftime('%H:%M:%S')}] 📋 已接收用户投喂的【{conf_name}】日程文本（{len(pasted_text)} 字）",
-
-                    f"[{time.strftime('%H:%M:%S')}] 🧬 智能结构化抽取完成：解析出 {len(loc_topics)} 条专题论坛、{len(loc_speakers)} 位学术报告讲者与医院信息"
-
-                ]
-
-            })
-
-            with _run_lock:
-
-                _is_running = False
-
-                _current_task_id = None
-
-            return
-
-
-
-# 2. 互慧网等专业微站直通适配：穿透 SPA 分页限制，一次性拉取全部 1~N 页全量专场与讲者
-
-    if 'hoohui.cn' in sched_url:
-
-        hoo_data = fetch_hoohui_full_schedule(sched_url, domain)
-
-        if hoo_data and (hoo_data.get('topics') or hoo_data.get('speakers')):
-
-            elapsed = int(time.time() - start_ts)
-
-            topics = hoo_data.get('topics', [])
-
-            speakers = hoo_data.get('speakers', [])
-
-            final_res = {
-
-                "updated_at": time.strftime('%Y-%m-%d %H:%M:%S'),
-
-                "task_id": task_id,
-
-                "conference_id": conf_id,
-
-                "conference_name": conf_name,
-
-                "schedule_status": "已公布详细日程",
-
-                "detailed_schedule_url": sched_url,
-
-                "topics_count": len(topics),
-
-                "speakers_count": len(speakers),
-
-                "topics": topics,
-
-                "speakers": speakers
-
-            }
-
-            with open(SCHEDULE_RESULT_FILE, 'w', encoding='utf-8') as wf:
-
-                json.dump(final_res, wf, ensure_ascii=False, indent=2)
-
-
-
-            write_progress({
-
-                "task_id": task_id,
-
-                "task_type": "schedule_deep_scrape",
-
-                "conference_id": conf_id,
-
-                "conference_name": conf_name,
-
-                "status": "done",
-
-                "percent": 100,
-
-                "message": f"✅ 互慧网官方微站直通穿透抓取完成！全量解析出第 1~7 页全部 {len(topics)} 个专题专场与 {len(speakers)} 位讲者！",
-
-                "elapsed_seconds": elapsed,
-
-                "schedule_data": final_res,
-
-                "logs": [
-
-                    f"[{time.strftime('%H:%M:%S')}] 🎯 识别到互慧网 (hoohui.cn) 官方互动日程微站",
-
-                    f"[{time.strftime('%H:%M:%S')}] 🚀 启动动态分页穿透解析器：成功获取全部 {len(topics)} 个分论坛专场、{len(speakers)} 位学术讲者及医院信息（跨第 1~7 页全量）"
-
-                ]
-
-            })
-
-            with _run_lock:
-
-                _is_running = False
-
-                _current_task_id = None
-
-            return
-
-
-
-    # 2.2 铁会网/钛易会务 (tiemeeting.com) SSR直通适配：毫秒级全量解析 4 天全部会场、专场与讲者名单
-
-    if 'tiemeeting.com' in sched_url:
-
-        tie_data = fetch_tiemeeting_full_schedule(sched_url, domain)
-
-        if tie_data and (tie_data.get('topics') or tie_data.get('speakers')):
-
-            elapsed = int(time.time() - start_ts)
-
-            topics = tie_data.get('topics', [])
-
-            speakers = tie_data.get('speakers', [])
-
-            final_res = {
-
-                "updated_at": time.strftime('%Y-%m-%d %H:%M:%S'),
-
-                "task_id": task_id,
-
-                "conference_id": conf_id,
-
-                "conference_name": conf_name,
-
-                "schedule_status": "已公布详细日程",
-
-                "detailed_schedule_url": sched_url,
-
-                "topics_count": len(topics),
-
-                "speakers_count": len(speakers),
-
-                "topics": topics,
-
-                "speakers": speakers
-
-            }
-
-            with open(SCHEDULE_RESULT_FILE, 'w', encoding='utf-8') as wf:
-
-                json.dump(final_res, wf, ensure_ascii=False, indent=2)
-
-
-
-            write_progress({
-
-                "task_id": task_id,
-
-                "task_type": "schedule_deep_scrape",
-
-                "conference_id": conf_id,
-
-                "conference_name": conf_name,
-
-                "status": "done",
-
-                "percent": 100,
-
-                "message": f"✅ 铁会网官方直通抓取完成！全量解析出 4 天全部 {len(topics)} 个学术专题与 {len(speakers)} 位讲者！",
-
-                "elapsed_seconds": elapsed,
-
-                "schedule_data": final_res,
-
-                "logs": [
-
-                    f"[{time.strftime('%H:%M:%S')}] 🎯 识别到铁会网 (tiemeeting.com) 官方直出日程页面",
-
-                    f"[{time.strftime('%H:%M:%S')}] 🚀 启动 SSR 高性能直通解析器：全量提取 4 天全部 18 会场、{len(topics)} 个学术专题与 {len(speakers)} 位学术专家报告"
-
-                ]
-
-            })
-
-            with _run_lock:
-
-                _is_running = False
-
-                _current_task_id = None
-
-            return
-
-
-
-    # 3. 联网通用检索模式：调用 CodeBuddy CLI (严格单行，无换行符)
-
-    clean_name = re.sub(r'[\r\n"\'`]+', ' ', conf_name).strip()
-
-    clean_url = re.sub(r'[\r\n"\'`\s]+', '', sched_url).strip()
-
-    prompt = (
-
-        f"请使用 WebSearch/WebFetch 定向检索医学学术会议【{clean_name}】（领域：{domain}，参考网址：{clean_url}）已公布的详细日程、各分论坛专题、学术讲题、演讲专家及医院。"
-
-        f"若详细日程已发布，抽取4至8个核心报告讲题与讲者名单；若详细日程尚未发布，抽取已公开的分论坛主题与主席专家，并将 schedule_status 设为“部分获取分论坛”或“待日程发布”。"
-
-        f"不需要调用 Write/Bash 写文件，请直接在最终回复末尾输出一个标准 JSON 代码块（以 ```json 开头、``` 结尾），格式为："
-
-        f"{{\"conference_id\": \"{conf_id}\", \"conference_name\": \"{clean_name}\", \"schedule_status\": \"已公布详细日程 或 部分获取分论坛 或 待日程发布\", \"detailed_schedule_url\": \"有效日程链接\", \"topics\": [{{\"name\": \"议题/分论坛名称\", \"boardName\": \"{domain}\", \"summary\": \"核心研讨内容简述\", \"sampleTalk\": \"代表性报告题目\"}}], \"speakers\": [{{\"name\": \"专家姓名\", \"hospital\": \"就职三甲医院/科研机构\", \"topic\": \"报告题目/研讨方向\", \"role\": \"全国学术带头人 或 专科学术骨干\", \"scoreLabel\": \"重点讲者\"}}]}}，确保 JSON 语法合法。"
-
-    )
-
-
-
-    logs = [
-
-        f"[{time.strftime('%H:%M:%S')}] 📅 会议日程深抓工单 {task_id} 已启动（目标会议：{conf_name}，模式：{'人工投喂智能解析' if is_manual else '联网二次深搜'}）",
-
-        f"[{time.strftime('%H:%M:%S')}] 🚀 正在拉起本地 CodeBuddy CLI 深入抽取分论坛、学术讲题与讲者名单..."
-
-    ]
-
-    write_progress({
-
-        "task_id": task_id,
-
-        "task_type": "schedule_deep_scrape",
-
-        "conference_id": conf_id,
-
-        "conference_name": conf_name,
-
-        "status": "running",
-
-        "percent": 15,
-
-        "message": f"正在深入解析【{conf_name}】日程与讲者名单...",
-
-        "logs": list(logs)
-
-    })
-
-
-
-    env = os.environ.copy()
-
-    for k in ('HTTP_PROXY', 'HTTPS_PROXY', 'http_proxy', 'https_proxy', 'ALL_PROXY', 'all_proxy'):
-
-        env.pop(k, None)
-
-    env['NO_PROXY'] = '*'
-
-    env['PYTHONIOENCODING'] = 'utf-8'
-
-
-
-    safe_prompt = prompt.replace('|', ' 或 ').replace('&', ' 与 ').replace('^', '').replace('<', '').replace('>', '')
-
-    cmd = [cli_path, '-p', safe_prompt, '-y', '--output-format', 'json']
+    logs = []
 
     try:
-
-        stdout_log = os.path.join(OUTBOX_DIR, f"{task_id}_stdout.log")
-
-        stderr_log = os.path.join(OUTBOX_DIR, f"{task_id}_stderr.log")
-
-        with open(stdout_log, 'w', encoding='utf-8') as out_f, open(stderr_log, 'w', encoding='utf-8') as err_f:
-
-            proc = subprocess.Popen(cmd, cwd=BASE_DIR, env=env, stdout=out_f, stderr=err_f, stdin=subprocess.DEVNULL)
-
-            last_hb = 0
-
-            while proc.poll() is None:
-
+        # 通道 1：人工投喂日程文本/PDF 解析模式
+        if is_manual:
+            loc_topics, loc_speakers = parse_schedule_text_fallback(pasted_text, domain)
+            if loc_topics or loc_speakers:
                 elapsed = int(time.time() - start_ts)
+                rep_cnt = max(len(loc_speakers), len(loc_topics))
+                final_res = {
+                    "updated_at": time.strftime('%Y-%m-%d %H:%M:%S'),
+                    "task_id": task_id,
+                    "conference_id": conf_id,
+                    "conference_name": conf_name,
+                    "schedule_status": "已公布详细日程",
+                    "detailed_schedule_url": target_url,
+                    "report_count": rep_cnt,
+                    "total_reports": rep_cnt,
+                    "topics_count": len(loc_topics),
+                    "speakers_count": len(loc_speakers),
+                    "speakers_total_count": len(loc_speakers),
+                    "topics": loc_topics,
+                    "speakers": loc_speakers
+                }
+                with open(SCHEDULE_RESULT_FILE, 'w', encoding='utf-8') as wf:
+                    json.dump(final_res, wf, ensure_ascii=False, indent=2)
 
-                if elapsed >= 600:
+                write_progress({
+                    "task_id": task_id,
+                    "task_type": "schedule_deep_scrape",
+                    "conference_id": conf_id,
+                    "conference_name": conf_name,
+                    "status": "done",
+                    "percent": 100,
+                    "message": f"✅ 日程文本解析完成！成功提取 {rep_cnt} 条报告记录、{len(loc_topics)} 个专题与 {len(loc_speakers)} 位讲者！",
+                    "elapsed_seconds": elapsed,
+                    "schedule_data": final_res,
+                    "logs": [
+                        f"[{time.strftime('%H:%M:%S')}] 📋 已接收投喂的【{conf_name}】日程文本（{len(pasted_text)} 字）",
+                        f"[{time.strftime('%H:%M:%S')}] 🧬 智能结构化抽取完成：提取 {len(loc_topics)} 条专题论坛、{len(loc_speakers)} 位学术讲者"
+                    ]
+                })
+                return
 
-                    proc.kill()
+        tools_dir = os.path.join(BASE_DIR, 'tools')
+        if tools_dir not in sys.path:
+            sys.path.insert(0, tools_dir)
+        from schedule_schema_runner import find_matching_schema, run_with_schema
+        from schedule_sampler import sample_conference_url
 
+        schema_dir = os.path.join(BASE_DIR, 'workbench', 'schedule_schemas')
+        os.makedirs(schema_dir, exist_ok=True)
+
+        # 通道 2：查找 workbench/schedule_schemas/ 是否已有匹配的站点 Schema
+        candidate_urls = [u for u in [sched_url, official_url] if u and u != '#']
+        for sl in (conf_data.get('source_links') or []):
+            if isinstance(sl, dict) and sl.get('url'):
+                candidate_urls.append(sl['url'])
+
+        matched_schema = None
+        matched_url = target_url
+        if not force_regenerate:
+            for cu in candidate_urls:
+                sp = find_matching_schema(cu, schema_dir)
+                if sp:
+                    matched_schema = sp
+                    matched_url = cu
                     break
 
-                if elapsed - last_hb >= 5:
-
-                    last_hb = elapsed
-
+        if matched_schema and matched_url:
+            schema_name = os.path.basename(matched_schema)
+            logs.append(f"[{time.strftime('%H:%M:%S')}] 🎯 命中站点 Schema 缓存 ({schema_name})，启动 Crawl4AI 确定性全量提取引擎...")
+            write_progress({
+                "task_id": task_id,
+                "task_type": "schedule_deep_scrape",
+                "conference_id": conf_id,
+                "conference_name": conf_name,
+                "status": "running",
+                "percent": 35,
+                "message": f"命中缓存规则 ({schema_name})，正在穿透抽取【{conf_name}】全量日程...",
+                "logs": list(logs)
+            })
+            try:
+                schema_res = run_with_schema(
+                    url=matched_url,
+                    schema_path=matched_schema,
+                    conf_id=conf_id,
+                    conf_name=conf_name,
+                    domain=domain,
+                    expected_dates=expected_dates,
+                    out_path=SCHEDULE_RESULT_FILE
+                )
+                ver = schema_res.get('verification') or {}
+                rep_cnt = schema_res.get('report_count', 0)
+                if ver.get('passed') or rep_cnt >= 5:
+                    elapsed = int(time.time() - start_ts)
+                    schema_res['task_id'] = task_id
+                    with open(SCHEDULE_RESULT_FILE, 'w', encoding='utf-8') as wf:
+                        json.dump(schema_res, wf, ensure_ascii=False, indent=2)
+                    sess_cnt = schema_res.get('sessions_count', len(schema_res.get('topics', [])))
+                    spk_cnt = schema_res.get('speakers_total_count', len(schema_res.get('speakers', [])))
+                    hosp_cnt = schema_res.get('hospitals_count', 0)
+                    dates_cov = schema_res.get('dates_covered') or []
+                    logs.append(
+                        f"[{time.strftime('%H:%M:%S')}] ✅ 全量穿透抽取完成：{rep_cnt} 篇报告 · {sess_cnt} 场专场 · {spk_cnt} 位讲者 · 覆盖 {hosp_cnt} 家医院（日期：{', '.join(dates_cov) or '全会期'}）"
+                    )
                     write_progress({
-
                         "task_id": task_id,
-
                         "task_type": "schedule_deep_scrape",
-
                         "conference_id": conf_id,
-
                         "conference_name": conf_name,
-
-                        "status": "running",
-
-                        "percent": min(88, 20 + int(elapsed * 0.7)),
-
-                        "message": f"CodeBuddy 正在抽取【{conf_name}】详细日程与讲者（已耗时 {elapsed} 秒）...",
-
+                        "status": "done",
+                        "percent": 100,
+                        "message": f"✅ 全量抓取完成！共提取 {rep_cnt} 篇报告、{sess_cnt} 场论坛与 {spk_cnt} 位讲者！",
                         "elapsed_seconds": elapsed,
-
-                        "logs": list(logs[-20:])
-
+                        "schedule_data": schema_res,
+                        "logs": list(logs)
                     })
+                    return
+                else:
+                    logs.append(
+                        f"[{time.strftime('%H:%M:%S')}] ⚠️ 缓存规则 ({schema_name}) 仅提取到 {rep_cnt} 条记录，自动转入网页采样与 Workbuddy 自愈模式..."
+                    )
+            except Exception as cache_exc:
+                logs.append(f"[{time.strftime('%H:%M:%S')}] ⚠️ 缓存规则执行异常 ({cache_exc})，自动切换 Workbuddy 采样生成模式...")
 
-                time.sleep(1)
+        # 通道 3：未知新官网或改版自愈 —— 先运行通用网页采样探针 schedule_sampler.py
+        snapshot_path = os.path.join(OUTBOX_DIR, 'latest_sample_snapshot.json')
+        resolved_url = target_url
+        if target_url:
+            logs.append(f"[{time.strftime('%H:%M:%S')}] 🔍 正在对目标网址运行通用采样探针 (自动寻路日程入口 + 嗅探 DOM/API 样本)...")
+            write_progress({
+                "task_id": task_id,
+                "task_type": "schedule_deep_scrape",
+                "conference_id": conf_id,
+                "conference_name": conf_name,
+                "status": "running",
+                "percent": 25,
+                "message": f"正在采样探测【{conf_name}】网页结构与后台日程接口...",
+                "logs": list(logs)
+            })
+            try:
+                snap = sample_conference_url(target_url)
+                with open(snapshot_path, 'w', encoding='utf-8') as sf:
+                    json.dump(snap, sf, ensure_ascii=False, indent=2)
+                resolved_url = snap.get('resolved_schedule_url') or target_url
+                logs.append(
+                    f"[{time.strftime('%H:%M:%S')}] 📸 采样快照已生成：定位日程页 {resolved_url}（检测到 {snap.get('dom_analysis', {}).get('time_range_occurrences', 0)} 处时间段、{len(snap.get('intercepted_json_apis', []))} 个 JSON 接口）"
+                )
+                # 若从学会官网首页跳转到了某个已知微站域名，二次尝试匹配缓存 Schema
+                if not force_regenerate and resolved_url != target_url:
+                    redirected_schema = find_matching_schema(resolved_url, schema_dir)
+                    if redirected_schema:
+                        schema_res = run_with_schema(
+                            url=resolved_url,
+                            schema_path=redirected_schema,
+                            conf_id=conf_id,
+                            conf_name=conf_name,
+                            domain=domain,
+                            expected_dates=expected_dates,
+                            out_path=SCHEDULE_RESULT_FILE
+                        )
+                        if schema_res.get('report_count', 0) >= 5:
+                            elapsed = int(time.time() - start_ts)
+                            schema_res['task_id'] = task_id
+                            with open(SCHEDULE_RESULT_FILE, 'w', encoding='utf-8') as wf:
+                                json.dump(schema_res, wf, ensure_ascii=False, indent=2)
+                            rep_cnt = schema_res['report_count']
+                            spk_cnt = schema_res.get('speakers_total_count', len(schema_res.get('speakers', [])))
+                            logs.append(f"[{time.strftime('%H:%M:%S')}] ✅ 寻路后命中 {os.path.basename(redirected_schema)}，全量提取 {rep_cnt} 篇报告与 {spk_cnt} 位讲者！")
+                            write_progress({
+                                "task_id": task_id,
+                                "task_type": "schedule_deep_scrape",
+                                "conference_id": conf_id,
+                                "conference_name": conf_name,
+                                "status": "done",
+                                "percent": 100,
+                                "message": f"✅ 全量抓取完成！共提取 {rep_cnt} 篇报告与 {spk_cnt} 位讲者！",
+                                "elapsed_seconds": elapsed,
+                                "schedule_data": schema_res,
+                                "logs": list(logs)
+                            })
+                            return
+            except Exception as snap_exc:
+                logs.append(f"[{time.strftime('%H:%M:%S')}] ⚠️ 预采样提示：{snap_exc}")
 
-            proc.wait()
+        if not cli_path:
+            raise RuntimeError("该陌生网站尚无缓存 Schema，且本地未检测到 Workbuddy (CodeBuddy CLI) 以自动生成新规则。")
 
-            rc = proc.returncode
+        # 通道 4：调用 Workbuddy CLI（纯只读分析采样快照 + 输出 Schema JSON，外层网关确定性执行与闭环自检，规避无头模式 Write/Bash 权限卡死）
+        sched_task_file = os.path.join(INBOX_DIR, 'schedule_task.json')
+        parsed_host = urllib.parse.urlparse(resolved_url or target_url).netloc.lower()
+        host_parts = [p for p in parsed_host.split('.') if p and p not in ('www', 'com', 'cn', 'org', 'net')]
+        default_slug = host_parts[-1] if host_parts else 'custom_site'
 
+        env = os.environ.copy()
+        for k in ('HTTP_PROXY', 'HTTPS_PROXY', 'http_proxy', 'https_proxy', 'ALL_PROXY', 'all_proxy'):
+            env.pop(k, None)
+        env['NO_PROXY'] = '*'
+        env['PYTHONIOENCODING'] = 'utf-8'
 
+        prev_feedback = None
+        prev_session_id = None
+        prev_schema = None
+        last_sched_obj = {}
+        last_summary = ''
+        last_stderr = ''
+        rc = -1
 
-        with open(stdout_log, 'r', encoding='utf-8', errors='replace') as f:
+        for attempt_idx in range(1, 3):
+            sched_task_spec = {
+                "task_id": task_id,
+                "attempt": attempt_idx,
+                "conference_id": conf_id,
+                "conference_name": conf_name,
+                "domain": domain,
+                "input_url": target_url,
+                "resolved_schedule_url": resolved_url,
+                "host": parsed_host,
+                "expected_dates": expected_dates,
+                "sample_snapshot_file": "workbench/agent_mailbox/outbox/latest_sample_snapshot.json",
+                "skill_file": "skills/conference-schedule-scraper/SKILL.md",
+                "previous_schema": prev_schema,
+                "previous_verification_feedback": prev_feedback
+            }
+            with open(sched_task_file, 'w', encoding='utf-8') as tf:
+                json.dump(sched_task_spec, tf, ensure_ascii=False, indent=2)
 
-            stdout_text = f.read()
+            safe_prompt = (
+                f"请立即执行会议日程提取 Schema 构建任务（第 {attempt_idx} 轮，不要反问，严禁调用 Write、Edit、Bash 工具）："
+                f"第一步，用 Read 工具读取 skills/conference-schedule-scraper/SKILL.md、workbench/agent_mailbox/inbox/schedule_task.json 以及网页预采样快照 workbench/agent_mailbox/outbox/latest_sample_snapshot.json；"
+                f"第二步，仔细分析快照中的真实 DOM 样本（sample_items_html、session_header_samples）或后台 JSON 接口样本，严格按 SKILL.md 规范设计该网站平台通用的提取 Schema（严禁硬编码数量或只抽几条文本）；"
+                f"第三步，直接在最终回复末尾输出一个标准 JSON 代码块（以 ```json 开头、``` 结尾），输出完整 Schema JSON 对象。"
+            )
 
-        with open(stderr_log, 'r', encoding='utf-8', errors='replace') as f:
+            logs.append(
+                f"[{time.strftime('%H:%M:%S')}] 🤖 唤醒 Workbuddy (codebuddy · 第{attempt_idx}轮) 分析采样快照并自动生成 Crawl4AI 提取 Schema..."
+            )
+            write_progress({
+                "task_id": task_id,
+                "task_type": "schedule_deep_scrape",
+                "conference_id": conf_id,
+                "conference_name": conf_name,
+                "status": "running",
+                "percent": 40 if attempt_idx == 1 else 70,
+                "message": f"Workbuddy 正在分析网页样本并自动生成提取规则（第 {attempt_idx} 轮）...",
+                "logs": list(logs)
+            })
 
-            stderr_text = f.read()
+            cmd = [
+                cli_path, '-p', safe_prompt, '-y',
+                '--disallowedTools', 'Write,Edit,Bash',
+                '--output-format', 'json'
+            ]
+            # 重试轮：接续第 1 轮会话，省掉重复读取技能/快照与固定上下文的开销
+            if attempt_idx > 1 and prev_session_id:
+                feedback_txt = json.dumps(prev_feedback, ensure_ascii=False)[:600]
+                feedback_safe = re.sub(r'[\r\n"\x27`|^<>]+', ' ', feedback_txt).replace('&', ' 与 ').strip()
+                resume_prompt = (
+                    f"上一轮你输出的 Schema 经执行引擎校验未通过，校验反馈：{feedback_safe}。"
+                    f"请只针对问题修正选择器，无需重新读取文件，严禁调用 Write、Edit、Bash，"
+                    f"直接在最终回复末尾输出修正后的完整 Schema JSON 代码块（以 ```json 开头、``` 结尾）。"
+                )
+                cmd = [
+                    cli_path, '-p', resume_prompt, '-y',
+                    '--resume', prev_session_id,
+                    '--disallowedTools', 'Write,Edit,Bash',
+                    '--output-format', 'json'
+                ]
+                logs.append(f"[{time.strftime('%H:%M:%S')}] 🔁 第{attempt_idx}轮接续会话 {prev_session_id[:8]}…（不重复加载上下文）")
 
+            stdout_log = os.path.join(OUTBOX_DIR, f"{task_id}_r{attempt_idx}_stdout.log")
+            stderr_log = os.path.join(OUTBOX_DIR, f"{task_id}_r{attempt_idx}_stderr.log")
+            with open(stdout_log, 'w', encoding='utf-8') as out_f, open(stderr_log, 'w', encoding='utf-8') as err_f:
+                proc = subprocess.Popen(cmd, cwd=BASE_DIR, env=env, stdout=out_f, stderr=err_f, stdin=subprocess.DEVNULL)
+                round_start = time.time()
+                last_hb = 0
+                while proc.poll() is None:
+                    elapsed_total = int(time.time() - start_ts)
+                    elapsed_round = int(time.time() - round_start)
+                    if elapsed_round >= 180:
+                        proc.kill()
+                        break
+                    if elapsed_total - last_hb >= 4:
+                        last_hb = elapsed_total
+                        write_progress({
+                            "task_id": task_id,
+                            "task_type": "schedule_deep_scrape",
+                            "conference_id": conf_id,
+                            "conference_name": conf_name,
+                            "status": "running",
+                            "percent": min(90, (40 if attempt_idx == 1 else 70) + int(elapsed_round * 0.6)),
+                            "message": f"Workbuddy 正在构建站点提取 Schema（第 {attempt_idx} 轮 · 已耗时 {elapsed_total} 秒）...",
+                            "elapsed_seconds": elapsed_total,
+                            "logs": list(logs[-20:])
+                        })
+                    time.sleep(1)
+                proc.wait()
+                rc = proc.returncode
 
+            with open(stdout_log, 'r', encoding='utf-8', errors='replace') as f:
+                stdout_text = f.read()
+            with open(stderr_log, 'r', encoding='utf-8', errors='replace') as f:
+                last_stderr = f.read()
+
+            last_summary = extract_cli_summary(stdout_text)
+            try:
+                _evs = json.loads(stdout_text)
+                _res = [e for e in _evs if isinstance(e, dict) and e.get('type') == 'result']
+                if _res and _res[-1].get('session_id'):
+                    prev_session_id = _res[-1]['session_id']
+                    _u = _res[-1].get('usage') or {}
+                    logs.append(
+                        f"[{time.strftime('%H:%M:%S')}] 📊 第{attempt_idx}轮 token：输入 {_u.get('input_tokens')} / 输出 {_u.get('output_tokens')}（缓存命中 {_u.get('cache_read_input_tokens')}）"
+                    )
+            except Exception:
+                pass
+            # 复用 JSON 代码块提取器读取 Workbuddy 生成的 Schema 或无日程兜底对象
+            blocks = re.findall(r'```(?:json)?\s*([\s\S]*?)```', last_summary or '', flags=re.IGNORECASE)
+            parsed_obj = {}
+            for blk in reversed(blocks):
+                try:
+                    cand = json.loads(blk.strip())
+                    if isinstance(cand, dict):
+                        parsed_obj = cand
+                        break
+                except Exception:
+                    continue
+            if not parsed_obj and last_summary:
+                m_raw = re.search(r'\{[\s\S]*\}', last_summary)
+                if m_raw:
+                    try:
+                        parsed_obj = json.loads(m_raw.group(0))
+                    except Exception:
+                        pass
+
+            last_sched_obj = parsed_obj
+
+            # 若 Workbuddy 生成了有效的提取 Schema（crawl4ai_css / json_api / pdf_link）
+            if parsed_obj.get('crawl4ai_schema') or parsed_obj.get('api_rule') or parsed_obj.get('mode') in ('crawl4ai_css', 'json_api', 'pdf_link'):
+                if not parsed_obj.get('domain_patterns'):
+                    base_dom = '.'.join(parsed_host.split('.')[-2:]) if '.' in parsed_host else parsed_host
+                    parsed_obj['domain_patterns'] = [base_dom] if base_dom else [parsed_host]
+                raw_sid = str(parsed_obj.get('schema_id') or default_slug).strip()
+                safe_sid = re.sub(r'[^a-zA-Z0-9_\-]', '_', raw_sid).strip('_') or default_slug
+                saved_schema_path = os.path.join(schema_dir, f"{safe_sid}.json")
+                with open(saved_schema_path, 'w', encoding='utf-8') as sf:
+                    json.dump(parsed_obj, sf, ensure_ascii=False, indent=2)
+
+                logs.append(
+                    f"[{time.strftime('%H:%M:%S')}] 📝 Workbuddy 已生成站点 Schema ({safe_sid}.json)，正在调用 Crawl4AI 执行引擎全量抽取与完整性校验..."
+                )
+                write_progress({
+                    "task_id": task_id,
+                    "task_type": "schedule_deep_scrape",
+                    "conference_id": conf_id,
+                    "conference_name": conf_name,
+                    "status": "running",
+                    "percent": 92,
+                    "message": f"正在使用 Workbuddy 生成的 Schema ({safe_sid}.json) 全量提取报告并验算...",
+                    "logs": list(logs[-20:])
+                })
+
+                schema_res = run_with_schema(
+                    url=resolved_url or target_url,
+                    schema_path=saved_schema_path,
+                    conf_id=conf_id,
+                    conf_name=conf_name,
+                    domain=domain,
+                    expected_dates=expected_dates,
+                    out_path=SCHEDULE_RESULT_FILE
+                )
+                ver = schema_res.get('verification') or {}
+                rep_cnt = schema_res.get('report_count', 0)
+                if ver.get('passed') or (attempt_idx == 2 and rep_cnt >= 5):
+                    elapsed = int(time.time() - start_ts)
+                    schema_res['task_id'] = task_id
+                    schema_res['generated_by'] = 'workbuddy_cli'
+                    with open(SCHEDULE_RESULT_FILE, 'w', encoding='utf-8') as wf:
+                        json.dump(schema_res, wf, ensure_ascii=False, indent=2)
+                    sess_cnt = schema_res.get('sessions_count', len(schema_res.get('topics', [])))
+                    spk_cnt = schema_res.get('speakers_total_count', len(schema_res.get('speakers', [])))
+                    hosp_cnt = schema_res.get('hospitals_count', 0)
+                    logs.append(
+                        f"[{time.strftime('%H:%M:%S')}] 🎉 Workbuddy 构建规则验证通过！已永久缓存至 workbench/schedule_schemas/{safe_sid}.json，全量提取 {rep_cnt} 篇报告、{sess_cnt} 场专场与 {spk_cnt} 位讲者（覆盖 {hosp_cnt} 家医院）！"
+                    )
+                    write_progress({
+                        "task_id": task_id,
+                        "task_type": "schedule_deep_scrape",
+                        "conference_id": conf_id,
+                        "conference_name": conf_name,
+                        "status": "done",
+                        "percent": 100,
+                        "message": f"✅ Workbuddy 全量抓取完成！已沉淀规则 ({safe_sid}.json) 并提取 {rep_cnt} 篇报告与 {spk_cnt} 位讲者！",
+                        "elapsed_seconds": elapsed,
+                        "schedule_data": schema_res,
+                        "logs": list(logs[-30:])
+                    })
+                    return
+                else:
+                    # 第 1 轮未通过完整性自检，将诊断结果回传给 Workbuddy 进行第 2 轮自适应修正
+                    prev_schema = parsed_obj
+                    prev_feedback = ver
+                    logs.append(
+                        f"[{time.strftime('%H:%M:%S')}] ⚠️ 第 1 轮 Schema 自检反馈：提取 {rep_cnt} 条，警告：{ver.get('warnings')}，正在交由 Workbuddy 自动修正..."
+                    )
+                    continue
+            else:
+                break
 
         elapsed = int(time.time() - start_ts)
-
-        summary = extract_cli_summary(stdout_text)
-
-        sched_obj = extract_schedule_from_summary(summary) if rc == 0 else {}
-
-
-
+        sched_obj = last_sched_obj or {}
         topics = sched_obj.get('topics') or []
-
         speakers = sched_obj.get('speakers') or []
-
         sched_status = sched_obj.get('schedule_status') or ('已公布详细日程' if (topics or speakers) else '待日程发布')
+        det_url = sched_obj.get('detailed_schedule_url') or resolved_url
+        rep_cnt = (
+            sched_obj.get('report_count')
+            or sched_obj.get('total_reports')
+            or len(sched_obj.get('reports') or [])
+            or max(len(speakers), len(topics))
+        )
 
-        det_url = sched_obj.get('detailed_schedule_url') or sched_url
-
-
-
-        if topics or speakers or sched_status:
-
+        if topics or speakers:
             final_res = {
-
                 "updated_at": time.strftime('%Y-%m-%d %H:%M:%S'),
-
                 "task_id": task_id,
-
                 "conference_id": conf_id,
-
                 "conference_name": conf_name,
-
                 "schedule_status": sched_status,
-
                 "detailed_schedule_url": det_url,
-
+                "report_count": rep_cnt,
+                "total_reports": rep_cnt,
                 "topics_count": len(topics),
-
                 "speakers_count": len(speakers),
-
+                "speakers_total_count": sched_obj.get('speakers_total_count') or len(speakers),
                 "topics": topics,
-
-                "speakers": speakers
-
+                "speakers": speakers,
+                "reports": sched_obj.get('reports') or []
             }
-
             with open(SCHEDULE_RESULT_FILE, 'w', encoding='utf-8') as wf:
-
                 json.dump(final_res, wf, ensure_ascii=False, indent=2)
 
-
-
-            logs.append(f"[{time.strftime('%H:%M:%S')}] 🎉 日程深抓完成！状态：{sched_status}，抽取议题 {len(topics)} 条，讲者 {len(speakers)} 位（耗时 {elapsed} 秒）")
-
+            logs.append(f"[{time.strftime('%H:%M:%S')}] 🎉 日程检索完成！状态：{sched_status}，共 {rep_cnt} 条记录、{len(speakers)} 位讲者（耗时 {elapsed} 秒）")
             write_progress({
-
                 "task_id": task_id,
-
                 "task_type": "schedule_deep_scrape",
-
                 "conference_id": conf_id,
-
                 "conference_name": conf_name,
-
                 "status": "done",
-
                 "percent": 100,
-
-                "message": f"✅ 日程深抓完成！解析到 {len(topics)} 条议题、{len(speakers)} 位讲者（状态：{sched_status}）",
-
+                "message": f"✅ 日程深抓完成！共提取 {rep_cnt} 篇记录与 {len(speakers)} 位讲者（{sched_status}）",
                 "elapsed_seconds": elapsed,
-
                 "schedule_data": final_res,
-
                 "logs": list(logs[-30:])
-
             })
-
         else:
-
-            err = (stderr_text or summary or f"退出码 {rc}").strip()[:200]
-
-            logs.append(f"[{time.strftime('%H:%M:%S')}] ❌ 未解析到有效日程 JSON: {err}")
-
+            err = (last_stderr or last_summary or f"退出码 {rc}").strip()[:200]
+            logs.append(f"[{time.strftime('%H:%M:%S')}] ❌ 未解析到有效日程 Schema 或结果: {err}")
             write_progress({
-
                 "task_id": task_id,
-
                 "task_type": "schedule_deep_scrape",
-
                 "conference_id": conf_id,
-
                 "conference_name": conf_name,
-
                 "status": "failed",
-
                 "percent": 100,
-
                 "message": f"❌ 日程深抓未解析到结果：{err[:100]}",
-
                 "error": err,
-
                 "logs": list(logs[-30:])
-
             })
-
     except Exception as exc:
-
         write_progress({
-
             "task_id": task_id,
-
             "task_type": "schedule_deep_scrape",
-
             "conference_id": conf_id,
-
             "conference_name": conf_name,
-
             "status": "failed",
-
             "percent": 100,
-
             "message": f"❌ 网关异常: {str(exc)}",
-
             "error": str(exc),
-
             "logs": list(logs[-30:])
-
         })
-
     finally:
-
         with _run_lock:
-
             _is_running = False
-
             _current_task_id = None
-
-
-
 
 
 class MailboxBridgeHandler(BaseHTTPRequestHandler):
@@ -2593,6 +2290,23 @@ class MailboxBridgeHandler(BaseHTTPRequestHandler):
             self.wfile.write(raw_bytes)
 
 
+
+        elif self.path.startswith('/api/mailbox/schedule-archive'):
+            parsed_q = urllib.parse.urlparse(self.path)
+            qs = urllib.parse.parse_qs(parsed_q.query)
+            cid = re.sub(r'[^a-zA-Z0-9_\-]', '_', (qs.get('conf_id', [''])[0] or '').strip())
+            arch_file = os.path.join(OUTBOX_DIR, 'schedules', f'{cid}_full.json')
+            if cid and os.path.isfile(arch_file):
+                try:
+                    with open(arch_file, 'r', encoding='utf-8') as f:
+                        arch_data = json.load(f)
+                    self._set_headers(200)
+                    self.wfile.write(json.dumps({"success": True, "data": arch_data}, ensure_ascii=False).encode('utf-8'))
+                    return
+                except Exception:
+                    pass
+            self._set_headers(200)
+            self.wfile.write(json.dumps({"success": False, "message": "未找到该会议的全量归档日程"}, ensure_ascii=False).encode('utf-8'))
 
         elif self.path.startswith('/api/mailbox/result/schedule'):
 
@@ -2935,14 +2649,6 @@ class MailboxBridgeHandler(BaseHTTPRequestHandler):
 
                 cli_path = find_codebuddy_cli()
 
-                if not cli_path:
-
-                    self._set_headers(400)
-
-                    self.wfile.write(json.dumps({"success": False, "message": "未检测到本地 CodeBuddy CLI"}, ensure_ascii=False).encode('utf-8'))
-
-                    return
-
 
 
                 task_id = f"TASK-LIT-{int(time.time())}"
@@ -3011,14 +2717,6 @@ class MailboxBridgeHandler(BaseHTTPRequestHandler):
 
                 cli_path = find_codebuddy_cli()
 
-                if not cli_path:
-
-                    self._set_headers(400)
-
-                    self.wfile.write(json.dumps({"success": False, "message": "未检测到本地 CodeBuddy CLI"}, ensure_ascii=False).encode('utf-8'))
-
-                    return
-
 
 
                 task_id = f"TASK-SCHED-{int(time.time())}"
@@ -3028,6 +2726,17 @@ class MailboxBridgeHandler(BaseHTTPRequestHandler):
                 _is_running = True
 
                 _current_task_id = task_id
+
+                write_progress({
+                    "task_id": task_id,
+                    "task_type": "schedule_deep_scrape",
+                    "conference_id": body.get('conference_id') or body.get('id') or '',
+                    "conference_name": conf_name,
+                    "status": "running",
+                    "percent": 12,
+                    "message": f"🚀 已启动全量日程抓取管线【{conf_name}】...",
+                    "logs": [f"[{time.strftime('%H:%M:%S')}] 🚀 接单成功 ({task_id})，正在匹配站点提取规则..."]
+                })
 
                 worker = threading.Thread(
 
