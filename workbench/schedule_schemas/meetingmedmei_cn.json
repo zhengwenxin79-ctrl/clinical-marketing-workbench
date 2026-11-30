@@ -1,0 +1,12 @@
+{
+  "schema_id": "meetingmedmei_cn",
+  "domain_patterns": [
+    "meetingmedmei.cn"
+  ],
+  "mode": "medmei_api",
+  "entry_rule": {
+    "auto_discover_schedule_link": false,
+    "render_js": false
+  },
+  "notes": "智会兔(meetingmedmei.cn)通用无鉴权后端日程API规则，支持 #/mNewVenue/<id>、#/scheduleDetailnew/<id> 等微站路由"
+}

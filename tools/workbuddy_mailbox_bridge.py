@@ -1655,6 +1655,79 @@ def parse_schedule_text_fallback(text, domain=""):
     return topics, speakers
 
 
+ADMIN_SESSION_RE = re.compile(r'工作会议|改选|委员会议|常委会|全委会|闭幕式|签到|报到|注册|筹备会')
+ADMIN_TALK_RE = re.compile(r'^(?:开场|开幕|闭幕|欢迎)?致辞$|^休息$|^茶歇$|^合影$')
+
+
+def summarize_schedule_topics(sched_obj, limit=12):
+    """基于全量报告列表聚类/汇总高热度学术专题，过滤纯行政会务，计算真实报告数与讲者。"""
+    if not isinstance(sched_obj, dict):
+        return []
+    reports = sched_obj.get('reports') or []
+    raw_topics = sched_obj.get('topics') or []
+    groups = {}
+
+    if isinstance(reports, list) and reports:
+        for rep in reports:
+            if not isinstance(rep, dict):
+                continue
+            raw_sess = str(rep.get('session') or '').strip()
+            talk = str(rep.get('topic') or '').strip()
+            if not raw_sess:
+                raw_sess = talk or '大会重点学术专场'
+            if ADMIN_SESSION_RE.search(raw_sess) or ADMIN_TALK_RE.match(talk):
+                continue
+            norm_sess = re.sub(r'[（(][一二三四五六七八九十\d]+[)）]\s*$', '', raw_sess).strip() or raw_sess
+            grp = groups.setdefault(norm_sess, {
+                'name': norm_sess,
+                'reportCount': 0,
+                'speakers': [],
+                '_seen_spk': set(),
+                'sampleReports': [],
+                'sampleTalk': '',
+            })
+            grp['reportCount'] += 1
+            if not grp['sampleTalk'] and talk:
+                grp['sampleTalk'] = talk
+            spk = str(rep.get('speaker') or '').strip()
+            hosp = str(rep.get('hospital') or '').strip()
+            if spk and spk not in grp['_seen_spk'] and len(grp['speakers']) < 6:
+                grp['_seen_spk'].add(spk)
+                grp['speakers'].append({
+                    'name': spk,
+                    'hospital': hosp or '国内三甲医院',
+                    'topic': talk or norm_sess,
+                    'role': '大会讲者',
+                })
+            if len(grp['sampleReports']) < 6 and talk:
+                grp['sampleReports'].append({
+                    'code': str(rep.get('type') or rep.get('time') or '学术报告'),
+                    'title': talk,
+                    'speaker': spk,
+                    'hospital': hosp,
+                    'date': str(rep.get('date') or ''),
+                })
+
+        if groups:
+            ranked = sorted(groups.values(), key=lambda x: x['reportCount'], reverse=True)[:limit]
+            for item in ranked:
+                item.pop('_seen_spk', None)
+            return ranked
+
+    # 兜底：无 reports 明细时，从 raw_topics 过滤会务项并按总报告数均摊估算
+    filtered_raw = [t for t in raw_topics if isinstance(t, dict) and not ADMIN_SESSION_RE.search(str(t.get('name') or ''))]
+    source_raw = filtered_raw or [t for t in raw_topics if isinstance(t, dict)]
+    total_rep = int(sched_obj.get('report_count') or sched_obj.get('total_reports') or 0)
+    est_each = max(2, round(total_rep / max(1, len(source_raw)))) if total_rep > 0 else 6
+    out = []
+    for tp in source_raw[:limit]:
+        copy_tp = dict(tp)
+        if not int(copy_tp.get('reportCount') or 0):
+            copy_tp['reportCount'] = est_each
+        out.append(copy_tp)
+    return out
+
+
 
 
 
@@ -1770,6 +1843,7 @@ def run_schedule_deep_scrape_worker(task_id, conf_data, cli_path):
                 if ver.get('passed') or rep_cnt >= 5:
                     elapsed = int(time.time() - start_ts)
                     schema_res['task_id'] = task_id
+                    schema_res['hotspot_topics'] = summarize_schedule_topics(schema_res)
                     with open(SCHEDULE_RESULT_FILE, 'w', encoding='utf-8') as wf:
                         json.dump(schema_res, wf, ensure_ascii=False, indent=2)
                     sess_cnt = schema_res.get('sessions_count', len(schema_res.get('topics', [])))
@@ -2051,6 +2125,7 @@ def run_schedule_deep_scrape_worker(task_id, conf_data, cli_path):
                     elapsed = int(time.time() - start_ts)
                     schema_res['task_id'] = task_id
                     schema_res['generated_by'] = 'workbuddy_cli'
+                    schema_res['hotspot_topics'] = summarize_schedule_topics(schema_res)
                     with open(SCHEDULE_RESULT_FILE, 'w', encoding='utf-8') as wf:
                         json.dump(schema_res, wf, ensure_ascii=False, indent=2)
                     sess_cnt = schema_res.get('sessions_count', len(schema_res.get('topics', [])))
@@ -2290,6 +2365,40 @@ class MailboxBridgeHandler(BaseHTTPRequestHandler):
             self.wfile.write(raw_bytes)
 
 
+
+        elif self.path.startswith('/api/mailbox/schedule-archives'):
+            sched_dir = os.path.join(OUTBOX_DIR, 'schedules')
+            archives = []
+            if os.path.isdir(sched_dir):
+                for fname in sorted(os.listdir(sched_dir)):
+                    if not fname.endswith('_full.json'):
+                        continue
+                    fpath = os.path.join(sched_dir, fname)
+                    try:
+                        with open(fpath, 'r', encoding='utf-8') as f:
+                            arch_data = json.load(f)
+                        cid = str(arch_data.get('conference_id') or '').strip()
+                        if not cid:
+                            continue
+                        archives.append({
+                            "conference_id": cid,
+                            "conference_name": arch_data.get("conference_name", ""),
+                            "schedule_status": arch_data.get("schedule_status", "已公布详细日程"),
+                            "detailed_schedule_url": arch_data.get("detailed_schedule_url", ""),
+                            "updated_at": arch_data.get("updated_at", ""),
+                            "report_count": arch_data.get("report_count") or len(arch_data.get("reports") or []),
+                            "sessions_count": arch_data.get("sessions_count") or len(arch_data.get("topics") or []),
+                            "speakers_total_count": arch_data.get("speakers_total_count") or len(arch_data.get("speakers") or []),
+                            "hospitals_count": arch_data.get("hospitals_count", 0),
+                            "schema_path": arch_data.get("schema_path", ""),
+                            "topics": summarize_schedule_topics(arch_data),
+                            "speakers": (arch_data.get("speakers") or [])[:25],
+                        })
+                    except Exception:
+                        continue
+            archives.sort(key=lambda x: str(x.get("updated_at") or ""), reverse=True)
+            self._set_headers(200)
+            self.wfile.write(json.dumps({"success": True, "archives": archives}, ensure_ascii=False).encode('utf-8'))
 
         elif self.path.startswith('/api/mailbox/schedule-archive'):
             parsed_q = urllib.parse.urlparse(self.path)

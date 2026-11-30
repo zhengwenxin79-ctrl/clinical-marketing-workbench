@@ -1,1392 +1,1187 @@
 {
-  "updated_at": "2026-11-30 09:28:25",
-  "conference_id": "CHINASTROKE2026",
-  "conference_name": "2026 年中国脑卒中大会",
+  "updated_at": "2026-11-30 10:25:21",
+  "conference_id": "CONF-2026-005",
+  "conference_name": "北京医学会风湿病学分会第 26 届学术年会",
   "schedule_status": "已公布详细日程",
-  "detailed_schedule_url": "https://2026ncz.sciconf.cn/cn/web/program/40943",
-  "report_count": 457,
-  "total_reports": 457,
-  "sessions_count": 157,
-  "topics_count": 40,
-  "speakers_total_count": 361,
-  "speakers_count": 361,
-  "hospitals_count": 0,
+  "detailed_schedule_url": "https://rabbit.meetingmedmei.cn/rabbit_meeting/index.html#/mNewVenue/765",
+  "report_count": 149,
+  "total_reports": 149,
+  "sessions_count": 11,
+  "topics_count": 11,
+  "speakers_total_count": 185,
+  "speakers_count": 185,
+  "hospitals_count": 77,
   "dates_covered": [
     "2026-11-27",
-    "2026-11-28",
-    "2026-11-29"
+    "2026-11-28"
   ],
   "verification": {
     "passed": true,
-    "report_count": 457,
-    "sessions_total_count": 157,
-    "speakers_total_count": 361,
-    "hospitals_total_count": 0,
+    "report_count": 149,
+    "sessions_total_count": 11,
+    "speakers_total_count": 185,
+    "hospitals_total_count": 77,
     "dates_covered": [
       "2026-11-27",
-      "2026-11-28",
-      "2026-11-29"
+      "2026-11-28"
     ],
     "warnings": []
   },
   "topics": [
     {
-      "name": "卒中救治地图分会场",
-      "boardName": "神经精神",
-      "summary": "卒中救治地图分会场",
-      "sampleTalk": "卒中救治地图分会场",
-      "reportCount": 0
+      "name": "主会场",
+      "boardName": "风湿免疫",
+      "summary": "2026-11-27 主会场（含 40 场报告）",
+      "sampleTalk": "中国风湿免疫学科的发展与挑战",
+      "reportCount": 40
     },
     {
-      "name": "工作会议：卒中专科联盟卒中急救地图工作委员会改选工作会议",
-      "boardName": "神经精神",
-      "summary": "工作会议：卒中专科联盟卒中急救地图工作委员会改选工作会议",
-      "sampleTalk": "工作会议：卒中专科联盟卒中急救地图工作委员会改选工作会议",
-      "reportCount": 0
+      "name": "风湿免疫病全程管理技术培训",
+      "boardName": "风湿免疫",
+      "summary": "2026-11-27 风湿免疫病全程管理技术培训（含 9 场报告）",
+      "sampleTalk": "风湿关节标准查体规范与常见陷阱",
+      "reportCount": 9
     },
     {
-      "name": "卒中救治地图分会场（一）",
-      "boardName": "神经精神",
-      "summary": "卒中救治地图分会场（一）",
-      "sampleTalk": "卒中救治地图分会场（一）",
-      "reportCount": 0
+      "name": "分会场二",
+      "boardName": "风湿免疫",
+      "summary": "2026-11-28 分会场二（含 10 场报告）",
+      "sampleTalk": "CNO诊治进展和共识解读",
+      "reportCount": 10
     },
     {
-      "name": "卒中救治地图分会场（二）",
-      "boardName": "神经精神",
-      "summary": "卒中救治地图分会场（二）",
-      "sampleTalk": "卒中救治地图分会场（二）",
-      "reportCount": 0
+      "name": "临床方法学分会场",
+      "boardName": "风湿免疫",
+      "summary": "2026-11-27 临床方法学分会场（含 10 场报告）",
+      "sampleTalk": "《IgG相关性疾病治疗和评价(2026版)》核心要点解读",
+      "reportCount": 10
     },
     {
-      "name": "卒中救治地图分会场（三）",
-      "boardName": "神经精神",
-      "summary": "卒中救治地图分会场（三）",
-      "sampleTalk": "卒中救治地图分会场（三）",
-      "reportCount": 0
+      "name": "风湿影像学分会场",
+      "boardName": "风湿免疫",
+      "summary": "2026-11-27 风湿影像学分会场（含 9 场报告）",
+      "sampleTalk": "从影像学看RA达标的意义",
+      "reportCount": 9
     },
     {
-      "name": "卒中救治地图分会场（四）",
-      "boardName": "神经精神",
-      "summary": "卒中救治地图分会场（四）",
-      "sampleTalk": "卒中救治地图分会场（四）",
-      "reportCount": 0
+      "name": "解码风湿免疫 关注器官损伤分会场",
+      "boardName": "风湿免疫",
+      "summary": "2026-11-27 解码风湿免疫 关注器官损伤分会场（含 11 场报告）",
+      "sampleTalk": "从“炎症风暴”到“免疫耗竭”：噬血细胞综合征的免疫解码与危重救治",
+      "reportCount": 11
     },
     {
-      "name": "卒中救治地图分会场（五）",
-      "boardName": "神经精神",
-      "summary": "卒中救治地图分会场（五）",
-      "sampleTalk": "卒中救治地图分会场（五）",
-      "reportCount": 0
+      "name": "风湿免疫疑难病临床-影像-病理多学科讨论分会场",
+      "boardName": "风湿免疫",
+      "summary": "2026-11-27 风湿免疫疑难病临床-影像-病理多学科讨论分会场（含 13 场报告）",
+      "sampleTalk": "多发性趾骨溶解起病的无皮疹银屑病关节炎一例及全外显子组测序应用",
+      "reportCount": 13
     },
     {
-      "name": "卒中救治地图分会场（六）",
-      "boardName": "神经精神",
-      "summary": "卒中救治地图分会场（六）",
-      "sampleTalk": "卒中救治地图分会场（六）",
-      "reportCount": 0
+      "name": "分会场一",
+      "boardName": "风湿免疫",
+      "summary": "2026-11-28 分会场一（含 12 场报告）",
+      "sampleTalk": "《北京医学会风湿病学分会委员及青年工作组》工作会议",
+      "reportCount": 12
     },
     {
-      "name": "脑动脉粥样硬化分会场",
-      "boardName": "神经精神",
-      "summary": "脑动脉粥样硬化分会场",
-      "sampleTalk": "脑动脉粥样硬化分会场",
-      "reportCount": 0
+      "name": "《医学科普技能展示活动》优秀成果展示",
+      "boardName": "风湿免疫",
+      "summary": "2026-11-27 《医学科普技能展示活动》优秀成果展示（含 26 场报告）",
+      "sampleTalk": "IFN靶向治疗-从机制到研究",
+      "reportCount": 26
     },
     {
-      "name": "脑动脉粥样硬化分会场（一）",
-      "boardName": "神经精神",
-      "summary": "脑动脉粥样硬化分会场（一）",
-      "sampleTalk": "脑动脉粥样硬化分会场（一）",
-      "reportCount": 0
+      "name": "炎性疾病治疗进展分会场",
+      "boardName": "风湿免疫",
+      "summary": "2026-11-27 炎性疾病治疗进展分会场（含 7 场报告）",
+      "sampleTalk": "大动脉炎的冠脉病变",
+      "reportCount": 7
     },
     {
-      "name": "脑动脉粥样硬化分会场（二）",
-      "boardName": "神经精神",
-      "summary": "脑动脉粥样硬化分会场（二）",
-      "sampleTalk": "脑动脉粥样硬化分会场（二）",
-      "reportCount": 0
-    },
-    {
-      "name": "脑卒中临床研究分会场",
-      "boardName": "神经精神",
-      "summary": "脑卒中临床研究分会场",
-      "sampleTalk": "脑卒中临床研究分会场",
-      "reportCount": 0
-    },
-    {
-      "name": "第一单元｜再灌注新证据与临床决策",
-      "boardName": "神经精神",
-      "summary": "第一单元｜再灌注新证据与临床决策",
-      "sampleTalk": "第一单元｜再灌注新证据与临床决策",
-      "reportCount": 0
-    },
-    {
-      "name": "第二单元：治疗边界拓展与智能化实践",
-      "boardName": "神经精神",
-      "summary": "第二单元：治疗边界拓展与智能化实践",
-      "sampleTalk": "第二单元：治疗边界拓展与智能化实践",
-      "reportCount": 0
-    },
-    {
-      "name": "第三单元：体系建设与研究转化",
-      "boardName": "神经精神",
-      "summary": "第三单元：体系建设与研究转化",
-      "sampleTalk": "第三单元：体系建设与研究转化",
-      "reportCount": 0
-    },
-    {
-      "name": "青年菁英分会场",
-      "boardName": "神经精神",
-      "summary": "青年菁英分会场",
-      "sampleTalk": "青年菁英分会场",
-      "reportCount": 0
-    },
-    {
-      "name": "开场致辞",
-      "boardName": "神经精神",
-      "summary": "开场致辞",
-      "sampleTalk": "开场致辞",
-      "reportCount": 0
-    },
-    {
-      "name": "专家讲坛",
-      "boardName": "神经精神",
-      "summary": "专家讲坛",
-      "sampleTalk": "专家讲坛",
-      "reportCount": 0
-    },
-    {
-      "name": "领导讲话和颁奖环节",
-      "boardName": "神经精神",
-      "summary": "领导讲话和颁奖环节",
-      "sampleTalk": "领导讲话和颁奖环节",
-      "reportCount": 0
-    },
-    {
-      "name": "青年菁英学术报告",
-      "boardName": "神经精神",
-      "summary": "青年菁英学术报告",
-      "sampleTalk": "青年菁英学术报告",
-      "reportCount": 0
-    },
-    {
-      "name": "脑卒中筛查和干预工作分会场",
-      "boardName": "神经精神",
-      "summary": "脑卒中筛查和干预工作分会场",
-      "sampleTalk": "脑卒中筛查和干预工作分会场",
-      "reportCount": 0
-    },
-    {
-      "name": "脑卒中筛查和干预工作分会场（一）",
-      "boardName": "神经精神",
-      "summary": "脑卒中筛查和干预工作分会场（一）",
-      "sampleTalk": "脑卒中筛查和干预工作分会场（一）",
-      "reportCount": 0
-    },
-    {
-      "name": "脑卒中筛查和干预工作分会场（二）",
-      "boardName": "神经精神",
-      "summary": "脑卒中筛查和干预工作分会场（二）",
-      "sampleTalk": "脑卒中筛查和干预工作分会场（二）",
-      "reportCount": 0
-    },
-    {
-      "name": "脑卒中筛查和干预工作分会场（三）",
-      "boardName": "神经精神",
-      "summary": "脑卒中筛查和干预工作分会场（三）",
-      "sampleTalk": "脑卒中筛查和干预工作分会场（三）",
-      "reportCount": 0
-    },
-    {
-      "name": "脑卒中筛查和干预工作分会场（四）",
-      "boardName": "神经精神",
-      "summary": "脑卒中筛查和干预工作分会场（四）",
-      "sampleTalk": "脑卒中筛查和干预工作分会场（四）",
-      "reportCount": 0
-    },
-    {
-      "name": "脑卒中筛查和干预工作分会场（五）",
-      "boardName": "神经精神",
-      "summary": "脑卒中筛查和干预工作分会场（五）",
-      "sampleTalk": "脑卒中筛查和干预工作分会场（五）",
-      "reportCount": 0
-    },
-    {
-      "name": "脑卒中筛查和干预工作分会场（六）",
-      "boardName": "神经精神",
-      "summary": "脑卒中筛查和干预工作分会场（六）",
-      "sampleTalk": "脑卒中筛查和干预工作分会场（六）",
-      "reportCount": 0
-    },
-    {
-      "name": "脑卒中筛查和干预工作分会场（七）",
-      "boardName": "神经精神",
-      "summary": "脑卒中筛查和干预工作分会场（七）",
-      "sampleTalk": "脑卒中筛查和干预工作分会场（七）",
-      "reportCount": 0
-    },
-    {
-      "name": "脑卒中筛查和干预工作分会场（八）",
-      "boardName": "神经精神",
-      "summary": "脑卒中筛查和干预工作分会场（八）",
-      "sampleTalk": "脑卒中筛查和干预工作分会场（八）",
-      "reportCount": 0
-    },
-    {
-      "name": "卒中预防与中风识别分会场",
-      "boardName": "神经精神",
-      "summary": "卒中预防与中风识别分会场",
-      "sampleTalk": "卒中预防与中风识别分会场",
-      "reportCount": 0
-    },
-    {
-      "name": "卒中预防与中风识别分会场（一）",
-      "boardName": "神经精神",
-      "summary": "卒中预防与中风识别分会场（一）",
-      "sampleTalk": "卒中预防与中风识别分会场（一）",
-      "reportCount": 0
-    },
-    {
-      "name": "卒中预防与中风识别分会场（二）",
-      "boardName": "神经精神",
-      "summary": "卒中预防与中风识别分会场（二）",
-      "sampleTalk": "卒中预防与中风识别分会场（二）",
-      "reportCount": 0
-    },
-    {
-      "name": "卒中预防与中风识别分会场（三）",
-      "boardName": "神经精神",
-      "summary": "卒中预防与中风识别分会场（三）",
-      "sampleTalk": "卒中预防与中风识别分会场（三）",
-      "reportCount": 0
-    },
-    {
-      "name": "卒中预防与中风识别分会场（四）",
-      "boardName": "神经精神",
-      "summary": "卒中预防与中风识别分会场（四）",
-      "sampleTalk": "卒中预防与中风识别分会场（四）",
-      "reportCount": 0
-    },
-    {
-      "name": "卒中预防与中风识别分会场（五）",
-      "boardName": "神经精神",
-      "summary": "卒中预防与中风识别分会场（五）",
-      "sampleTalk": "卒中预防与中风识别分会场（五）",
-      "reportCount": 0
-    },
-    {
-      "name": "卒中影像分会场",
-      "boardName": "神经精神",
-      "summary": "卒中影像分会场",
-      "sampleTalk": "卒中影像分会场",
-      "reportCount": 0
-    },
-    {
-      "name": "卒中影像分会场（一）",
-      "boardName": "神经精神",
-      "summary": "卒中影像分会场（一）",
-      "sampleTalk": "卒中影像分会场（一）",
-      "reportCount": 0
-    },
-    {
-      "name": "卒中影像分会场（二 )",
-      "boardName": "神经精神",
-      "summary": "卒中影像分会场（二 )",
-      "sampleTalk": "卒中影像分会场（二 )",
-      "reportCount": 0
-    },
-    {
-      "name": "卒中影像分会场（三）",
-      "boardName": "神经精神",
-      "summary": "卒中影像分会场（三）",
-      "sampleTalk": "卒中影像分会场（三）",
-      "reportCount": 0
-    },
-    {
-      "name": "卒中影像分会场（四）",
-      "boardName": "神经精神",
-      "summary": "卒中影像分会场（四）",
-      "sampleTalk": "卒中影像分会场（四）",
-      "reportCount": 0
+      "name": "《爱风湿·读图争霸》分会场",
+      "boardName": "风湿免疫",
+      "summary": "2026-11-27 《爱风湿·读图争霸》分会场（含 2 场报告）",
+      "sampleTalk": "致辞",
+      "reportCount": 2
     }
   ],
   "speakers": [
     {
-      "name": "吉训明",
-      "hospital": "国内重点医院",
-      "topic": "论文证书发布环节；《高原地区卒中中心建设工作手册》发行宣贯仪式",
-      "talkCount": 16,
+      "name": "冀肖健",
+      "hospital": "解放军总医院第一医学中心",
+      "topic": "病例四：逆流而上，绝地破局；中轴脊柱关节炎早期诊断队列研究",
+      "talkCount": 2,
       "role": "全国学术带头人",
-      "tierCode": "B",
-      "scoreLabel": "重点讲者 (16场)"
+      "tierCode": "A",
+      "scoreLabel": "重点讲者 (2场)"
     },
     {
-      "name": "徐蔚海",
-      "hospital": "国内重点医院",
-      "topic": "青年颅内动脉疾病的诊断和治疗；会议总结",
-      "talkCount": 5,
+      "name": "代丽怡",
+      "hospital": "北京大学第三医院",
+      "topic": "中国系统性硬化病发病率流行病学、空间异质性及经济负担的全国队列研究",
+      "talkCount": 1,
       "role": "全国学术带头人",
-      "tierCode": "B",
-      "scoreLabel": "重点讲者 (5场)"
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
     },
     {
-      "name": "韩建峰",
-      "hospital": "国内重点医院",
-      "topic": "超时间窗桥接治疗的临床研究进展；《高原地区卒中中心建设工作手册》发行宣贯仪式",
-      "talkCount": 8,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "重点讲者 (8场)"
+      "name": "韩笑",
+      "hospital": "北京大学人民医院",
+      "topic": "银屑病关节炎患者临床特征的描述性队列研究",
+      "talkCount": 1,
+      "role": "全国学术带头人",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
     },
     {
-      "name": "马青峰",
-      "hospital": "国内重点医院",
-      "topic": "脑卒中高危人群筛查和干预工作介绍；急性缺血性卒中超时间窗静脉溶栓",
-      "talkCount": 6,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "重点讲者 (6场)"
+      "name": "舒晓明",
+      "hospital": "中日友好医院",
+      "topic": "炎性肌病研究：基于队列解决临床问题",
+      "talkCount": 1,
+      "role": "全国学术带头人",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
     },
     {
-      "name": "王振常",
-      "hospital": "国内重点医院",
-      "topic": "开幕式；数智时代医学影像的思考",
+      "name": "刘炜达",
+      "hospital": "中国医学科学院北京协和医院",
+      "topic": "专病队列方案设计与临床生物样本研究应用",
+      "talkCount": 1,
+      "role": "全国学术带头人",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "张卓莉",
+      "hospital": "北京大学第一医院",
+      "topic": "【聚光开场 · 洞见微茫】；会议总结",
       "talkCount": 3,
       "role": "全国学术带头人",
-      "tierCode": "B",
+      "tierCode": "A",
       "scoreLabel": "重点讲者 (3场)"
     },
     {
-      "name": "卢洁",
-      "hospital": "国内重点医院",
-      "topic": "开幕式；5T磁共振头颈动脉/静脉成像专家共识讨论（按姓氏笔画排序）",
-      "talkCount": 3,
-      "role": "全国学术带头人",
-      "tierCode": "B",
-      "scoreLabel": "重点讲者 (3场)"
-    },
-    {
-      "name": "杨旗",
-      "hospital": "国内重点医院",
-      "topic": "全身血管磁共振成像：从临床实践到未来展望；5T磁共振头颈动脉/静脉成像专家共识讨论（按姓氏笔画排序）",
-      "talkCount": 3,
-      "role": "全国学术带头人",
-      "tierCode": "B",
-      "scoreLabel": "重点讲者 (3场)"
-    },
-    {
-      "name": "顾宇翔",
-      "hospital": "国内重点医院",
-      "topic": "卒中领域重大进展（2025-2026年度）发布；以脑卒中为指引的学科重组与融合发展",
-      "talkCount": 6,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "重点讲者 (6场)"
-    },
-    {
-      "name": "曹雷",
-      "hospital": "国内重点医院",
-      "topic": "开场致辞；数据驱动的卒中急救地图建设",
-      "talkCount": 5,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "重点讲者 (5场)"
-    },
-    {
-      "name": "王国华",
-      "hospital": "国内重点医院",
-      "topic": "会议总结；卒中学院总结与全国取栓医师执业现状调研发布",
+      "name": "邓晓莉",
+      "hospital": "北京积水潭医院",
+      "topic": "CNO诊治进展和共识解读",
       "talkCount": 2,
       "role": "全国学术带头人",
       "tierCode": "B",
       "scoreLabel": "重点讲者 (2场)"
     },
     {
-      "name": "徐海波",
-      "hospital": "国内重点医院",
-      "topic": "烟雾病的影像表现及其诊断；5T磁共振头颈动脉/静脉成像专家共识讨论（按姓氏笔画排序）",
+      "name": "李梦涛",
+      "hospital": "中国医学科学院北京协和医院",
+      "topic": "中国风湿免疫学科的发展与挑战",
       "talkCount": 2,
       "role": "全国学术带头人",
-      "tierCode": "B",
+      "tierCode": "A",
       "scoreLabel": "重点讲者 (2场)"
     },
     {
-      "name": "徐磊",
-      "hospital": "国内重点医院",
-      "topic": "心血管影像AI技术的研究与创新应用；5T磁共振头颈动脉/静脉成像专家共识讨论（按姓氏笔画排序）",
+      "name": "张晓慧",
+      "hospital": "北京大学第一医院",
+      "topic": "SLE全病程中IFI44L甲基化研究的设计演进；【从“纸上谈兵”到“火眼金睛”】CTD-ILD CT读片练习",
       "talkCount": 2,
       "role": "全国学术带头人",
-      "tierCode": "B",
+      "tierCode": "A",
       "scoreLabel": "重点讲者 (2场)"
     },
     {
-      "name": "谷有全",
-      "hospital": "国内重点医院",
-      "topic": "《高原地区卒中中心建设工作手册》发行宣贯仪式；专家圆桌会议主题：围绕高原卒中筛、防、治、管、康研讨 1、开展高原地区卒中防治工作面临的困难与解决思路和办法； 2、开展高原卒中防治工作各地区行政推动力的典型案例、组织机制建设与可推广经验",
-      "talkCount": 5,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "重点讲者 (5场)"
-    },
-    {
-      "name": "康德智",
-      "hospital": "国内重点医院",
-      "topic": "未来医学的范式革新；椎基底动脉冗长扩张症诊疗现状与展望",
-      "talkCount": 5,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "重点讲者 (5场)"
-    },
-    {
-      "name": "华扬",
-      "hospital": "国内重点医院",
-      "topic": "脑心共病血管超声检查规范；疑难病例竞赛颁奖",
-      "talkCount": 5,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "重点讲者 (5场)"
-    },
-    {
-      "name": "何宝宏",
-      "hospital": "国内重点医院",
-      "topic": "开场致辞；《医疗行业专病高质量数据集建设指南 第1部分：卒中专病》指南 发布仪式",
+      "name": "王迁",
+      "hospital": "中国医学科学院北京协和医院",
+      "topic": "CTD相关进展性肺纤维化（PPF）治疗进展",
       "talkCount": 2,
       "role": "全国学术带头人",
-      "tierCode": "B",
+      "tierCode": "A",
       "scoreLabel": "重点讲者 (2场)"
     },
     {
-      "name": "严治",
-      "hospital": "国内重点医院",
-      "topic": "《医疗行业专病高质量数据集建设指南 第1部分：卒中专病》指南 发布仪式；卒中高质量数据集建设指南解读",
+      "name": "姚孟辉",
+      "hospital": "中国医学科学院北京协和医院",
+      "topic": "VEXAS综合征合并肺动脉远端串珠样血管炎性改变1例；多组学整合揭示驱动痛风进展的口腔菌群–宿主互作机制",
       "talkCount": 2,
       "role": "全国学术带头人",
-      "tierCode": "B",
+      "tierCode": "A",
       "scoreLabel": "重点讲者 (2场)"
     },
     {
-      "name": "胡波",
-      "hospital": "国内重点医院",
-      "topic": "开场致辞；脑动脉粥样硬化研究的2026回眸与展望",
-      "talkCount": 4,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "重点讲者 (4场)"
+      "name": "叶华",
+      "hospital": "北京大学人民医院",
+      "topic": "经典药物的新角色一-甲氨蝶呤(MTX)应用进展解读",
+      "talkCount": 2,
+      "role": "全国学术带头人",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者 (2场)"
     },
     {
-      "name": "史怀璋",
-      "hospital": "国内重点医院",
-      "topic": "TCAR治疗颈动脉狭窄的应用体会；开场致辞",
-      "talkCount": 4,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "重点讲者 (4场)"
+      "name": "梁东风",
+      "hospital": "解放军总医院第六医学中心",
+      "topic": "专家点评；纤维肌痛药物治疗进展：从经典药物到新型靶向策略",
+      "talkCount": 2,
+      "role": "全国学术带头人",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者 (2场)"
     },
     {
-      "name": "朱以诚",
-      "hospital": "国内重点医院",
-      "topic": "脑梗死与脑卒中-概念的形成与演变；开场致辞",
-      "talkCount": 4,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "重点讲者 (4场)"
+      "name": "高莉",
+      "hospital": "北京大学第一医院",
+      "topic": "【从“纸上谈兵”到“火眼金睛”】CTD-ILD CT读片练习；【拨开肺间质的“网格”迷雾】：CTD-ILD CT改变",
+      "talkCount": 2,
+      "role": "全国学术带头人",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者 (2场)"
     },
     {
-      "name": "许予明",
-      "hospital": "国内重点医院",
-      "topic": "2026 ACC/AHA血脂异常管理指南解读",
+      "name": "高岱",
+      "hospital": "北京大学第一医院",
+      "topic": "病例一:抽丝剥茧-震颤、多汗背后的元凶；系统性红斑狼疮病情评估与活动度判断",
+      "talkCount": 2,
+      "role": "全国学术带头人",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者 (2场)"
+    },
+    {
+      "name": "贾园",
+      "hospital": "北京大学人民医院",
+      "topic": "TYK2新视界- 治疗PsA研究新进展；减重治疗对PsA的影响和作用",
+      "talkCount": 2,
+      "role": "全国学术带头人",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者 (2场)"
+    },
+    {
+      "name": "赵久良",
+      "hospital": "中国医学科学院北京协和医院",
+      "topic": "抗CD20单抗在SLE/LN的治疗进展解读",
+      "talkCount": 2,
+      "role": "全国学术带头人",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者 (2场)"
+    },
+    {
+      "name": "彭琳一",
+      "hospital": "北京协和医院",
+      "topic": "IgG4-RD前瞻性队列研究--临床科研的思路与实践；IgG4相关性疾病反应指数（IgG4-RD RI）与器官损伤评估",
+      "talkCount": 2,
+      "role": "全国学术带头人",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者 (2场)"
+    },
+    {
+      "name": "苏茵",
+      "hospital": "北京大学人民医院",
+      "topic": "年度进展：类风湿关节炎",
+      "talkCount": 2,
+      "role": "全国学术带头人",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者 (2场)"
+    },
+    {
+      "name": "巩勋",
+      "hospital": "中国中医科学院广安门医院",
+      "topic": "CERTAIN万人队列的临床发现与研究创新",
       "talkCount": 1,
       "role": "全国学术带头人",
       "tierCode": "B",
       "scoreLabel": "重点讲者"
     },
     {
-      "name": "岳伟",
-      "hospital": "国内重点医院",
-      "topic": "卒中区域防治暨中风识别行动三年实践总结与展望；高原中风识别行动实施策略与救治地图转运应用",
-      "talkCount": 4,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "重点讲者 (4场)"
-    },
-    {
-      "name": "王怡宁",
-      "hospital": "国内重点医院",
-      "topic": "5T磁共振头颈动脉/静脉成像专家共识讨论（按姓氏笔画排序）",
+      "name": "唐王娜",
+      "hospital": "首都医科大学附属北京积水潭医院",
+      "topic": "基于影像学的鉴别成人发病型慢性非细菌性骨髓炎与恶性骨肿瘤预测模型：一项回顾性队列研究",
       "talkCount": 1,
       "role": "全国学术带头人",
       "tierCode": "B",
       "scoreLabel": "重点讲者"
     },
     {
-      "name": "冯逢",
-      "hospital": "国内重点医院",
-      "topic": "5T磁共振头颈动脉/静脉成像专家共识讨论（按姓氏笔画排序）",
+      "name": "李文烨",
+      "hospital": "北京大学",
+      "topic": "基于无监督聚类分析的神经精神性狼疮临床亚型鉴定及预后验证：一项多中心队列研究",
       "talkCount": 1,
       "role": "全国学术带头人",
       "tierCode": "B",
       "scoreLabel": "重点讲者"
     },
     {
-      "name": "刘颖",
-      "hospital": "国内重点医院",
-      "topic": "5T磁共振头颈动脉/静脉成像专家共识讨论（按姓氏笔画排序）",
+      "name": "王程瑶",
+      "hospital": "首都医科大学附属北京友谊医院",
+      "topic": "IgG4相关性疾病胆道受累患者先行胆道引流与早期生化应答及胆道结局：一项回顾性队列研究",
       "talkCount": 1,
       "role": "全国学术带头人",
       "tierCode": "B",
       "scoreLabel": "重点讲者"
     },
     {
-      "name": "邵星锋",
-      "hospital": "国内重点医院",
-      "topic": "5T磁共振头颈动脉/静脉成像专家共识讨论（按姓氏笔画排序）",
+      "name": "张江林",
+      "hospital": "解放军总医院第一医学中心",
+      "topic": "风湿关节标准查体规范与常见陷阱",
       "talkCount": 1,
-      "role": "全国学术带头人",
-      "tierCode": "B",
+      "role": "专科学术骨干",
+      "tierCode": "A",
       "scoreLabel": "重点讲者"
     },
     {
-      "name": "孟祥水",
-      "hospital": "国内重点医院",
-      "topic": "5T磁共振头颈动脉/静脉成像专家共识讨论（按姓氏笔画排序）",
+      "name": "赵征",
+      "hospital": "解放军总医院第一医学中心",
+      "topic": "单关节炎的鉴别诊断临床思路",
       "talkCount": 1,
-      "role": "全国学术带头人",
-      "tierCode": "B",
+      "role": "专科学术骨干",
+      "tierCode": "A",
       "scoreLabel": "重点讲者"
     },
     {
-      "name": "饶圣祥",
-      "hospital": "国内重点医院",
-      "topic": "5T磁共振头颈动脉/静脉成像专家共识讨论（按姓氏笔画排序）",
+      "name": "卢昕",
+      "hospital": "中日友好医院",
+      "topic": "年度进展：炎性肌病",
       "talkCount": 1,
-      "role": "全国学术带头人",
-      "tierCode": "B",
+      "role": "专科学术骨干",
+      "tierCode": "A",
       "scoreLabel": "重点讲者"
     },
     {
-      "name": "贺毅",
-      "hospital": "国内重点医院",
-      "topic": "5T磁共振头颈动脉/静脉成像专家共识讨论（按姓氏笔画排序）",
+      "name": "张文",
+      "hospital": "中国医学科学院北京协和医院",
+      "topic": "年度进展：IgG4-RD",
       "talkCount": 1,
-      "role": "全国学术带头人",
-      "tierCode": "B",
+      "role": "专科学术骨干",
+      "tierCode": "A",
       "scoreLabel": "重点讲者"
     },
     {
-      "name": "隋滨滨",
-      "hospital": "国内重点医院",
-      "topic": "5T磁共振头颈动脉/静脉成像专家共识讨论（按姓氏笔画排序）",
+      "name": "董凌莉",
+      "hospital": "华中科技大学同济医学院附属同济医院",
+      "topic": "《IgG相关性疾病治疗和评价(2026版)》核心要点解读",
       "talkCount": 1,
-      "role": "全国学术带头人",
-      "tierCode": "B",
+      "role": "专科学术骨干",
+      "tierCode": "A",
       "scoreLabel": "重点讲者"
     },
     {
-      "name": "杨弋",
-      "hospital": "国内重点医院",
-      "topic": "血栓因素对中等血管闭塞性卒中再灌注疗效的影响；圆桌讨论",
-      "talkCount": 4,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "重点讲者 (4场)"
-    },
-    {
-      "name": "何俐",
-      "hospital": "国内重点医院",
-      "topic": "《高原地区卒中中心建设工作手册》发行宣贯仪式；高原地区脑卒中防治科研进展",
-      "talkCount": 4,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "重点讲者 (4场)"
-    },
-    {
-      "name": "顾东风",
-      "hospital": "国内重点医院",
-      "topic": "全国高血压防治",
+      "name": "刘田",
+      "hospital": "北京大学人民医院",
+      "topic": "从临床问题到循证证据：白塞综合征临床研究实践与思考",
       "talkCount": 1,
-      "role": "全国学术带头人",
-      "tierCode": "B",
+      "role": "专科学术骨干",
+      "tierCode": "A",
       "scoreLabel": "重点讲者"
     },
     {
-      "name": "马永杰",
-      "hospital": "国内重点医院",
-      "topic": "表面改性血流导向密网支架治疗颅内动脉瘤术后单抗应用的探索队列研究",
+      "name": "李闪闪",
+      "hospital": "北京大学中日友好医学院",
+      "topic": "血清可溶性CD13在抗MDA5阳性皮肌炎中的表达特征及临床价值",
       "talkCount": 1,
-      "role": "全国学术带头人",
-      "tierCode": "B",
+      "role": "专科学术骨干",
+      "tierCode": "A",
       "scoreLabel": "重点讲者"
     },
     {
-      "name": "张乐",
-      "hospital": "国内重点医院",
-      "topic": "重症脑卒中患者监护的痛点和对策；替奈普酶联合丁苯酞治疗急性缺血性轻型致残性卒中患者的神经功能预后影响研究(BENEFIT-2)启动会",
-      "talkCount": 4,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "重点讲者 (4场)"
-    },
-    {
-      "name": "佟小光",
-      "hospital": "国内重点医院",
-      "topic": "脑血管bypass技术的总结与进展；开场致辞",
-      "talkCount": 4,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "重点讲者 (4场)"
-    },
-    {
-      "name": "宋海庆",
-      "hospital": "国内重点医院",
-      "topic": "老年失能失智非侵入性神经调控的效应与疗效评价；主席致辞",
-      "talkCount": 4,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "重点讲者 (4场)"
-    },
-    {
-      "name": "郭秀海",
-      "hospital": "国内重点医院",
-      "topic": "移动卒中救治体系建设中国模式及团标解读",
+      "name": "陈进伟",
+      "hospital": "中南大学湘雅二医院",
+      "topic": "免疫缺陷重叠与自身免疫交错之谜",
       "talkCount": 1,
-      "role": "全国学术带头人",
-      "tierCode": "B",
+      "role": "专科学术骨干",
+      "tierCode": "A",
       "scoreLabel": "重点讲者"
     },
     {
-      "name": "李新",
-      "hospital": "国内重点医院",
-      "topic": "老年迁徙相关血压变异性临床管理中国专家共识解读",
+      "name": "赵义",
+      "hospital": "首都医科大学宣武医院",
+      "topic": "肥厚性硬脑膜炎探因：感染、肿瘤还是免疫",
       "talkCount": 1,
-      "role": "全国学术带头人",
-      "tierCode": "B",
+      "role": "专科学术骨干",
+      "tierCode": "A",
       "scoreLabel": "重点讲者"
     },
     {
-      "name": "段立娟",
-      "hospital": "国内重点医院",
-      "topic": "《医疗行业专病高质量数据集建设指南 第1部分：卒中专病》指南 发布仪式",
+      "name": "谢其冰",
+      "hospital": "四川大学华西医院",
+      "topic": "从影像学看RA达标的意义",
       "talkCount": 1,
-      "role": "全国学术带头人",
-      "tierCode": "B",
+      "role": "专科学术骨干",
+      "tierCode": "A",
       "scoreLabel": "重点讲者"
     },
     {
-      "name": "黄华松",
-      "hospital": "国内重点医院",
-      "topic": "《医疗行业专病高质量数据集建设指南 第1部分：卒中专病》指南 发布仪式",
+      "name": "耿研",
+      "hospital": "北京大学第一医院",
+      "topic": "【风湿医生的“第三只眼”：肌骨超声探微】 超声在CTD中的应用价值",
       "talkCount": 1,
-      "role": "全国学术带头人",
-      "tierCode": "B",
+      "role": "专科学术骨干",
+      "tierCode": "A",
       "scoreLabel": "重点讲者"
     },
     {
-      "name": "周伟",
-      "hospital": "国内重点医院",
-      "topic": "《医疗行业专病高质量数据集建设指南 第1部分：卒中专病》指南 发布仪式",
+      "name": "王屹",
+      "hospital": "北京大学人民医院",
+      "topic": "风湿免疫疾病消化系统受累影像学表现",
       "talkCount": 1,
-      "role": "全国学术带头人",
-      "tierCode": "B",
+      "role": "专科学术骨干",
+      "tierCode": "A",
       "scoreLabel": "重点讲者"
     },
     {
-      "name": "游潮",
-      "hospital": "国内重点医院",
-      "topic": "“高血压性脑出血多学科诊治指南（2026版）”解读",
+      "name": "吴婵媛",
+      "hospital": "中国医学科学院北京协和医院",
+      "topic": "JAK抑制剂在免疫介导炎症性疾病中的迭代应用与疗效对比",
       "talkCount": 1,
-      "role": "全国学术带头人",
-      "tierCode": "B",
+      "role": "专科学术骨干",
+      "tierCode": "A",
       "scoreLabel": "重点讲者"
     },
     {
-      "name": "陈东",
-      "hospital": "国内重点医院",
-      "topic": "中风识别先行，卒中地图联动——卒中防治大连模式的构建与实践；学科集群引领 · 构建协同网络—区域卒中防治体系的高质量建设的大连模式",
+      "name": "张学武",
+      "hospital": "北京大学人民医院",
+      "topic": "年度进展：痛风抗炎治疗的最新进展",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "武娟",
+      "hospital": "中国医学科学院北京协和医院",
+      "topic": "心脏健康膳食对不同基线尿酸水平人群的差异化影响",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "邵晓凤",
+      "hospital": "北京大学人民医院",
+      "topic": "专家点评",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "薄慧",
+      "hospital": "解放军总医院第一医学中心",
+      "topic": "指尖红绿灯——系统性硬化症手部护理",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "于欣雨",
+      "hospital": "北京大学第一医院",
+      "topic": "打倒“灰太狼”",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "曾谷雨",
+      "hospital": "北京大学第一医院",
+      "topic": "打倒“灰太狼”",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "李可",
+      "hospital": "北京大学第一医院",
+      "topic": "打倒“灰太狼”",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "李雪梅",
+      "hospital": "首都医科大学宣武医院",
+      "topic": "牢记这9招，痛风不来扰",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "李坤鹏",
+      "hospital": "解放军总医院第一医学中心",
+      "topic": "关节腔穿刺技术要点及标本解读",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "金月波",
+      "hospital": "北京大学人民医院",
+      "topic": "干燥综合征病情评估与ESSDAI评分应用",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "姜林娣",
+      "hospital": "复旦大学附属中山医院",
+      "topic": "年度进展：大动脉炎",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "杨娉婷",
+      "hospital": "中国医科大学附属第一医院",
+      "topic": "干燥神经病变的规范诊治新进展",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "黄烽",
+      "hospital": "解放军总医院",
+      "topic": "axSpA的综合治疗与管理新进展",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "徐宁",
+      "hospital": "北京大学人民医院",
+      "topic": "汉族人群类风湿关节炎相关肺间质病变的遗传、环境和临床危险因素分析",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "周星宇",
+      "hospital": "北京大学人民医院",
+      "topic": "不是一杯水的事儿--认识干燥综合征",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "张凯",
+      "hospital": "北京大学人民医院",
+      "topic": "不是一杯水的事儿--认识干燥综合征",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "王一雯",
+      "hospital": "解放军总医院第一医学中心",
+      "topic": "专家点评",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "魏振英",
+      "hospital": "北京大学人民医院青岛医院",
+      "topic": "让关节动起来，科学训练有方法",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "孔哲",
+      "hospital": "北京大学人民医院青岛医院",
+      "topic": "让关节动起来，科学训练有方法",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "李嘉辰",
+      "hospital": "北京大学人民医院",
+      "topic": "IL-12/23抑制剂治疗胃肠型白塞合并MDS的多中心单臂临床试验",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "芦泊帆",
+      "hospital": "北京大学第一医院",
+      "topic": "Clinical Characteristics of Psoriatic Arthritis Patients with Overlapping Autoimmune Inflammatory Rheumatic Diseases",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "穆荣",
+      "hospital": "北京大学第三医院",
+      "topic": "年度进展：系统性硬化症",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "孙晓麟",
+      "hospital": "北京大学人民医院",
+      "topic": "难治性类风湿关节炎的新型治疗靶点研究",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "赵岩",
+      "hospital": "中国医学科学院北京协和医院",
+      "topic": "【聚光开场 · 洞见微茫】",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "王知微",
+      "hospital": "北京协和医学院",
+      "topic": "中国肌炎诊疗现状及学术情况的横断面调查研究",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "刘扬",
+      "hospital": "北京大学人民医院",
+      "topic": "血液科医生如何看风湿免疫病与淋巴增殖性疾病",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "张昊泽",
+      "hospital": "北京大学第一医院",
+      "topic": "【从“纸上谈兵”到“火眼金睛”】CTD-ILD CT读片练习",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "邓雪蓉",
+      "hospital": "北京大学第一医院",
+      "topic": "【从“纸上谈兵”到“火眼金睛”】CTD-ILD CT读片练习",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "宋志博",
+      "hospital": "北京大学第一医院",
+      "topic": "【从“纸上谈兵”到“火眼金睛”】CTD-ILD CT读片练习",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "孙晓莹",
+      "hospital": "北京大学第一医院",
+      "topic": "【从“纸上谈兵”到“火眼金睛”】CTD-ILD CT读片练习",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "孙凌云",
+      "hospital": "南京大学医学院附属鼓楼医院",
+      "topic": "自身免疫病的易感基因和细胞治疗研究",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "郑文洁",
+      "hospital": "北京协和医院",
+      "topic": "系统性血管炎的消化系统受累",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "何菁",
+      "hospital": "北京大学人民医院",
+      "topic": "年度进展:干燥综合征",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "刘玉兰",
+      "hospital": "北京大学人民医院",
+      "topic": "axSpA患者的肠道炎症和优化管理",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "李小霞",
+      "hospital": "首都医科大学宣武医院",
+      "topic": "对“紫癜”的再认识",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "冷晓梅",
+      "hospital": "北京协和医院",
+      "topic": "IL-23机制通路对于延缓及治疗PsA的临床价值",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "刘菱珊",
+      "hospital": "中国医学科学院北京协和医院",
+      "topic": "系统性红斑狼疮胃肠道受累遗传背景的探索性分析",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "杨月",
+      "hospital": "北京大学人民医院",
+      "topic": "从机制作用看抗纤维化治疗",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "徐丽玲",
+      "hospital": "北京大学人民医院",
+      "topic": "病例三:千帆过尽又逢春",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "钟雪",
+      "hospital": "北京大学人民医院",
+      "topic": "病例三:千帆过尽又逢春",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "陈美芳",
+      "hospital": "北京大学人民医院",
+      "topic": "病例三:千帆过尽又逢春",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "王宓",
+      "hospital": "北京大学人民医院",
+      "topic": "病例三:千帆过尽又逢春",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "翟亚奇",
+      "hospital": "解放军总医院第一医学中心",
+      "topic": "病例四：逆流而上，绝地破局",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "李杰",
+      "hospital": "解放军总医院第一医学中心",
+      "topic": "病例四：逆流而上，绝地破局",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "李涛",
+      "hospital": "解放军总医院第一医学中心",
+      "topic": "病例四：逆流而上，绝地破局",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "靳尚宜",
+      "hospital": "北京协和医院",
+      "topic": "病例二:同源一谱分肠骨",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "王凤丹",
+      "hospital": "北京协和医院",
+      "topic": "病例二:同源一谱分肠骨",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "周炜洵",
+      "hospital": "北京协和医院",
+      "topic": "病例二:同源一谱分肠骨",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "柏小寅",
+      "hospital": "中国医学科学院北京协和医院",
+      "topic": "病例二:同源一谱分肠骨",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "苏涛",
+      "hospital": "北京大学第一医院",
+      "topic": "病例一:抽丝剥茧-震颤、多汗背后的元凶",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "刘冉",
+      "hospital": "北京大学第一医院",
+      "topic": "病例一:抽丝剥茧-震颤、多汗背后的元凶",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "王鹤",
+      "hospital": "北京大学第一医院",
+      "topic": "病例一:抽丝剥茧-震颤、多汗背后的元凶",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "李光韬",
+      "hospital": "北京大学第一医院",
+      "topic": "【读懂SpA暗号】SpA MRI影像解读",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "赵娟",
+      "hospital": "北京大学第一医院",
+      "topic": "【巅峰对决 · 谁是读片王】影像判读擂台赛: 炎性关节病的MRI判读",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "许玉峰",
+      "hospital": "北京大学第一医院",
+      "topic": "【巅峰对决 · 谁是读片王】影像判读擂台赛: 炎性关节病的MRI判读",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "潘丽丽",
+      "hospital": "首都医科大学附属北京安贞医院",
+      "topic": "大动脉炎的冠脉病变",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "万瑾",
+      "hospital": "首都医科大学附属北京天坛医院",
+      "topic": "讨论",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "郭宇飞",
+      "hospital": "中国人民解放军总医院第一医学中心",
+      "topic": "低剂量利妥昔单抗诱导ANCA相关性血管炎缓解的疗效及安全性：一项单中心回顾性研究",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "潘正论",
+      "hospital": "山东大学齐鲁医院青岛院区",
+      "topic": "《爱风湿·读图争霸》",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "李秋柏",
+      "hospital": "华中科技大学同济医学院附属协和医院",
+      "topic": "从自身免疫病角度看血液异常：细胞减少、淋巴增殖与风险预警",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "曾小峰",
+      "hospital": "中国医学科学院北京协和医院",
+      "topic": "铸学科之魂，领痛风之路",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "栗占国",
+      "hospital": "北京大学人民医院",
+      "topic": "类风湿关节炎研究新动向-兼谈18届RA国际论坛(IFRA)热点",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "孟娟",
+      "hospital": "北京朝阳医院",
+      "topic": "讨论",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "任立敏",
+      "hospital": "北京大学人民医院",
+      "topic": "PMR的诊断和治疗",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "朱剑",
+      "hospital": "解放军总医院第一医学中心",
+      "topic": "年度进展：脊柱关节炎",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "纪立农",
+      "hospital": "北京大学人民医院",
+      "topic": "减重治疗进展",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "康磊",
+      "hospital": "北京大学第一医院",
+      "topic": "【代谢视界下的全身“搜炎行动”】PET-CT与风湿病",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "王昱",
+      "hospital": "北京大学第一医院",
+      "topic": "前沿进展:改变疾病治疗结局，开启狼疮Disease Modification 新篇章",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "徐建宾",
+      "hospital": "解放军总医院第八医学中心",
+      "topic": "讨论",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "张桂芝",
+      "hospital": "北京大学第三医院延庆医院",
+      "topic": "讨论",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "徐浩杰",
+      "hospital": "北京大学人民医院",
+      "topic": "盐酸小檗碱靶向线粒体复合体Ⅰ调控Th17/Treg平衡缓解类风湿关节炎的机制研究",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "韩英",
+      "hospital": "空军军医大学西京医院",
+      "topic": "PBC早期诊断及全程管理",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "梁瑜",
+      "hospital": "北京朝阳医院",
+      "topic": "别让气短“静而待之”",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "孔芳",
+      "hospital": "首都医科大学宣武医院",
+      "topic": "病例讨论",
+      "talkCount": 1,
+      "role": "专科学术骨干",
+      "tierCode": "A",
+      "scoreLabel": "重点讲者"
+    },
+    {
+      "name": "石连杰",
+      "hospital": "北京大学首钢医院",
+      "topic": "Poncet or SpA: 一例关节结核后的多关节炎；从层层迷雾到辽阔远界：靶向B细胞疗法重绘干燥综合征的临床新图景",
       "talkCount": 3,
       "role": "专科学术骨干",
       "tierCode": "B",
       "scoreLabel": "日程讲者 (3场)"
     },
     {
-      "name": "尹榕",
-      "hospital": "国内重点医院",
-      "topic": "区（县）卒中急救地图试点工作——兰州市安宁区；儿童及青少年急性大血管闭塞识别及治疗策略",
-      "talkCount": 3,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (3场)"
-    },
-    {
-      "name": "楼敏",
-      "hospital": "国内重点医院",
-      "topic": "开场致辞；会议总结",
-      "talkCount": 3,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (3场)"
-    },
-    {
-      "name": "张峰",
-      "hospital": "国内重点医院",
-      "topic": "部门协同聚力，筑牢卒中防线——基层义诊科普专项行动工作汇报；血管超声培训工作汇报",
-      "talkCount": 3,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (3场)"
-    },
-    {
-      "name": "赵黎明",
-      "hospital": "国内重点医院",
-      "topic": "夯实基层识别前哨，畅通卒中救治绿道；5G智慧话卒中",
-      "talkCount": 3,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (3场)"
-    },
-    {
-      "name": "朱润秀",
-      "hospital": "国内重点医院",
-      "topic": "《高原地区卒中中心建设工作手册》发行宣贯仪式；专家圆桌会议主题：围绕高原卒中筛、防、治、管、康研讨 1、开展高原地区卒中防治工作面临的困难与解决思路和办法； 2、开展高原卒中防治工作各地区行政推动力的典型案例、组织机制建设与可推广经验",
-      "talkCount": 3,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (3场)"
-    },
-    {
-      "name": "李红燕",
-      "hospital": "国内重点医院",
-      "topic": "《高原地区卒中中心建设工作手册》发行宣贯仪式；专家圆桌会议主题：围绕高原卒中筛、防、治、管、康研讨 1、开展高原地区卒中防治工作面临的困难与解决思路和办法； 2、开展高原卒中防治工作各地区行政推动力的典型案例、组织机制建设与可推广经验",
-      "talkCount": 3,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (3场)"
-    },
-    {
-      "name": "洪韬",
-      "hospital": "国内重点医院",
-      "topic": "圆桌讨论；会议总结",
-      "talkCount": 3,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (3场)"
-    },
-    {
-      "name": "常红",
-      "hospital": "国内重点医院",
-      "topic": "开场致辞；研究进展报告:个体化温度健康风险预警与危险因素管理APP降低脑卒中患者复发风险效果评估研究进展报告",
-      "talkCount": 3,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (3场)"
-    },
-    {
-      "name": "张永巍",
-      "hospital": "国内重点医院",
-      "topic": "重症脑卒中血压管理的痛点和对策；超时间窗急性大血管闭塞性卒中血管内治疗：LATE-MT研究结果解读",
-      "talkCount": 3,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (3场)"
-    },
-    {
-      "name": "彭小祥",
-      "hospital": "国内重点医院",
-      "topic": "专题报告：以循证视角看中国卒中发展三十年；湖北省基层卒中中心建设实践",
-      "talkCount": 3,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (3场)"
-    },
-    {
-      "name": "焦力群",
-      "hospital": "国内重点医院",
-      "topic": "从脑缺血的血运重建看复合手术的发展过程和未来；颅内动脉狭窄卒中防控进展",
-      "talkCount": 3,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (3场)"
-    },
-    {
-      "name": "刘晓云",
-      "hospital": "国内重点医院",
-      "topic": "卒中中心高质量建设能力提升；5G智慧话卒中",
-      "talkCount": 3,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (3场)"
-    },
-    {
-      "name": "惠品晶",
-      "hospital": "国内重点医院",
-      "topic": "血管超声培训工作汇报；基于血管超声探索疾病中靶向“脑-心轴”",
-      "talkCount": 3,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (3场)"
-    },
-    {
-      "name": "贾凌云",
-      "hospital": "国内重点医院",
-      "topic": "血管超声培训工作汇报；颈静脉超声规范化评估",
-      "talkCount": 3,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (3场)"
-    },
-    {
-      "name": "密忠祥",
-      "hospital": "国内重点医院",
-      "topic": "现代康复在卒中健康管理中的应用；数智时代康复医学学科建设的范式转型与康复型康养人才培养",
-      "talkCount": 3,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (3场)"
-    },
-    {
-      "name": "赵静",
-      "hospital": "国内重点医院",
-      "topic": "AI赋能卒中急救：从院前识别到院内再通的新范式；第一届卒中教育与促进专业委员会工作回顾与总结",
-      "talkCount": 3,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (3场)"
-    },
-    {
-      "name": "王伊龙",
-      "hospital": "国内重点医院",
-      "topic": "开场致辞；急性缺血性卒中脑微循环与类淋巴循环稳态发生机制与干预研究",
-      "talkCount": 3,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (3场)"
-    },
-    {
-      "name": "方琪",
-      "hospital": "国内重点医院",
-      "topic": "卒中急救地图建设的赋能和创新；会议总结",
+      "name": "刘坚",
+      "hospital": "航天中心医院",
+      "topic": "三句半说风湿，看病不跑偏；RA治疗进展与植物源小分子药物的应用",
       "talkCount": 2,
       "role": "专科学术骨干",
       "tierCode": "B",
       "scoreLabel": "日程讲者 (2场)"
     },
     {
-      "name": "徐运",
-      "hospital": "国内重点医院",
-      "topic": "豆纹动脉扩张与烟雾病的预警；临床研究数据公布",
+      "name": "张舸",
+      "hospital": "北京市海淀医院",
+      "topic": "专家点评",
       "talkCount": 2,
       "role": "专科学术骨干",
       "tierCode": "B",
       "scoreLabel": "日程讲者 (2场)"
     },
     {
-      "name": "吴伟",
-      "hospital": "国内重点医院",
-      "topic": "急性缺血性卒中的静脉溶栓：新方向；急性缺血性卒中静脉溶栓循证更新与治疗前沿探索",
-      "talkCount": 2,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (2场)"
-    },
-    {
-      "name": "易婷玉",
-      "hospital": "国内重点医院",
-      "topic": "轻型大血管闭塞卒中是观察还是取栓？——MILD-MT研究后的影像选择与手术决策；急性中等血管闭塞性缺血性卒中血管内治疗",
-      "talkCount": 2,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (2场)"
-    },
-    {
-      "name": "邵瑞太",
-      "hospital": "国内重点医院",
-      "topic": "圆桌论坛二：优质高效——协同区域卒中防治体系构建；借鉴国际脑卒中防治经验，优化我国卒中防控策略",
-      "talkCount": 2,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (2场)"
-    },
-    {
-      "name": "曹红梅",
-      "hospital": "国内重点医院",
-      "topic": "《高原地区卒中中心建设工作手册》发行宣贯仪式；高原卒中防治的关键制约因素及基于人工智能技术的科技应对研究方案介绍",
-      "talkCount": 2,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (2场)"
-    },
-    {
-      "name": "胡风云",
-      "hospital": "国内重点医院",
-      "topic": "《高原地区卒中中心建设工作手册》发行宣贯仪式；专家圆桌会议主题：围绕高原卒中筛、防、治、管、康研讨 1、开展高原地区卒中防治工作面临的困难与解决思路和办法； 2、开展高原卒中防治工作各地区行政推动力的典型案例、组织机制建设与可推广经验",
-      "talkCount": 2,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (2场)"
-    },
-    {
-      "name": "胡晓",
-      "hospital": "国内重点医院",
-      "topic": "《高原地区卒中中心建设工作手册》发行宣贯仪式；贵州省基层卒中中心建设经验",
-      "talkCount": 2,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (2场)"
-    },
-    {
-      "name": "朱榆红",
-      "hospital": "国内重点医院",
-      "topic": "《高原地区卒中中心建设工作手册》发行宣贯仪式；专家圆桌会议主题：围绕高原卒中筛、防、治、管、康研讨 1、开展高原地区卒中防治工作面临的困难与解决思路和办法； 2、开展高原卒中防治工作各地区行政推动力的典型案例、组织机制建设与可推广经验",
-      "talkCount": 2,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (2场)"
-    },
-    {
-      "name": "吉维忠",
-      "hospital": "国内重点医院",
-      "topic": "《高原地区卒中中心建设工作手册》发行宣贯仪式；专家圆桌会议主题：围绕高原卒中筛、防、治、管、康研讨 1、开展高原地区卒中防治工作面临的困难与解决思路和办法； 2、开展高原卒中防治工作各地区行政推动力的典型案例、组织机制建设与可推广经验",
-      "talkCount": 2,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (2场)"
-    },
-    {
-      "name": "陈桂生",
-      "hospital": "国内重点医院",
-      "topic": "《高原地区卒中中心建设工作手册》发行宣贯仪式；专家圆桌会议主题：围绕高原卒中筛、防、治、管、康研讨 1、开展高原地区卒中防治工作面临的困难与解决思路和办法； 2、开展高原卒中防治工作各地区行政推动力的典型案例、组织机制建设与可推广经验",
-      "talkCount": 2,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (2场)"
-    },
-    {
-      "name": "才郎东主",
-      "hospital": "国内重点医院",
-      "topic": "贵德县卒中中心建设与能力提升培训分享；圆桌讨论：行政推动，技术下沉协同推进县域溶栓",
-      "talkCount": 2,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (2场)"
-    },
-    {
-      "name": "黄立安",
-      "hospital": "国内重点医院",
-      "topic": "圆桌讨论；缺血性卒中抗栓疗效与出血风险的机制解读",
-      "talkCount": 2,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (2场)"
-    },
-    {
-      "name": "王红光",
-      "hospital": "国内重点医院",
-      "topic": "精准搭桥技术在复杂大脑中动脉瘤的应用；复合脑血流重建技术在急性大血管闭塞性卒中的应用",
-      "talkCount": 2,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (2场)"
-    },
-    {
-      "name": "景丽伟",
-      "hospital": "国内重点医院",
-      "topic": "开场致辞；《中国脑卒中报告护理篇》解读",
-      "talkCount": 2,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (2场)"
-    },
-    {
-      "name": "陈奕菲",
-      "hospital": "国内重点医院",
-      "topic": "从“拼速度”到“重结局”：卒中救治全流程系统工程的思考与实践；5G智慧话卒中",
-      "talkCount": 2,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (2场)"
-    },
-    {
-      "name": "王凌霄",
-      "hospital": "国内重点医院",
-      "topic": "基层工作委员会委员增补；会议总结",
-      "talkCount": 2,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (2场)"
-    },
-    {
-      "name": "王丽华",
-      "hospital": "国内重点医院",
-      "topic": "会议总结；技术引领县域卒中救治，扎实推进县域“溶栓清零”",
-      "talkCount": 2,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (2场)"
-    },
-    {
-      "name": "赵元立",
-      "hospital": "国内重点医院",
-      "topic": "开场致辞；会议总结",
-      "talkCount": 2,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (2场)"
-    },
-    {
-      "name": "黄亚波",
-      "hospital": "国内重点医院",
-      "topic": "复杂弓上血管病变的显微手术外科治疗；补片CEA预防术后再狭窄的临床研究报告",
-      "talkCount": 2,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (2场)"
-    },
-    {
-      "name": "赵阳",
-      "hospital": "国内重点医院",
-      "topic": "心脑同台复合手术；心脑共病中颅内动脉瘤的评估与治疗",
-      "talkCount": 2,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (2场)"
-    },
-    {
-      "name": "李思颉",
-      "hospital": "国内重点医院",
-      "topic": "脑心共病诊治与脑心病学中心建设；全脑氧多中心临床研究中心证书",
-      "talkCount": 2,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (2场)"
-    },
-    {
-      "name": "霍晓川",
-      "hospital": "国内重点医院",
-      "topic": "脑心共病神经介入联合诊疗的安贞模式；急性缺血性卒中血管内取栓“反桥接”治疗进展",
-      "talkCount": 2,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (2场)"
-    },
-    {
-      "name": "王永乐",
-      "hospital": "国内重点医院",
-      "topic": "全脑氧多场景监测研究成果发布；机械取栓联合远隔缺血适应治疗急性缺血性卒中的安全性和有效性研究（RECAST-MT）项目入组总结",
-      "talkCount": 2,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (2场)"
-    },
-    {
-      "name": "吴波",
-      "hospital": "国内重点医院",
-      "topic": "心源性卒中防治进展；脑淀粉样血管病相关炎症诊治进展",
-      "talkCount": 2,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (2场)"
-    },
-    {
-      "name": "许祥丽",
-      "hospital": "国内重点医院",
-      "topic": "血管超声培训工作汇报；疑难病例竞赛颁奖",
-      "talkCount": 2,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (2场)"
-    },
-    {
-      "name": "宋彬彬",
-      "hospital": "国内重点医院",
-      "topic": "血管超声培训工作汇报；疑难病例竞赛颁奖",
-      "talkCount": 2,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (2场)"
-    },
-    {
-      "name": "冯宇",
-      "hospital": "国内重点医院",
-      "topic": "圆桌会 话题：专科联盟科研协作，从单点研究到多中心成果 - 联盟聚力，共筑卒中多中心科研网络 - 专科联盟协同，推动卒中科研成果落地基层​ - 数据互通、资源共享：卒中联盟科研协作实践​ - 以联盟为纽带，赋能卒中临床研究高质量发展；脑卒中复发应对策略专题讨论",
-      "talkCount": 2,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (2场)"
-    },
-    {
-      "name": "赵文龙",
-      "hospital": "国内重点医院",
-      "topic": "圆桌会 话题：专科联盟科研协作，从单点研究到多中心成果 - 联盟聚力，共筑卒中多中心科研网络 - 专科联盟协同，推动卒中科研成果落地基层​ - 数据互通、资源共享：卒中联盟科研协作实践​ - 以联盟为纽带，赋能卒中临床研究高质量发展；优秀分院建设经验分享（二）",
-      "talkCount": 2,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (2场)"
-    },
-    {
-      "name": "倪伟",
-      "hospital": "国内重点医院",
-      "topic": "研究介绍；颅内外动脉搭桥手术在缺血性脑血管病中的应用",
-      "talkCount": 2,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者 (2场)"
-    },
-    {
-      "name": "刘卫东",
-      "hospital": "国内重点医院",
-      "topic": "云端聚力督导，创新推进卒中急救地图建设",
+      "name": "徐沪济",
+      "hospital": "海军军医大学第二附属长征医院",
+      "topic": "CART治疗自身免疫病诱导的免疫重置",
       "talkCount": 1,
       "role": "专科学术骨干",
       "tierCode": "B",
       "scoreLabel": "日程讲者"
     },
     {
-      "name": "曾国勇",
-      "hospital": "国内重点医院",
-      "topic": "实地走访交流，精准辅导卒中急救地图建设",
+      "name": "王振刚",
+      "hospital": "北京清华长庚医院",
+      "topic": "复发性多软骨炎近十年研究新进展",
       "talkCount": 1,
       "role": "专科学术骨干",
       "tierCode": "B",
       "scoreLabel": "日程讲者"
     },
     {
-      "name": "杨元明",
-      "hospital": "国内重点医院",
-      "topic": "打通溶栓最后一公里（基层卒中中心溶栓实践）",
+      "name": "王昭",
+      "hospital": "首都医科大学附属北京友谊医院",
+      "topic": "从“炎症风暴”到“免疫耗竭”：噬血细胞综合征的免疫解码与危重救治",
       "talkCount": 1,
       "role": "专科学术骨干",
       "tierCode": "B",
       "scoreLabel": "日程讲者"
     },
     {
-      "name": "朱正保",
-      "hospital": "国内重点医院",
-      "topic": "“急性脑卒中院前院内一体化管理的智能化平台构建和诊疗路径的优化”数据分析",
+      "name": "李敏",
+      "hospital": "北京大学医学部",
+      "topic": "从反应性增生到淋巴瘤：风湿免疫病相关淋巴增殖的病理识别",
       "talkCount": 1,
       "role": "专科学术骨干",
       "tierCode": "B",
       "scoreLabel": "日程讲者"
     },
     {
-      "name": "王稚",
-      "hospital": "国内重点医院",
-      "topic": "《生死时速——与死神赛跑》 （卒中急救地图实操场景剧）",
+      "name": "芦义丽",
+      "hospital": "贵州省六盘水市首钢水钢总医院",
+      "topic": "多发性趾骨溶解起病的无皮疹银屑病关节炎一例及全外显子组测序应用",
       "talkCount": 1,
       "role": "专科学术骨干",
       "tierCode": "B",
       "scoreLabel": "日程讲者"
     },
     {
-      "name": "李小勤",
-      "hospital": "国内重点医院",
-      "topic": "《生死时速——与死神赛跑》 （卒中急救地图实操场景剧）",
+      "name": "汤晓菲",
+      "hospital": "航天中心医院",
+      "topic": "一例难治性GPA的思考",
       "talkCount": 1,
       "role": "专科学术骨干",
       "tierCode": "B",
       "scoreLabel": "日程讲者"
     },
     {
-      "name": "柳华",
-      "hospital": "国内重点医院",
-      "topic": "一张地图，双向赋能",
-      "talkCount": 1,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者"
-    },
-    {
-      "name": "赵红玲",
-      "hospital": "国内重点医院",
-      "topic": "一张地图，双向赋能",
-      "talkCount": 1,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者"
-    },
-    {
-      "name": "胡文伯",
-      "hospital": "国内重点医院",
-      "topic": "卒中急救地图与院际转运中的脑保护——以安氧二级转运研究为例",
-      "talkCount": 1,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者"
-    },
-    {
-      "name": "郭修凯",
-      "hospital": "国内重点医院",
-      "topic": "基于卒中急救地图的院前预警在急性脑卒中救治中的应用研究",
-      "talkCount": 1,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者"
-    },
-    {
-      "name": "贺权威",
-      "hospital": "国内重点医院",
-      "topic": "慢性颅内动脉闭塞血管内治疗的临床研究与实践",
-      "talkCount": 1,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者"
-    },
-    {
-      "name": "陈胜财",
-      "hospital": "国内重点医院",
-      "topic": "Herald研究介绍",
-      "talkCount": 1,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者"
-    },
-    {
-      "name": "邓齐文",
-      "hospital": "国内重点医院",
-      "topic": "从血管壁看卒中:HR-VWI在青年卒中诊治中的价值",
-      "talkCount": 1,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者"
-    },
-    {
-      "name": "刘华坤",
-      "hospital": "国内重点医院",
-      "topic": "颅内动脉粥样硬化性狭窄的单中心治疗经验",
-      "talkCount": 1,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者"
-    },
-    {
-      "name": "沈红健",
-      "hospital": "国内重点医院",
-      "topic": "从LATE-MT谈超时间窗取栓研究的设计与实施",
-      "talkCount": 1,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者"
-    },
-    {
-      "name": "王德任",
-      "hospital": "国内重点医院",
-      "topic": "机械取栓无效再通：从临床风险识别到组织损伤机制",
-      "talkCount": 1,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者"
-    },
-    {
-      "name": "张心邈",
-      "hospital": "国内重点医院",
-      "topic": "AI决策支持如何改善卒中诊疗？——GOLDENBRIDGE Ⅱ研究与临床落地",
-      "talkCount": 1,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者"
-    },
-    {
-      "name": "李岩",
-      "hospital": "国内重点医院",
-      "topic": "医共体为载体、医教研协同驱动：基于40年本土卒中流行病学研究的区域卒中中心建设探索",
-      "talkCount": 1,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者"
-    },
-    {
-      "name": "钟晚思",
-      "hospital": "国内重点医院",
-      "topic": "OASIS-AF研究启动会",
-      "talkCount": 1,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者"
-    },
-    {
-      "name": "吴川杰",
-      "hospital": "国内重点医院",
-      "topic": "开场致辞",
-      "talkCount": 1,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者"
-    },
-    {
-      "name": "吴迪",
-      "hospital": "国内重点医院",
-      "topic": "卒中低温脑保护研究",
-      "talkCount": 1,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者"
-    },
-    {
-      "name": "付莹",
-      "hospital": "国内重点医院",
-      "topic": "脑卒中免疫",
-      "talkCount": 1,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者"
-    },
-    {
-      "name": "马高亭",
-      "hospital": "国内重点医院",
-      "topic": "急性缺血性卒中静脉溶栓试验设计与临床实践",
-      "talkCount": 1,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者"
-    },
-    {
-      "name": "王浩",
-      "hospital": "国内重点医院",
-      "topic": "脑卒中多中心临床研究高质量执行临沂经验",
-      "talkCount": 1,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者"
-    },
-    {
-      "name": "钱锋",
-      "hospital": "国内重点医院",
-      "topic": "可信医学数据与基于证据链的学术出版范式探讨",
-      "talkCount": 1,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者"
-    },
-    {
-      "name": "张秀梅",
-      "hospital": "国内重点医院",
-      "topic": "论文证书发布环节",
-      "talkCount": 1,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者"
-    },
-    {
-      "name": "徐建武",
-      "hospital": "国内重点医院",
-      "topic": "论文证书发布环节",
-      "talkCount": 1,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者"
-    },
-    {
-      "name": "张海岳",
-      "hospital": "国内重点医院",
-      "topic": "褪黑素的基础研究进展与临床转化应用",
-      "talkCount": 1,
-      "role": "专科学术骨干",
-      "tierCode": "B",
-      "scoreLabel": "日程讲者"
-    },
-    {
-      "name": "万希晨",
-      "hospital": "国内重点医院",
-      "topic": "Sestrin2调控SAH后中枢损伤的系列研究成果汇报",
+      "name": "李丽",
+      "hospital": "首都医科大学附属北京儿童医院",
+      "topic": "发热皮疹关节炎的“血色迷局”",
       "talkCount": 1,
       "role": "专科学术骨干",
       "tierCode": "B",
@@ -1395,4577 +1190,1496 @@
   ],
   "reports": [
     {
-      "date": "",
-      "hall": "",
-      "session": "卒中救治地图分会场（一）",
-      "time": "13:30-13:40",
-      "type": "",
-      "topic": "开场致辞",
-      "speaker": "曹 雷",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中救治地图分会场（一）",
-      "time": "13:40-14:00",
-      "type": "",
-      "topic": "数据驱动的卒中急救地图建设",
-      "speaker": "曹 雷",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中救治地图分会场（一）",
-      "time": "14:00-14:20",
-      "type": "",
-      "topic": "卒中急救地图建设的赋能和创新",
-      "speaker": "方 琪",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中救治地图分会场（二）",
-      "time": "14:20-14:40",
-      "type": "",
-      "topic": "中风识别先行，卒中地图联动——卒中防治大连模式的构建与实践",
-      "speaker": "陈 东",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中救治地图分会场（二）",
-      "time": "14:40-15:00",
-      "type": "",
-      "topic": "云端聚力督导，创新推进卒中急救地图建设",
-      "speaker": "刘卫东",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中救治地图分会场（三）",
-      "time": "15:00-15:20",
-      "type": "",
-      "topic": "实地走访交流，精准辅导卒中急救地图建设",
-      "speaker": "曾国勇",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中救治地图分会场（三）",
-      "time": "15:20-15:40",
-      "type": "",
-      "topic": "打通溶栓最后一公里（基层卒中中心溶栓实践）",
-      "speaker": "杨元明",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中救治地图分会场（四）",
-      "time": "15:40-16:00",
-      "type": "",
-      "topic": "“急性脑卒中院前院内一体化管理的智能化平台构建和诊疗路径的优化”数据分析",
-      "speaker": "朱正保",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中救治地图分会场（四）",
-      "time": "16:00-16:20",
-      "type": "",
-      "topic": "“急性脑卒中院前院内一体化管理的智能化平台构建和诊疗路径的优化”课题组经验交流",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中救治地图分会场（五）",
-      "time": "16:20-16:40",
-      "type": "",
-      "topic": "区（县）卒中急救地图试点工作——兰州市安宁区",
-      "speaker": "尹 榕",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中救治地图分会场（五）",
-      "time": "16:40-17:10",
-      "type": "",
-      "topic": "《生死时速——与死神赛跑》 （卒中急救地图实操场景剧）",
-      "speaker": "王 稚",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中救治地图分会场（六）",
-      "time": "17:10-17:20",
-      "type": "",
-      "topic": "卒中急救地图建设典型案例发布",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中救治地图分会场（六）",
-      "time": "17:20-17:40",
-      "type": "",
-      "topic": "一张地图，双向赋能",
-      "speaker": "柳 华",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中救治地图分会场（六）",
-      "time": "17:40-17:45",
-      "type": "",
-      "topic": "城市卒中救治数字地图启动仪式",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中救治地图分会场（六）",
-      "time": "17:45-17:50",
-      "type": "",
-      "topic": "区（县）卒中急救地图试点启动仪式",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中救治地图分会场（六）",
-      "time": "17:50-18:00",
-      "type": "",
-      "topic": "卒中急救地图与院际转运中的脑保护——以安氧二级转运研究为例",
-      "speaker": "胡文伯",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中救治地图分会场（六）",
-      "time": "18:00-18:10",
-      "type": "",
-      "topic": "基于卒中急救地图的院前预警在急性脑卒中救治中的应用研究",
-      "speaker": "郭修凯",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中救治地图分会场（六）",
-      "time": "18:10-18:15",
-      "type": "",
-      "topic": "会议总结",
-      "speaker": "方 琪",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑动脉粥样硬化分会场（一）",
-      "time": "13:30-13:40",
-      "type": "",
-      "topic": "开场致辞",
-      "speaker": "胡 波",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑动脉粥样硬化分会场（一）",
-      "time": "13:40-14:10",
-      "type": "",
-      "topic": "豆纹动脉扩张与烟雾病的预警",
-      "speaker": "徐 运",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑动脉粥样硬化分会场（一）",
-      "time": "14:10-14:40",
-      "type": "",
-      "topic": "脑动脉粥样硬化研究的2026回眸与展望",
-      "speaker": "胡 波",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑动脉粥样硬化分会场（一）",
-      "time": "14:40-15:10",
-      "type": "",
-      "topic": "青年颅内动脉疾病的诊断和治疗",
-      "speaker": "徐蔚海",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑动脉粥样硬化分会场（二）",
-      "time": "15:10-15:40",
-      "type": "",
-      "topic": "TCAR治疗颈动脉狭窄的应用体会",
-      "speaker": "史怀璋",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑动脉粥样硬化分会场（二）",
-      "time": "15:40-16:10",
-      "type": "",
-      "topic": "慢性颅内动脉闭塞血管内治疗的临床研究与实践",
-      "speaker": "贺权威",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑动脉粥样硬化分会场（二）",
-      "time": "16:10-16:40",
-      "type": "",
-      "topic": "Herald研究介绍",
-      "speaker": "陈胜财",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑动脉粥样硬化分会场（二）",
-      "time": "16:40-17:10",
-      "type": "",
-      "topic": "从血管壁看卒中:HR-VWI在青年卒中诊治中的价值",
-      "speaker": "邓齐文",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑动脉粥样硬化分会场（二）",
-      "time": "17:10-17:40",
-      "type": "",
-      "topic": "颅内动脉粥样硬化性狭窄的单中心治疗经验",
-      "speaker": "刘华坤",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑动脉粥样硬化分会场（二）",
-      "time": "17:40-17:50",
-      "type": "",
-      "topic": "会议总结",
-      "speaker": "胡 波",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第一单元｜再灌注新证据与临床决策",
-      "time": "13:30-13:40",
-      "type": "",
-      "topic": "开场致辞",
-      "speaker": "楼 敏",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第一单元｜再灌注新证据与临床决策",
-      "time": "13:40-14:05",
-      "type": "",
-      "topic": "急性缺血性卒中的静脉溶栓：新方向",
-      "speaker": "吴 伟",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第一单元｜再灌注新证据与临床决策",
-      "time": "14:05-14:30",
-      "type": "",
-      "topic": "从LATE-MT谈超时间窗取栓研究的设计与实施",
-      "speaker": "沈红健",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第一单元｜再灌注新证据与临床决策",
-      "time": "14:30-14:55",
-      "type": "",
-      "topic": "轻型大血管闭塞卒中是观察还是取栓？——MILD-MT研究后的影像选择与手术决策",
-      "speaker": "易婷玉",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第二单元：治疗边界拓展与智能化实践",
-      "time": "15:10-15:35",
-      "type": "",
-      "topic": "机械取栓无效再通：从临床风险识别到组织损伤机制",
-      "speaker": "王德任",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第二单元：治疗边界拓展与智能化实践",
-      "time": "15:35-16:00",
-      "type": "",
-      "topic": "AI决策支持如何改善卒中诊疗？——GOLDENBRIDGE Ⅱ研究与临床落地",
-      "speaker": "张心邈",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第二单元：治疗边界拓展与智能化实践",
-      "time": "16:00-16:25",
-      "type": "",
-      "topic": "超时间窗桥接治疗的临床研究进展",
-      "speaker": "韩建峰",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第三单元：体系建设与研究转化",
-      "time": "16:25-16:45",
-      "type": "",
-      "topic": "医共体为载体、医教研协同驱动：基于40年本土卒中流行病学研究的区域卒中中心建设探索",
-      "speaker": "李 岩",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第三单元：体系建设与研究转化",
-      "time": "16:45-17:05",
-      "type": "",
-      "topic": "OASIS-AF研究启动会",
-      "speaker": "钟晚思",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第三单元：体系建设与研究转化",
-      "time": "17:05-17:20",
-      "type": "",
-      "topic": "讨论：临床研究如何改变床旁实践？",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第三单元：体系建设与研究转化",
-      "time": "17:20-17:30",
-      "type": "",
-      "topic": "会议总结",
-      "speaker": "楼 敏",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "开场致辞",
-      "time": "13:10-13:15",
-      "type": "",
-      "topic": "开场致辞",
-      "speaker": "吴川杰",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "专家讲坛",
-      "time": "13:15-13:40",
-      "type": "",
-      "topic": "卒中低温脑保护研究",
-      "speaker": "吴 迪",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "专家讲坛",
-      "time": "13:40-14:05",
-      "type": "",
-      "topic": "高分辨磁共振探测的颅内动脉腔内血栓与临床预后",
-      "speaker": "徐蔚海",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "专家讲坛",
-      "time": "14:05-14:30",
-      "type": "",
-      "topic": "脑卒中免疫",
-      "speaker": "付 莹",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "专家讲坛",
-      "time": "14:30-14:50",
-      "type": "",
-      "topic": "急性缺血性卒中静脉溶栓试验设计与临床实践",
-      "speaker": "马高亭",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "专家讲坛",
-      "time": "14:50-15:10",
-      "type": "",
-      "topic": "脑卒中多中心临床研究高质量执行临沂经验",
-      "speaker": "王 浩",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "专家讲坛",
-      "time": "15:10-15:30",
-      "type": "",
-      "topic": "可信医学数据与基于证据链的学术出版范式探讨",
-      "speaker": "钱 锋",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "领导讲话和颁奖环节",
-      "time": "15:30-15:50",
-      "type": "",
-      "topic": "论文证书发布环节",
-      "speaker": "吉训明",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "青年菁英学术报告",
-      "time": "15:50-16:00",
-      "type": "",
-      "topic": "褪黑素的基础研究进展与临床转化应用",
-      "speaker": "张海岳",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "青年菁英学术报告",
-      "time": "16:00-16:10",
-      "type": "",
-      "topic": "Sestrin2调控SAH后中枢损伤的系列研究成果汇报",
-      "speaker": "万希晨",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "青年菁英学术报告",
-      "time": "16:10-16:20",
-      "type": "",
-      "topic": "血栓前体蛋白TPP在缺血性卒中中的临床价值探讨",
-      "speaker": "廖海兵",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "青年菁英学术报告",
-      "time": "16:20-16:30",
-      "type": "",
-      "topic": "无创深部脑调控在睡眠节律障碍中的探索：丘脑时域干涉刺激的研究框架",
-      "speaker": "王怡青",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "青年菁英学术报告",
-      "time": "16:30-16:40",
-      "type": "",
-      "topic": "人脐带间充质干细胞外泌体靶向CRYAB–ARRDC3–DRP1轴抑制脑缺血再灌注神经元铁死亡",
-      "speaker": "纪 荣",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "青年菁英学术报告",
-      "time": "16:40-16:50",
-      "type": "",
-      "topic": "生物学衰老对心血管疾病患者心脑健康及长期预后的影响",
-      "speaker": "李锦粤",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "青年菁英学术报告",
-      "time": "16:50-17:10",
-      "type": "",
-      "topic": "讨论",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "青年菁英学术报告",
-      "time": "17:10-17:20",
-      "type": "",
-      "topic": "会议总结",
-      "speaker": "王国华",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中筛查和干预工作分会场（一）",
-      "time": "13:00-13:10",
-      "type": "",
-      "topic": "领导致辞",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中筛查和干预工作分会场（一）",
-      "time": "13:10-13:30",
-      "type": "",
-      "topic": "脑卒中高危人群筛查和干预工作介绍",
-      "speaker": "马青峰",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中筛查和干预工作分会场（二）",
-      "time": "13:30-13:50",
-      "type": "",
-      "topic": "湖南省脑卒中高危人群筛查和干预工作管理经验",
-      "speaker": "殷 黎",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中筛查和干预工作分会场（二）",
-      "time": "13:50-14:10",
-      "type": "",
-      "topic": "闭环管理视角下脑卒中筛查干预工作规范实施与质量控制",
-      "speaker": "刘 毅",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中筛查和干预工作分会场（二）",
-      "time": "14:10-14:30",
-      "type": "",
-      "topic": "卒中筛查与随访门诊规范化建设与运营",
-      "speaker": "石小毛",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中筛查和干预工作分会场（三）",
-      "time": "14:30-14:50",
-      "type": "",
-      "topic": "脑梗死与脑卒中-概念的形成与演变",
-      "speaker": "朱以诚",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中筛查和干预工作分会场（三）",
-      "time": "14:50-15:10",
-      "type": "",
-      "topic": "缺血性卒中二级预防新进展",
-      "speaker": "程 忻",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中筛查和干预工作分会场（四）",
-      "time": "15:10-15:30",
-      "type": "",
-      "topic": "人群流行病学调查方案及质控",
-      "speaker": "单广良",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中筛查和干预工作分会场（四）",
-      "time": "15:30-15:50",
-      "type": "",
-      "topic": "大型健康监测抽样方案及实施",
-      "speaker": "谭志军",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中筛查和干预工作分会场（五）",
-      "time": "15:50-16:10",
-      "type": "",
-      "topic": "脑卒中筛查和干预工作典型案例发布",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中筛查和干预工作分会场（六）",
+      "date": "2026-11-27",
+      "hall": "三层紫金厅",
+      "session": "主会场",
       "time": "16:10-16:30",
-      "type": "",
-      "topic": "2026 ACC/AHA血脂异常管理指南解读",
-      "speaker": "许予明",
-      "hospital": ""
+      "type": "讲题",
+      "topic": "中国风湿免疫学科的发展与挑战",
+      "speaker": "李梦涛",
+      "hospital": "中国医学科学院北京协和医院"
     },
     {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中筛查和干预工作分会场（六）",
+      "date": "2026-11-27",
+      "hall": "三层紫金厅",
+      "session": "主会场",
       "time": "16:30-16:50",
-      "type": "",
-      "topic": "脑出血二级预防",
-      "speaker": "王 霞",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中筛查和干预工作分会场（七）",
-      "time": "16:50-17:10",
-      "type": "",
-      "topic": "圆桌论坛：人群慢病管理",
-      "speaker": "邢智锋",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中筛查和干预工作分会场（八）",
-      "time": "17:10-17:30",
-      "type": "",
-      "topic": "Translational Neurology and Neurosurgery 杂志介绍",
-      "speaker": "卞合涛",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中筛查和干预工作分会场（八）",
-      "time": "17:30-17:50",
-      "type": "",
-      "topic": "会议总结",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中预防与中风识别分会场（一）",
-      "time": "13:00-13:05",
-      "type": "",
-      "topic": "领导致辞",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中预防与中风识别分会场（一）",
-      "time": "13:05-13:15",
-      "type": "",
-      "topic": "卒中区域防治暨中风识别行动三年实践总结与展望",
-      "speaker": "岳 伟",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中预防与中风识别分会场（一）",
-      "time": "13:15-13:35",
-      "type": "",
-      "topic": "海安卒中减残先行先试区经验",
-      "speaker": "仲重阳",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中预防与中风识别分会场（一）",
-      "time": "13:35-13:50",
-      "type": "",
-      "topic": "天津脑卒中监测与防控实践",
-      "speaker": "李尚伦",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中预防与中风识别分会场（一）",
-      "time": "13:50-14:05",
-      "type": "",
-      "topic": "织密全域协同防治网，走好山区卒中实践路",
-      "speaker": "王巧红",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中预防与中风识别分会场（一）",
-      "time": "14:05-14:20",
-      "type": "",
-      "topic": "部门协同聚力，筑牢卒中防线——基层义诊科普专项行动工作汇报",
-      "speaker": "张 峰",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中预防与中风识别分会场（二）",
-      "time": "14:20-15:05",
-      "type": "",
-      "topic": "圆桌论坛一：均衡普惠——行政赋能百万减残",
-      "speaker": "曹 雷",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中预防与中风识别分会场（三）",
-      "time": "15:05-15:25",
-      "type": "",
-      "topic": "聚焦醛固酮，管控全时段血压节律——卒中高危人群的血压管理新思路",
-      "speaker": "宋 波",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中预防与中风识别分会场（三）",
-      "time": "15:25-15:40",
-      "type": "",
-      "topic": "中风识别行动驱动下的专病防治中心建设：厦门路径与成效",
-      "speaker": "彭小松",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中预防与中风识别分会场（三）",
-      "time": "15:40-15:55",
-      "type": "",
-      "topic": "智慧赋能基层筑基：龙岗试点区建设实践",
-      "speaker": "任传成",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中预防与中风识别分会场（三）",
-      "time": "15:55-16:10",
-      "type": "",
-      "topic": "从筛查到随访：脑心健康管理师主导的卒中全程管理路径构建与成效",
-      "speaker": "阳 辉",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中预防与中风识别分会场（三）",
-      "time": "16:10-16:25",
-      "type": "",
-      "topic": "夯实基层识别前哨，畅通卒中救治绿道",
-      "speaker": "赵黎明",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中预防与中风识别分会场（四）",
-      "time": "16:25-17:10",
-      "type": "",
-      "topic": "圆桌论坛二：优质高效——协同区域卒中防治体系构建",
-      "speaker": "邵瑞太",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中预防与中风识别分会场（五）",
-      "time": "17:10-17:30",
-      "type": "",
-      "topic": "中风识别行动与区域防治典型案例发布仪式",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中影像分会场（一）",
-      "time": "13:30-13:40",
-      "type": "",
-      "topic": "开幕式",
-      "speaker": "王振常",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中影像分会场（二 )",
-      "time": "13:40-14:10",
-      "type": "",
-      "topic": "数智时代医学影像的思考",
-      "speaker": "王振常",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中影像分会场（二 )",
-      "time": "14:10-14:40",
-      "type": "",
-      "topic": "中风后运动功能康复神经机制的MRI研究",
-      "speaker": "于春水",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中影像分会场（三）",
-      "time": "14:40-15:00",
-      "type": "",
-      "topic": "全身血管磁共振成像：从临床实践到未来展望",
-      "speaker": "杨 旗",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中影像分会场（三）",
-      "time": "15:00-15:20",
-      "type": "",
-      "topic": "脑血管病超高场MR成像新进展",
-      "speaker": "娄 昕",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中影像分会场（三）",
-      "time": "15:20-15:40",
-      "type": "",
-      "topic": "儿童颅内动脉病的影像诊断",
-      "speaker": "徐蔚海",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中影像分会场（四）",
-      "time": "15:50-16:10",
-      "type": "",
-      "topic": "烟雾病的影像表现及其诊断",
-      "speaker": "徐海波",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中影像分会场（四）",
-      "time": "16:10-16:30",
-      "type": "",
-      "topic": "心血管影像AI技术的研究与创新应用",
-      "speaker": "徐 磊",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中影像分会场（四）",
-      "time": "16:30-16:50",
-      "type": "",
-      "topic": "脑图表的建立和脑疾病个体化诊疗",
-      "speaker": "柴 丽",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中影像分会场（五）",
-      "time": "16:50-17:20",
-      "type": "",
-      "topic": "5T磁共振头颈动脉/静脉成像专家共识讨论（按姓氏笔画排序）",
-      "speaker": "王振常",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中影像分会场（五）",
-      "time": "17:20-17:30",
-      "type": "",
-      "topic": "会议总结",
-      "speaker": "卢 洁",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "静脉溶栓分会场（一）",
-      "time": "13:00-13:10",
-      "type": "",
-      "topic": "领导致辞",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "静脉溶栓分会场（一）",
-      "time": "13:10-13:35",
-      "type": "",
-      "topic": "临床研究数据公布",
-      "speaker": "徐 运",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "静脉溶栓分会场（一）",
-      "time": "13:35-14:00",
-      "type": "",
-      "topic": "急重症卒中相关血管开通治疗",
-      "speaker": "刘丽萍",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "静脉溶栓分会场（一）",
-      "time": "14:00-14:25",
-      "type": "",
-      "topic": "急性脑梗的近期临床研究和预警探索",
-      "speaker": "胡 波",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "静脉溶栓分会场（一）",
-      "time": "14:25-14:50",
-      "type": "",
-      "topic": "血栓因素对中等血管闭塞性卒中再灌注疗效的影响",
-      "speaker": "杨 弋",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "静脉溶栓分会场（二）",
-      "time": "14:50-15:15",
-      "type": "",
-      "topic": "缺血性卒中静脉溶栓治疗的策略衍进",
-      "speaker": "楼 敏",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "静脉溶栓分会场（二）",
-      "time": "15:15-15:40",
-      "type": "",
-      "topic": "从Transit研究看中国静脉溶栓现状",
-      "speaker": "巫嘉陵",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "静脉溶栓分会场（二）",
-      "time": "15:40-16:05",
-      "type": "",
-      "topic": "院内卒中的临床与管理",
-      "speaker": "吴云成",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "静脉溶栓分会场（二）",
-      "time": "16:05-16:30",
-      "type": "",
-      "topic": "急性缺血性卒中超时间窗静脉溶栓",
-      "speaker": "马青峰",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "静脉溶栓分会场（二）",
-      "time": "16:30-16:55",
-      "type": "",
-      "topic": "大血管闭塞卒中再灌注路径优化",
-      "speaker": "李小兵",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "静脉溶栓分会场（二）",
-      "time": "16:55-17:20",
-      "type": "",
-      "topic": "急性缺血性卒中静脉溶栓循证更新与治疗前沿探索",
-      "speaker": "吴 伟",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "静脉溶栓分会场（二）",
-      "time": "17:20-17:30",
-      "type": "",
-      "topic": "会议总结",
-      "speaker": "张梅娟",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第一环节：致辞",
-      "time": "13:00-13:10",
-      "type": "",
-      "topic": "致辞",
-      "speaker": "韩建峰",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第二环节：发布及启动仪式",
-      "time": "13:10-13:15",
-      "type": "",
-      "topic": "《高原地区卒中中心建设工作手册》发行宣贯仪式",
-      "speaker": "吉训明",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第二环节：发布及启动仪式",
-      "time": "13:15-13:20",
-      "type": "",
-      "topic": "国家卫生健康委百万减残工程专家委员会脑卒中防治科技应对重点项目启动仪式",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第二环节：发布及启动仪式",
-      "time": "13:20-13:25",
-      "type": "",
-      "topic": "高原卒中中心建设实践案例展示",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第三环节：高原地区卒中防治与科学研究进展",
-      "time": "13:25-13:45",
-      "type": "",
-      "topic": "高原地区卒中中心建设总结与数据分析",
-      "speaker": "韩建峰",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第三环节：高原地区卒中防治与科学研究进展",
-      "time": "13:45-14:05",
-      "type": "",
-      "topic": "高原地区脑卒中防治科研进展",
-      "speaker": "何 俐",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第三环节：高原地区卒中防治与科学研究进展",
-      "time": "14:05-14:20",
-      "type": "",
-      "topic": "高原中风识别行动实施策略与救治地图转运应用",
-      "speaker": "岳 伟",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第四环节：行政支持下的高原卒中中心建设工作实践与典型案例",
-      "time": "14:20-14:35",
-      "type": "",
-      "topic": "高原卒中防治的关键制约因素及基于人工智能技术的科技应对研究方案介绍",
-      "speaker": "曹红梅",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第四环节：行政支持下的高原卒中中心建设工作实践与典型案例",
-      "time": "14:35-14:50",
-      "type": "",
-      "topic": "陕西省急性缺血性卒中绿道 溶栓病例大赛经验分享",
-      "speaker": "张 波",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第四环节：行政支持下的高原卒中中心建设工作实践与典型案例",
-      "time": "14:50-15:05",
-      "type": "",
-      "topic": "贵德县卒中中心建设与能力提升培训分享",
-      "speaker": "才郎东主",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第四环节：行政支持下的高原卒中中心建设工作实践与典型案例",
-      "time": "15:05-15:20",
-      "type": "",
-      "topic": "青海省海西州基层卒中中心建设经验分享",
-      "speaker": "宋长金",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第四环节：行政支持下的高原卒中中心建设工作实践与典型案例",
-      "time": "15:20-15:35",
-      "type": "",
-      "topic": "西藏自治区江孜县卒中中心建设工作分享",
-      "speaker": "贡桑朗加",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第四环节：行政支持下的高原卒中中心建设工作实践与典型案例",
-      "time": "15:35-15:50",
-      "type": "",
-      "topic": "塔什库尔干县人民医院卒中中心建设经验",
-      "speaker": "王静静",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第四环节：行政支持下的高原卒中中心建设工作实践与典型案例",
-      "time": "15:50-16:05",
-      "type": "",
-      "topic": "甘肃文县第一医院卒中中心建设分享",
-      "speaker": "张 昕",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第四环节：行政支持下的高原卒中中心建设工作实践与典型案例",
-      "time": "16:05-16:20",
-      "type": "",
-      "topic": "天赐九寨山水、筑守高原健康——九环线高原卒中中心建设工作分享",
-      "speaker": "唐宇凤",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第四环节：行政支持下的高原卒中中心建设工作实践与典型案例",
-      "time": "16:20-16:35",
-      "type": "",
-      "topic": "云南省迪庆藏族自治州基层卒中中心建设经验分享",
-      "speaker": "和德平",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第四环节：行政支持下的高原卒中中心建设工作实践与典型案例",
-      "time": "16:35-16:50",
-      "type": "",
-      "topic": "贵州高原地区县级医疗卒中中心建设经验分享",
-      "speaker": "王 鸿",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "高原卒中防治工作专家圆桌会议",
-      "time": "16:50-17:50",
-      "type": "",
-      "topic": "专家圆桌会议主题：围绕高原卒中筛、防、治、管、康研讨 1、开展高原地区卒中防治工作面临的困难与解决思路和办法； 2、开展高原卒中防治工作各地区行政推动力的典型案例、组织机制建设与可推广经验",
-      "speaker": "胡风云",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "高原卒中防治工作专家圆桌会议",
-      "time": "17:50-18:00",
-      "type": "",
-      "topic": "总结与闭幕",
-      "speaker": "韩建峰",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "开幕式及主会场",
-      "time": "08:30-08:35",
-      "type": "",
-      "topic": "主持人介绍参会领导和专家代表",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "开幕式及主会场",
-      "time": "08:35-09:00",
-      "type": "",
-      "topic": "领导致辞",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "开幕式及主会场",
-      "time": "09:00-09:30",
-      "type": "",
-      "topic": "2026年百万减残工程进展和下一步计划",
-      "speaker": "吉训明",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "开幕式及主会场",
-      "time": "09:30-09:50",
-      "type": "",
-      "topic": "国家百万减残工作重点部署",
-      "speaker": "李大川",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "开幕式及主会场",
-      "time": "09:50-10:10",
-      "type": "",
-      "topic": "天津市脑卒中防治工作报告",
-      "speaker": "王栩冬",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "开幕式及主会场",
-      "time": "10:10-10:20",
-      "type": "",
-      "topic": "脑卒中防治与减残试点区建设启动仪式",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "开幕式及主会场",
-      "time": "10:20-10:30",
-      "type": "",
-      "topic": "卒中中心高质量建设行动启动仪式",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "开幕式及主会场",
-      "time": "10:30-10:40",
-      "type": "",
-      "topic": "卒中领域重大进展（2025-2026年度）发布",
-      "speaker": "顾宇翔",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "开幕式及主会场",
-      "time": "10:40-11:00",
-      "type": "",
-      "topic": "国际脑卒中防控进展",
-      "speaker": "陈铮鸣",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "开幕式及主会场",
-      "time": "11:20-11:40",
-      "type": "",
-      "topic": "全国高血压防治",
-      "speaker": "顾东风",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "开幕式及主会场",
-      "time": "11:40-12:00",
-      "type": "",
-      "topic": "借鉴国际脑卒中防治经验，优化我国卒中防控策略",
-      "speaker": "邵瑞太",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "专题会",
-      "time": "12:00-12:30",
-      "type": "",
-      "topic": "从急性期救治到90天功能恢复——缺血性卒中的治疗与管理",
-      "speaker": "何 俐",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "院长管理论坛",
-      "time": "13:30-13:40",
-      "type": "",
-      "topic": "开场致辞",
-      "speaker": "吉训明",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "院长管理论坛",
-      "time": "13:40-14:00",
-      "type": "",
-      "topic": "以脑卒中为指引的学科重组与融合发展",
-      "speaker": "顾宇翔",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "院长管理论坛",
-      "time": "14:00-14:20",
-      "type": "",
-      "topic": "未来医学的范式革新",
-      "speaker": "康德智",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "院长管理论坛",
-      "time": "14:20-14:40",
-      "type": "",
-      "topic": "学科集群引领 · 构建协同网络—区域卒中防治体系的高质量建设的大连模式",
-      "speaker": "陈 东",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "院长管理论坛",
-      "time": "14:40-15:00",
-      "type": "",
-      "topic": "以卒中学院为抓手推动区域卒中中心同质化建设",
-      "speaker": "韩建峰",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "院长管理论坛",
-      "time": "15:00-15:30",
-      "type": "",
-      "topic": "圆桌讨论",
-      "speaker": "戴 缤",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "院长管理论坛",
-      "time": "15:30-15:40",
-      "type": "",
-      "topic": "大会总结",
-      "speaker": "吉训明",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "中医医院卒中中心建设分会场（一）",
-      "time": "13:30-13:40",
-      "type": "",
-      "topic": "开场致辞",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "中医医院卒中中心建设分会场（二）",
-      "time": "13:40-14:00",
-      "type": "",
-      "topic": "AI赋能中西医结合诊疗辅助决策系统的构建与多中心研究项目启动",
-      "speaker": "曹克刚",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "中医医院卒中中心建设分会场（二）",
-      "time": "14:00-14:30",
-      "type": "",
-      "topic": "卒中中心随访平台建设与中西医二级预防方案的构建",
-      "speaker": "高 颖",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "中医医院卒中中心建设分会场（二）",
-      "time": "14:30-15:00",
-      "type": "",
-      "topic": "卒中中心与国家级中医脑病质控中心的协同建设",
-      "speaker": "刘金民",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "中医医院卒中中心建设分会场（二）",
-      "time": "15:00-15:30",
-      "type": "",
-      "topic": "卒中中心的中西医结合模式探索与实践",
-      "speaker": "蔡业峰",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "中医医院卒中中心建设分会场（三）",
-      "time": "15:30-16:00",
-      "type": "",
-      "topic": "多学科合作促进医院卒中中心规范化建设",
-      "speaker": "汪 瀚",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "中医医院卒中中心建设分会场（三）",
-      "time": "16:00-16:30",
-      "type": "",
-      "topic": "中医特色治疗技术融入卒中中心建设的实践",
-      "speaker": "海 英",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "中医医院卒中中心建设分会场（三）",
-      "time": "16:30-17:00",
-      "type": "",
-      "topic": "献县中医医院卒中中心建设提升专科诊疗水平",
-      "speaker": "李美娥",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "中医医院卒中中心建设分会场（三）",
-      "time": "17:00-17:10",
-      "type": "",
-      "topic": "青年学者报告： 通脉怡神方调控ITPKA通路改善外侧缰核神经元稳态缓解卒中后抑郁的机制研究",
-      "speaker": "刘振玲",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "中医医院卒中中心建设分会场（三）",
-      "time": "17:10-17:20",
-      "type": "",
-      "topic": "青年学者报告： 静脉溶栓后序贯应用疏血通注射液治疗急性缺血性卒中：一项多中心目标模拟试验",
-      "speaker": "秦明臻",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "中医医院卒中中心建设分会场（三）",
-      "time": "17:20-17:30",
-      "type": "",
-      "topic": "会议总结",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "动脉瘤分会场（一）",
-      "time": "13:30-13:35",
-      "type": "",
-      "topic": "开场致辞",
-      "speaker": "史怀璋",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "动脉瘤分会场（一）",
-      "time": "13:35-13:55",
-      "type": "",
-      "topic": "后循环动脉瘤的显微手术",
-      "speaker": "胡 鹏",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "动脉瘤分会场（一）",
-      "time": "13:55-14:15",
-      "type": "",
-      "topic": "精准搭桥技术在复杂大脑中动脉瘤的应用",
-      "speaker": "王红光",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "动脉瘤分会场（一）",
-      "time": "14:15-14:35",
-      "type": "",
-      "topic": "血流导向装置在前循环远端动脉瘤的应用经验",
-      "speaker": "温志锋",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "动脉瘤分会场（一）",
-      "time": "14:35-14:55",
-      "type": "",
-      "topic": "血流导向密网支架治疗血泡样动脉瘤",
-      "speaker": "程美雄",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "动脉瘤分会场（一）",
-      "time": "15:05-15:25",
-      "type": "",
-      "topic": "Y型支架辅助弹簧圈栓塞颅内动脉分叉处宽径动脉瘤",
-      "speaker": "郭 庚",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "动脉瘤分会场（一）",
-      "time": "15:25-15:40",
-      "type": "",
-      "topic": "讨论",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "动脉瘤分会场（二）",
-      "time": "15:40-16:00",
-      "type": "",
-      "topic": "血流导向装置并发症及处理",
-      "speaker": "李西锋",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "动脉瘤分会场（二）",
-      "time": "16:00-16:20",
-      "type": "",
-      "topic": "复杂大脑中动脉瘤个体化治疗的思考",
-      "speaker": "朱廷准",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "动脉瘤分会场（二）",
-      "time": "16:20-16:40",
-      "type": "",
-      "topic": "囊内扰流装置治疗颅内破裂动脉瘤经验分享",
-      "speaker": "贺迎坤",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "动脉瘤分会场（二）",
-      "time": "16:40-17:00",
-      "type": "",
-      "topic": "表面改性血流导向密网支架治疗颅内动脉瘤术后单抗应用的探索队列研究",
-      "speaker": "马永杰",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "动脉瘤分会场（二）",
-      "time": "17:00-17:20",
-      "type": "",
-      "topic": "密网支架治疗单中心经验分享",
-      "speaker": "王春雷",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "动脉瘤分会场（二）",
-      "time": "17:20-17:30",
-      "type": "",
-      "topic": "会议总结",
-      "speaker": "石忠松",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "开幕式",
-      "time": "13:30-13:40",
-      "type": "",
-      "topic": "开场致辞",
-      "speaker": "景丽伟",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "开幕式",
-      "time": "13:40-13:45",
-      "type": "",
-      "topic": "脑卒中护理科普丛书发布仪式",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "研究进展报告",
-      "time": "13:45-14:00",
-      "type": "",
-      "topic": "研究进展报告:个体化温度健康风险预警与危险因素管理APP降低脑卒中患者复发风险效果评估研究进展报告",
-      "speaker": "常 红",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "【顶层引领】卒中政策引领与学科发展报告",
-      "time": "14:00-14:20",
-      "type": "",
-      "topic": "中枢调控与外周耦合：运动干预的机制路径与功能重建",
-      "speaker": "侯莉娟",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "【顶层引领】卒中政策引领与学科发展报告",
-      "time": "14:20-14:40",
-      "type": "",
-      "topic": "《中国脑卒中报告护理篇》解读",
-      "speaker": "景丽伟",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "【顶层引领】卒中政策引领与学科发展报告",
-      "time": "14:40-15:00",
-      "type": "",
-      "topic": "脑卒中护理学科体系建设与国自然科学基金申报新趋势",
-      "speaker": "梅永霞",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "【前沿专题】数智赋能与脑心健康管理规范",
-      "time": "15:00-15:20",
-      "type": "",
-      "topic": "人工智能与数智技术在脑卒中全程护理中的前沿应用",
-      "speaker": "李 栋",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "【前沿专题】数智赋能与脑心健康管理规范",
-      "time": "15:20-15:40",
-      "type": "",
-      "topic": "国自然申报书撰写技巧",
-      "speaker": "吕启圆",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "【前沿专题】数智赋能与脑心健康管理规范",
-      "time": "15:40-16:00",
-      "type": "",
-      "topic": "基于全流程管理的脑卒中智能健康护理模式创新及实践",
-      "speaker": "李冬梅",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "中国卒中专科联盟卒中护理与慢病管理工作委员会换届大会",
-      "time": "16:00-16:50",
-      "type": "",
-      "topic": "中国卒中专科联盟卒中护理与慢病管理工作委员会换届大会",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "中国卒中专科联盟卒中护理与慢病管理工作委员会换届大会",
-      "time": "16:50-17:00",
-      "type": "",
-      "topic": "会议总结",
-      "speaker": "颜秀丽",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "人工智能与脑机接口分会场",
-      "time": "13:30-13:40",
-      "type": "",
-      "topic": "开场致辞",
-      "speaker": "吉训明",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "人工智能与脑机接口分会场",
-      "time": "13:40-14:10",
-      "type": "",
-      "topic": "从功能重建到疾病调控——脑机融合技术的神经外科临床实践",
-      "speaker": "赵国光",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "人工智能与脑机接口分会场",
-      "time": "14:10-14:40",
-      "type": "",
-      "topic": "经颅聚焦超声神经调控及超声脑机接口",
-      "speaker": "王智彪",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "人工智能与脑机接口分会场",
-      "time": "14:40-15:10",
-      "type": "",
-      "topic": "介入式脑机接口研究及思考",
-      "speaker": "辛 涛",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "人工智能与脑机接口分会场",
-      "time": "15:10-15:40",
-      "type": "",
-      "topic": "基于植入式脑机接口进行脑肿瘤边界精准识别的探索",
-      "speaker": "史怀璋",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "人工智能与脑机接口分会场",
-      "time": "15:40-16:10",
-      "type": "",
-      "topic": "一体化生态系统驱动的卒中血管内治疗及工作流程优化：卓越影像质量与临床决策支持",
-      "speaker": "周 夷",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "人工智能与脑机接口分会场",
-      "time": "16:10-16:40",
-      "type": "",
-      "topic": "植入式脑机接口治疗高位脊髓损伤的临床研究与机制探索",
-      "speaker": "冯 韬",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "人工智能与脑机接口分会场",
-      "time": "16:40-17:00",
-      "type": "",
-      "topic": "会议总结",
-      "speaker": "洪 韬",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中重症管理分会场（一）",
-      "time": "13:30-13:40",
-      "type": "",
-      "topic": "开场致辞",
-      "speaker": "潘速跃",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中重症管理分会场（一）",
-      "time": "13:40-14:05",
-      "type": "",
-      "topic": "重症脑卒中患者监护的痛点和对策",
-      "speaker": "张 乐",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中重症管理分会场（一）",
-      "time": "14:05-14:30",
-      "type": "",
-      "topic": "重症脑卒中深静脉血栓预防的痛点和对策",
-      "speaker": "王芙蓉",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中重症管理分会场（一）",
-      "time": "14:30-14:55",
-      "type": "",
-      "topic": "重症脑卒中脑水肿防治的痛点和对策",
-      "speaker": "张 猛",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中重症管理分会场（一）",
-      "time": "14:55-15:00",
-      "type": "",
-      "topic": "讨论",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中重症管理分会场（二）",
-      "time": "15:00-15:20",
-      "type": "",
-      "topic": "替奈普酶联合丁苯酞治疗急性缺血性轻型致残性卒中患者的神经功能预后影响研究(BENEFIT-2)启动会",
-      "speaker": "张 乐",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中重症管理分会场（二）",
-      "time": "15:20-15:40",
-      "type": "",
-      "topic": "SUP-EVT研究：卒中取栓后应激性溃疡药物预防与临床结局",
-      "speaker": "赵笑林",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中重症管理分会场（二）",
-      "time": "15:40-16:00",
-      "type": "",
-      "topic": "优化AIS再灌注脑细胞治疗的早期管理",
-      "speaker": "马青峰",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中重症管理分会场（三）",
-      "time": "16:00-16:25",
-      "type": "",
-      "topic": "重症脑卒中营养支持治疗的痛点和对策",
-      "speaker": "吴永明",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中重症管理分会场（三）",
-      "time": "16:25-16:50",
-      "type": "",
-      "topic": "重症脑卒中血压管理的痛点和对策",
-      "speaker": "张永巍",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中重症管理分会场（三）",
-      "time": "16:50-17:15",
-      "type": "",
-      "topic": "卒中中心神经重症监护病房建设的痛点和对策",
-      "speaker": "马联胜",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中重症管理分会场（三）",
-      "time": "17:15-17:25",
-      "type": "",
-      "topic": "讨论",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中重症管理分会场（三）",
-      "time": "17:25-17:30",
-      "type": "",
-      "topic": "会议总结",
-      "speaker": "张 乐",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "专题会",
-      "time": "13:00-13:05",
-      "type": "",
-      "topic": "开场致辞",
-      "speaker": "马青峰",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "专题会",
-      "time": "13:05-13:25",
-      "type": "",
-      "topic": "专题报告：以循证视角看中国卒中发展三十年",
-      "speaker": "彭小祥",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "专题会",
-      "time": "13:25-13:30",
-      "type": "",
-      "topic": "讨论发言",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "基层卒中远程救治与绿道分会场（一）",
-      "time": "13:30-13:50",
-      "type": "",
-      "topic": "国家基层脑卒中远程医疗救治工作进展",
-      "speaker": "马青峰",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "基层卒中远程救治与绿道分会场（一）",
-      "time": "13:50-14:10",
-      "type": "",
-      "topic": "贵州省基层卒中中心建设经验",
-      "speaker": "胡 晓",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "基层卒中远程救治与绿道分会场（一）",
-      "time": "14:10-14:20",
-      "type": "",
-      "topic": "卒中院前急救转运创新体系研究",
-      "speaker": "马青峰",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "基层卒中远程救治与绿道分会场（一）",
-      "time": "14:20-14:30",
-      "type": "",
-      "topic": "四大慢病国家科技重大专项课题启动仪式",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "基层卒中远程救治与绿道分会场（一）",
-      "time": "14:30-14:45",
-      "type": "",
-      "topic": "基层脑卒中远程医疗救治项目典型医院展示",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "基层卒中远程救治与绿道分会场（二）",
-      "time": "14:45-15:05",
-      "type": "",
-      "topic": "基层脑卒中绿色通道建设与质控",
-      "speaker": "朱润秀",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "基层卒中远程救治与绿道分会场（二）",
-      "time": "15:05-15:25",
-      "type": "",
-      "topic": "卒中全程AI管理体系的建立和临床价值",
-      "speaker": "张清秀",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "基层卒中远程救治与绿道分会场（二）",
-      "time": "15:25-15:45",
-      "type": "",
-      "topic": "基层医院卒中取栓：困局、思考与破局",
-      "speaker": "袁正洲",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "基层卒中远程救治与绿道分会场（二）",
-      "time": "15:45-16:00",
-      "type": "",
-      "topic": "基层脑卒中远程医疗救治项目在基层的应用",
-      "speaker": "张利焕",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "基层卒中远程救治与绿道分会场（三）",
-      "time": "16:00-16:10",
-      "type": "",
-      "topic": "破瓶颈双飞跃：卒中中心量质齐飞的密码",
-      "speaker": "侯 林",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "基层卒中远程救治与绿道分会场（三）",
-      "time": "16:10-16:20",
-      "type": "",
-      "topic": "绿道贯通，制胜法宝——溶栓破千的实践经验",
-      "speaker": "刘 捷",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "基层卒中远程救治与绿道分会场（三）",
-      "time": "16:20-16:30",
-      "type": "",
-      "topic": "上下联动强绿道，基层卒中提时效",
-      "speaker": "陈 念",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "基层卒中远程救治与绿道分会场（三）",
-      "time": "16:30-16:40",
-      "type": "",
-      "topic": "从“拼速度”到“重结局”：卒中救治全流程系统工程的思考与实践",
-      "speaker": "陈奕菲",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "基层卒中远程救治与绿道分会场（四）",
-      "time": "16:40-17:10",
-      "type": "",
-      "topic": "讨论议题：基层绿色通道如何依托远程医疗实现常态化、同质化质控与持续运转",
-      "speaker": "刘 冰",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "基层卒中远程救治与绿道分会场（四）",
-      "time": "17:10-17:25",
-      "type": "",
-      "topic": "基层工作委员会委员增补",
-      "speaker": "王凌霄",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "基层卒中远程救治与绿道分会场（四）",
-      "time": "17:25-17:30",
-      "type": "",
-      "topic": "会议总结",
-      "speaker": "王丽华",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "出血性脑血管病专题（一）",
-      "time": "13:30-13:35",
-      "type": "",
-      "topic": "开场致辞",
-      "speaker": "赵元立",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "出血性脑血管病专题（一）",
-      "time": "13:35-13:55",
-      "type": "",
-      "topic": "脑血管bypass技术的总结与进展",
-      "speaker": "佟小光",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "出血性脑血管病专题（一）",
-      "time": "13:55-14:15",
-      "type": "",
-      "topic": "脑膜动静脉瘘的显微外科手术治疗",
-      "speaker": "史怀璋",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "出血性脑血管病专题（二）",
-      "time": "14:15-14:35",
-      "type": "",
-      "topic": "大脑中动脉系统复杂动脉瘤的Bypass治疗",
-      "speaker": "吴建梁",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "出血性脑血管病专题（二）",
-      "time": "14:35-14:55",
-      "type": "",
-      "topic": "颅内破裂夹层动脉瘤的血管内重建治疗",
-      "speaker": "姚 祥",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "出血性脑血管病专题（二）",
-      "time": "14:55-15:15",
-      "type": "",
-      "topic": "密网支架在动脉瘤治疗中的风险和挑战",
-      "speaker": "王 君",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "缺血性脑血管病专题（一）",
-      "time": "15:15-15:20",
-      "type": "",
-      "topic": "开场致辞",
-      "speaker": "佟小光",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "缺血性脑血管病专题（一）",
-      "time": "15:20-15:40",
-      "type": "",
-      "topic": "椎基底动脉冗长扩张症诊疗现状与展望",
-      "speaker": "康德智",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "缺血性脑血管病专题（一）",
-      "time": "15:40-16:00",
-      "type": "",
-      "topic": "从脑缺血的血运重建看复合手术的发展过程和未来",
-      "speaker": "焦力群",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "缺血性脑血管病专题（一）",
-      "time": "16:00-16:20",
-      "type": "",
-      "topic": "复杂弓上血管病变的显微手术外科治疗",
-      "speaker": "黄亚波",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "缺血性脑血管病专题（二）",
-      "time": "16:20-16:40",
-      "type": "",
-      "topic": "心脑同台复合手术",
-      "speaker": "赵 阳",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "缺血性脑血管病专题（二）",
-      "time": "16:40-17:00",
-      "type": "",
-      "topic": "复合脑血流重建技术在急性大血管闭塞性卒中的应用",
-      "speaker": "王红光",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "缺血性脑血管病专题（二）",
-      "time": "17:00-17:10",
-      "type": "",
-      "topic": "会议总结",
-      "speaker": "赵元立",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "学术单元一：脑心病学",
-      "time": "13:00-13:10",
-      "type": "",
-      "topic": "开场致辞",
-      "speaker": "吉训明",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "学术单元一：脑心病学",
-      "time": "13:10-13:30",
-      "type": "",
-      "topic": "脑心共病诊治与脑心病学中心建设",
-      "speaker": "李思颉",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "学术单元一：脑心病学",
-      "time": "13:30-13:50",
-      "type": "",
-      "topic": "脑心同治手术治疗-天坛经验",
-      "speaker": "张 岩",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "学术单元一：脑心病学",
-      "time": "13:50-14:10",
-      "type": "",
-      "topic": "老年失能失智非侵入性神经调控的效应与疗效评价",
-      "speaker": "宋海庆",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "学术单元一：脑心病学",
-      "time": "14:10-14:30",
-      "type": "",
-      "topic": "脑卒中伴房颤患者的消融与左心耳封堵治疗策略",
-      "speaker": "杨士伟",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "学术单元二：脑心共病及脑静脉系统协同诊治研究",
-      "time": "14:30-14:50",
-      "type": "",
-      "topic": "高颅压与视神经损害",
-      "speaker": "张旭乡",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "学术单元二：脑心共病及脑静脉系统协同诊治研究",
-      "time": "14:50-15:10",
-      "type": "",
-      "topic": "脑静脉回流障碍的诊治与研究进展",
-      "speaker": "周 陈",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "学术单元二：脑心共病及脑静脉系统协同诊治研究",
-      "time": "15:10-15:30",
-      "type": "",
-      "topic": "脑心共病血管超声检查规范",
-      "speaker": "华 扬",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "学术单元二：脑心共病及脑静脉系统协同诊治研究",
-      "time": "15:30-15:50",
-      "type": "",
-      "topic": "脑心共病神经介入联合诊疗的安贞模式",
-      "speaker": "霍晓川",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "学术单元三：脑心共病诊疗新技术、新进展",
-      "time": "15:50-16:10",
-      "type": "",
-      "topic": "心脑共病中颅内动脉瘤的评估与治疗",
-      "speaker": "赵 阳",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "学术单元三：脑心共病诊疗新技术、新进展",
-      "time": "16:10-16:30",
-      "type": "",
-      "topic": "世界卒中大会速览：心脑联合相关话题",
-      "speaker": "李淑娟",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "学术单元三：脑心共病诊疗新技术、新进展",
-      "time": "16:30-16:50",
-      "type": "",
-      "topic": "椎动脉狭窄：早筛查 、早诊断 、早治疗",
-      "speaker": "耿介文",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "学术单元三：脑心共病诊疗新技术、新进展",
-      "time": "16:50-17:10",
-      "type": "",
-      "topic": "基于脑机接口的脑功能信号检测与调控技术及其应用",
-      "speaker": "张 鑫",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "学术单元四：临床研究及科技成果转化",
-      "time": "17:10-17:18",
-      "type": "",
-      "topic": "全脑氧多场景监测研究成果发布",
-      "speaker": "王永乐",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "学术单元四：临床研究及科技成果转化",
-      "time": "17:18-17:25",
-      "type": "",
-      "topic": "幕上脑出血全脑氧监测案例分析",
-      "speaker": "牛立健",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "学术单元四：临床研究及科技成果转化",
-      "time": "17:25-17:30",
-      "type": "",
-      "topic": "全脑氧多中心临床研究中心证书",
-      "speaker": "李思颉",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "学术单元四：临床研究及科技成果转化",
-      "time": "17:30-17:40",
-      "type": "",
-      "topic": "机械取栓联合远隔缺血适应治疗急性缺血性卒中的安全性和有效性研究（RECAST-MT）项目入组总结",
-      "speaker": "王永乐",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "学术单元四：临床研究及科技成果转化",
-      "time": "17:40-17:50",
-      "type": "",
-      "topic": "急性缺血性脑卒中静脉溶栓后早期抗血小板治疗：一项多中心、前瞻性、双盲、随机对照试验(TREND-IVT)项目年度总结",
-      "speaker": "徐 玮",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "学术单元四：临床研究及科技成果转化",
-      "time": "17:50-18:00",
-      "type": "",
-      "topic": "远隔缺血适应治疗急性缺血性卒中后急性心肌损伤的安全性及有效性研究(RIMIS)方案介绍",
-      "speaker": "王澜静",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "学术单元四：临床研究及科技成果转化",
-      "time": "18:00-18:10",
-      "type": "",
-      "topic": "Brain Circulation期刊介绍",
-      "speaker": "赵文博",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "学术单元四：临床研究及科技成果转化",
-      "time": "18:10-18:40",
-      "type": "",
-      "topic": "多中心临床研究中心证书",
-      "speaker": "吉训明",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中中心高质量建设管理分会场",
-      "time": "13:30-13:40",
-      "type": "",
-      "topic": "领导致辞",
-      "speaker": "国家医政司医疗管理处",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中中心高质量建设管理分会场",
-      "time": "13:40-14:00",
-      "type": "",
-      "topic": "2026年全国卒中中心建设进展及工作规划",
-      "speaker": "曹 雷",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中中心高质量建设管理分会场",
-      "time": "14:00-14:20",
-      "type": "",
-      "topic": "浅析中国卒中中心体系与WSO高级卒中中心体系",
-      "speaker": "杨 弋",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中中心高质量建设管理分会场",
-      "time": "14:20-14:40",
-      "type": "",
-      "topic": "新版卒中中心管理与质量报告解读",
-      "speaker": "岳 伟",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中中心高质量建设管理分会场",
-      "time": "14:40-14:55",
-      "type": "",
-      "topic": "河南省三级卒中中心体系建设",
-      "speaker": "董素强",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中中心高质量建设管理分会场",
-      "time": "14:55-15:10",
-      "type": "",
-      "topic": "青海省卒中中心工作建设进展",
-      "speaker": "杨立嵘",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中中心高质量建设管理分会场",
-      "time": "15:10-15:25",
-      "type": "",
-      "topic": "湖北省基层卒中中心建设实践",
-      "speaker": "彭小祥",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中中心高质量建设管理分会场",
-      "time": "15:25-15:40",
-      "type": "",
-      "topic": "卒中中心高质量建设典型案例经验分享",
-      "speaker": "康德智",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "攻坚县域“溶栓清零”，守护基层群众生命防线",
-      "time": "15:40-15:55",
-      "type": "",
-      "topic": "行政主导建卒中体系，推动县域“溶栓清零”",
-      "speaker": "王锦权",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "攻坚县域“溶栓清零”，守护基层群众生命防线",
-      "time": "15:55-16:10",
-      "type": "",
-      "topic": "技术引领县域卒中救治，扎实推进县域“溶栓清零”",
-      "speaker": "王丽华",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "攻坚县域“溶栓清零”，守护基层群众生命防线",
-      "time": "16:10-16:25",
-      "type": "",
-      "topic": "从首例突破到本土自持，夯实西部卒中救治根基",
-      "speaker": "郝 楠",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "攻坚县域“溶栓清零”，守护基层群众生命防线",
-      "time": "16:25-17:05",
-      "type": "",
-      "topic": "圆桌讨论：行政推动，技术下沉协同推进县域溶栓",
-      "speaker": "常 诚",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中中心高质量建设管理分会场",
-      "time": "17:05-17:20",
-      "type": "",
-      "topic": "卒中中心高质量建设能力提升",
-      "speaker": "刘晓云",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中中心高质量建设管理分会场",
-      "time": "17:20-17:30",
-      "type": "",
-      "topic": "聚力“溶栓清零”，筑牢基层防线——县域溶栓典型案例发布",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中中心高质量建设管理分会场",
-      "time": "17:30-17:45",
-      "type": "",
-      "topic": "IRIS研究、TIMERS研究、HOPE-STROKE-2总结会",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中中心高质量建设管理分会场",
-      "time": "17:45-18:00",
-      "type": "",
-      "topic": "An-O2研究、ARISE-2研究、HEAL研究推进会",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中中心高质量建设管理分会场",
-      "time": "18:00-18:10",
-      "type": "",
-      "topic": "会议总结",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "缺血性卒中诊疗新进展分会场（一）",
-      "time": "13:20-13:25",
-      "type": "",
-      "topic": "主席致辞",
-      "speaker": "彭 斌",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "缺血性卒中诊疗新进展分会场（一）",
-      "time": "13:25-13:30",
-      "type": "",
-      "topic": "缺血性卒中防治进展与挑战",
-      "speaker": "吉训明",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "缺血性卒中诊疗新进展分会场（一）",
-      "time": "13:30-13:55",
-      "type": "",
-      "topic": "缺血性卒中炎症机制及治疗进展",
-      "speaker": "杨清武",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "缺血性卒中诊疗新进展分会场（一）",
-      "time": "13:55-14:20",
-      "type": "",
-      "topic": "缺血性卒中静脉溶栓治疗进展",
-      "speaker": "陈会生",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "缺血性卒中诊疗新进展分会场（一）",
-      "time": "14:20-14:45",
-      "type": "",
-      "topic": "缺血性卒中神经保护治疗进展",
-      "speaker": "杨 弋",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "缺血性卒中诊疗新进展分会场（一）",
-      "time": "14:45-15:10",
-      "type": "",
-      "topic": "心源性卒中防治进展",
-      "speaker": "吴 波",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "缺血性卒中诊疗新进展分会场（二）",
-      "time": "15:20-15:45",
-      "type": "",
-      "topic": "院内缺血性卒中：现状与挑战",
-      "speaker": "倪 俊",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "缺血性卒中诊疗新进展分会场（二）",
-      "time": "15:45-16:10",
-      "type": "",
-      "topic": "缺血性卒中影像治疗进展",
-      "speaker": "徐 凯",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "缺血性卒中诊疗新进展分会场（二）",
-      "time": "16:10-16:35",
-      "type": "",
-      "topic": "颅内动脉狭窄卒中防控进展",
-      "speaker": "焦力群",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "缺血性卒中诊疗新进展分会场（二）",
-      "time": "16:35-17:00",
-      "type": "",
-      "topic": "重点研发项目介绍",
-      "speaker": "姚 明",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "缺血性卒中诊疗新进展分会场（二）",
-      "time": "17:00-17:25",
-      "type": "",
-      "topic": "缺血性卒中抗栓疗效与出血风险的机制解读",
-      "speaker": "黄立安",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第一学术单元 血管超声培训工作汇报（一）",
-      "time": "13:00-13:09",
-      "type": "",
-      "topic": "血管超声培训工作汇报",
-      "speaker": "惠品晶",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第一学术单元 血管超声培训工作汇报（一）",
-      "time": "13:10-13:19",
-      "type": "",
-      "topic": "血管超声培训工作汇报",
-      "speaker": "孟 璇",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第一学术单元 血管超声培训工作汇报（二）",
-      "time": "13:20-13:29",
-      "type": "",
-      "topic": "血管超声培训工作汇报",
-      "speaker": "张 峰",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第一学术单元 血管超声培训工作汇报（二）",
-      "time": "13:30-13:39",
-      "type": "",
-      "topic": "血管超声培训工作汇报",
-      "speaker": "贾凌云",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第一学术单元 血管超声培训工作汇报（三）",
-      "time": "13:40-13:49",
-      "type": "",
-      "topic": "血管超声培训工作汇报",
-      "speaker": "许祥丽",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第一学术单元 血管超声培训工作汇报（三）",
-      "time": "13:50-13:59",
-      "type": "",
-      "topic": "血管超声培训工作汇报",
-      "speaker": "刘 琨",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第一学术单元 血管超声培训工作汇报（四）",
-      "time": "14:00-14:09",
-      "type": "",
-      "topic": "血管超声培训工作汇报",
-      "speaker": "宋彬彬",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第一学术单元 血管超声培训工作汇报（四）",
-      "time": "14:10-14:19",
-      "type": "",
-      "topic": "血管超声培训工作汇报",
-      "speaker": "贲志飞",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第二学术单元 血管超声专题分享（一）",
-      "time": "14:20-14:39",
-      "type": "",
-      "topic": "脑心共病血管超声检查规范",
-      "speaker": "华 扬",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第二学术单元 血管超声专题分享（一）",
-      "time": "14:40-14:59",
-      "type": "",
-      "topic": "基于血管超声探索疾病中靶向“脑-心轴”",
-      "speaker": "惠品晶",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第二学术单元 血管超声专题分享（二）",
-      "time": "15:00-15:19",
-      "type": "",
-      "topic": "颈静脉超声规范化评估",
-      "speaker": "贾凌云",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第二学术单元 血管超声专题分享（二）",
-      "time": "15:20-15:39",
-      "type": "",
-      "topic": "晕厥寻因-主动卧立位试验： 从血压曲线到脑血流动力学评估",
-      "speaker": "钟经馨",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第三学术单元 青年医师病例分析竞技（一）",
-      "time": "15:40-15:55",
-      "type": "",
-      "topic": "前后呼应步步为“赢”",
-      "speaker": "丁亚芳",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第三学术单元 青年医师病例分析竞技（二）",
-      "time": "15:56-16:11",
-      "type": "",
-      "topic": "沿溯阻绝辨迹寻源",
-      "speaker": "高 欣",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第三学术单元 青年医师病例分析竞技（三）",
-      "time": "16:12-16:27",
-      "type": "",
-      "topic": "镜像心弓暗藏血流陷阱",
-      "speaker": "吴仰帆",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第三学术单元 青年医师病例分析竞技（四）",
-      "time": "16:28-16:43",
-      "type": "",
-      "topic": "汹涌的逆流静默的崩塌",
-      "speaker": "杨雨佳",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第三学术单元 青年医师病例分析竞技（五）",
-      "time": "16:44-16:59",
-      "type": "",
-      "topic": "超声引路转危为安外伤后颈动脉闭塞成功再通",
-      "speaker": "施丹伟",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第三学术单元 青年医师病例分析竞技（六）",
-      "time": "17:00-17:15",
-      "type": "",
-      "topic": "CEA残余病变的发现与抉择",
-      "speaker": "于 洋",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "第三学术单元 青年医师病例分析竞技（七）",
-      "time": "17:16-17:31",
-      "type": "",
-      "topic": "“慢闭-稳闭”TCCD MCA慢性闭塞患者血脂管理之路",
-      "speaker": "朱芳芳",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "",
-      "time": "17:32-17:47",
-      "type": "",
-      "topic": "“迷路”锁骨下动脉闭塞揭秘",
-      "speaker": "李东洋",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "血管超声分会场",
-      "time": "17:48-18:03",
-      "type": "",
-      "topic": "中国卒中专科联盟血管超声专委会青年委员增补",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "血管超声分会场",
-      "time": "18:04-18:11",
-      "type": "",
-      "topic": "疑难病例竞赛颁奖",
-      "speaker": "华 扬",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "血管超声分会场",
-      "time": "18:12-18:20",
-      "type": "",
-      "topic": "未来展望、论坛总结",
-      "speaker": "华 扬",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "急性缺血性卒中血管内治疗进展",
-      "time": "13:30-13:35",
-      "type": "",
-      "topic": "主席致辞",
-      "speaker": "刘建民",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "急性缺血性卒中血管内治疗进展",
-      "time": "13:35-14:00",
-      "type": "",
-      "topic": "急性缺血性卒中血管内取栓“反桥接”治疗进展",
-      "speaker": "霍晓川",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "急性缺血性卒中血管内治疗进展",
-      "time": "14:00-14:25",
-      "type": "",
-      "topic": "急性颅内动脉硬化狭窄闭塞性缺血性卒中血管内治疗：现状及未来",
-      "speaker": "彭 亚",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "急性缺血性卒中血管内治疗进展",
-      "time": "14:25-14:50",
-      "type": "",
-      "topic": "急性大血管闭塞性轻型卒中血管内治疗：MILD-MT研究结果解读",
-      "speaker": "陈文伙",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "急性缺血性卒中血管内治疗进展",
-      "time": "14:50-15:15",
-      "type": "",
-      "topic": "伴大核心梗死急性缺血性卒中血管内治疗：现状及未来",
-      "speaker": "张 广",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "急性缺血性卒中血管内治疗进展",
-      "time": "15:15-15:35",
-      "type": "",
-      "topic": "ENCHANTED2/MT性别亚组结果汇报",
-      "speaker": "顾仁君",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "急性缺血性卒中血管内治疗技术及临床实践",
-      "time": "15:35-16:00",
-      "type": "",
-      "topic": "儿童及青少年急性大血管闭塞识别及治疗策略",
-      "speaker": "尹 榕",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "急性缺血性卒中血管内治疗技术及临床实践",
-      "time": "16:00-16:25",
-      "type": "",
-      "topic": "急性颅内动脉硬化狭窄闭塞性缺血性卒中血管内再通临床实践",
-      "speaker": "夏文卿",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "急性缺血性卒中血管内治疗技术及临床实践",
-      "time": "16:25-16:50",
-      "type": "",
-      "topic": "急性中等血管闭塞性缺血性卒中血管内治疗",
-      "speaker": "易婷玉",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "急性缺血性卒中血管内治疗技术及临床实践",
-      "time": "16:50-17:15",
-      "type": "",
-      "topic": "超时间窗急性大血管闭塞性卒中血管内治疗：LATE-MT研究结果解读",
-      "speaker": "张永巍",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "急性缺血性卒中血管内治疗技术及临床实践",
-      "time": "17:15-17:40",
-      "type": "",
-      "topic": "慢闭开通的器械选择与技术要点",
-      "speaker": "李子付",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "急性缺血性卒中血管内治疗技术及临床实践",
-      "time": "17:40-17:50",
-      "type": "",
-      "topic": "急性缺血性卒中静脉溶栓策略的新拓展：晚时间窗治疗与院间转运前溶栓",
-      "speaker": "王子鑫",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "急性缺血性卒中血管内治疗技术及临床实践",
-      "time": "17:50-18:00",
-      "type": "",
-      "topic": "康复序贯疗法降低了脑梗死患者再灌注治疗后的住院死亡率——来自一项国家登记研究的结果",
-      "speaker": "李胜德",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "百万减残工程与专科联盟分会场",
-      "time": "08:00-08:30",
-      "type": "",
-      "topic": "2026年专科联盟工作进展和下一步规划",
-      "speaker": "吉训明",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "百万减残工程与专科联盟分会场",
-      "time": "08:30-08:50",
-      "type": "",
-      "topic": "规范专科联盟建设助力百万减残工程落地",
-      "speaker": "韩建峰",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "区域防控体系构建",
-      "time": "08:50-09:10",
-      "type": "",
-      "topic": "从\"联盟\"到\"能力\"-院长视角下的神经专科医联体建设路径",
-      "speaker": "佟小光",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "区域防控体系构建",
-      "time": "09:10-09:30",
-      "type": "",
-      "topic": "五级联动，六环闭环-湖南卒中防治“筛防治管康健”一体化模式的构建和推广",
-      "speaker": "卢秀兰",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "区域防控体系构建",
-      "time": "09:30-09:50",
-      "type": "",
-      "topic": "远程指导，助力卒中救治一体化建设",
-      "speaker": "谷有全",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "区域防控体系构建",
-      "time": "09:50-10:10",
-      "type": "",
-      "topic": "大连市专科联盟典型案例分享",
-      "speaker": "陈 东",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "研教培协同赋能质量提升",
-      "time": "10:10-10:25",
-      "type": "",
-      "topic": "卒中超声规范化培训，夯实筛查评估能力",
-      "speaker": "华 扬",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "研教培协同赋能质量提升",
-      "time": "10:25-10:40",
-      "type": "",
-      "topic": "现代康复在卒中健康管理中的应用",
-      "speaker": "密忠祥",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "研教培协同赋能质量提升",
-      "time": "10:40-10:55",
-      "type": "",
-      "topic": "以健康管理师培养为基石，推进卒中全流程质控闭环建设",
-      "speaker": "常 红",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "研教培协同赋能质量提升",
-      "time": "10:55-11:10",
-      "type": "",
-      "topic": "以领航计划为牵引，推进县域取栓能力同质化建设",
-      "speaker": "乔宏宇",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "百万减残工程与专科联盟分会场",
-      "time": "11:10-11:20",
-      "type": "",
-      "topic": "省市级专科联盟建设典型案例发布",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "百万减残工程与专科联盟分会场",
-      "time": "11:20-11:40",
-      "type": "",
-      "topic": "圆桌会 话题：专科联盟科研协作，从单点研究到多中心成果 - 联盟聚力，共筑卒中多中心科研网络 - 专科联盟协同，推动卒中科研成果落地基层​ - 数据互通、资源共享：卒中联盟科研协作实践​ - 以联盟为纽带，赋能卒中临床研究高质量发展",
-      "speaker": "崔红凯",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "百万减残工程与专科联盟分会场",
-      "time": "11:40-11:50",
-      "type": "",
-      "topic": "会议总结",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "会议开场",
-      "time": "08:30-08:35",
-      "type": "",
-      "topic": "领导致辞",
-      "speaker": "徐如祥",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "会议开场",
-      "time": "08:35-08:40",
-      "type": "",
-      "topic": "领导致辞",
-      "speaker": "刘晓光",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "会议开场",
-      "time": "08:40-08:45",
-      "type": "",
-      "topic": "领导致辞",
-      "speaker": "刘丰梅",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "会议开场",
-      "time": "08:45-08:50",
-      "type": "",
-      "topic": "领导致辞",
-      "speaker": "吉训明",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "远程卒中与智慧医疗学术论坛 第一阶段（一）",
-      "time": "08:50-09:10",
-      "type": "",
-      "topic": "人工智能与智慧医疗在脑卒中防治中的应用",
-      "speaker": "唐晓英",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "远程卒中与智慧医疗学术论坛 第一阶段（二）",
-      "time": "09:10-09:30",
-      "type": "",
-      "topic": "智能医学影像创新赋能临床研究",
-      "speaker": "杨 旗",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "远程卒中与智慧医疗学术论坛 第一阶段（三）",
-      "time": "09:30-09:50",
-      "type": "",
-      "topic": "脑出血精准临床管理和研究的进展与思考",
-      "speaker": "冀瑞俊",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "移动卒中单元团体标准发布会 既 移动卒中单元成员单位发布",
-      "time": "09:50-10:05",
-      "type": "",
-      "topic": "移动卒中单元团体标准发布",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "移动卒中单元团体标准发布会 既 移动卒中单元成员单位发布",
-      "time": "10:05-10:20",
-      "type": "",
-      "topic": "移动卒中单元成员单位发布",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "远程卒中与智慧医疗学术论坛 第二阶段（一）",
-      "time": "10:20-10:40",
-      "type": "",
-      "topic": "移动卒中救治体系建设中国模式及团标解读",
-      "speaker": "郭秀海",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "远程卒中与智慧医疗学术论坛 第二阶段（二）",
-      "time": "10:40-11:00",
-      "type": "",
-      "topic": "AI赋能卒中急救：从院前识别到院内再通的新范式",
-      "speaker": "赵 静",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "远程卒中与智慧医疗学术论坛 第二阶段（三）",
-      "time": "11:00-11:20",
-      "type": "",
-      "topic": "县域赋能视角下：移动卒中医疗的挑战与未来方向-集里模式分享",
-      "speaker": "何 勇",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "远程卒中与智慧医疗学术论坛 第二阶段（四）",
-      "time": "11:20-11:40",
-      "type": "",
-      "topic": "5G移动卒中单元在现代化脑卒中防治网络体系建设中的作用-惠州模式分享",
-      "speaker": "李雪松",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "远程卒中与智慧医疗学术论坛 第二阶段（五）",
-      "time": "11:40-12:00",
-      "type": "",
-      "topic": "5G智慧话卒中",
-      "speaker": "张海方",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "防复发分会场（一）",
-      "time": "08:00-08:10",
-      "type": "",
-      "topic": "主席致辞",
-      "speaker": "宋海庆",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "防复发分会场（一）",
-      "time": "08:10-08:30",
-      "type": "",
-      "topic": "我国脑卒中复发的流行病学趋势",
-      "speaker": "张 乐",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "防复发分会场（一）",
-      "time": "08:30-08:50",
-      "type": "",
-      "topic": "中国卒中复发的病因特点及防治策略",
-      "speaker": "刘晓云",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "防复发分会场（一）",
-      "time": "08:50-09:20",
-      "type": "",
-      "topic": "脑卒中复发应对策略专题讨论",
-      "speaker": "彭小祥",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "防复发分会场（二）",
-      "time": "09:20-09:50",
-      "type": "",
-      "topic": "中国卒中专科联盟脑卒中防复发工作委员会成立大会",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "防复发分会场（二）",
-      "time": "09:50-10:20",
-      "type": "",
-      "topic": "全国缺血性卒中防复发适宜技术推广行动（抗栓治疗专项）启动仪式",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "防复发分会场（三）",
-      "time": "10:20-10:40",
-      "type": "",
-      "topic": "非心源性卒中抗栓治疗进展",
-      "speaker": "宋海庆",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "防复发分会场（三）",
-      "time": "10:40-11:00",
-      "type": "",
-      "topic": "从二级预防角度看卒中后的血压管理",
-      "speaker": "孙钦建",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "防复发分会场（三）",
-      "time": "11:00-11:20",
-      "type": "",
-      "topic": "心源性卒中的防复发管理",
-      "speaker": "赵传胜",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "防复发分会场（三）",
-      "time": "11:20-11:40",
-      "type": "",
-      "topic": "优化降脂管理策略，预防和减少卒中复发",
-      "speaker": "余能伟",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "防复发分会场（三）",
-      "time": "11:40-11:50",
-      "type": "",
-      "topic": "会议总结",
-      "speaker": "宋海庆",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑小血管病分会场（一）",
-      "time": "08:00-08:05",
-      "type": "",
-      "topic": "开场致辞",
-      "speaker": "王伊龙",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑小血管病分会场（一）",
-      "time": "08:05-08:30",
-      "type": "",
-      "topic": "急性缺血性卒中脑微循环与类淋巴循环稳态发生机制与干预研究",
-      "speaker": "王伊龙",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑小血管病分会场（一）",
-      "time": "08:30-08:55",
-      "type": "",
-      "topic": "从小血管病里寻找早期AD",
-      "speaker": "陆正齐",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑小血管病分会场（一）",
-      "time": "08:55-09:20",
-      "type": "",
-      "topic": "脑淋巴循环与中枢神经系统稳态的研究进展",
-      "speaker": "汪明欢",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑小血管病分会场（一）",
-      "time": "09:20-09:45",
-      "type": "",
-      "topic": "脑血管病精神异常规范化管理",
-      "speaker": "袁俊亮",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑小血管病分会场（一）",
-      "time": "09:45-10:05",
-      "type": "",
-      "topic": "老年迁徙相关血压变异性临床管理中国专家共识解读",
-      "speaker": "李 新",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑小血管病分会场（二）",
-      "time": "10:05-10:30",
-      "type": "",
-      "topic": "脑淀粉样血管病相关炎症诊治进展",
-      "speaker": "吴 波",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑小血管病分会场（二）",
-      "time": "10:30-10:55",
-      "type": "",
-      "topic": "ILC2与神经炎症",
-      "speaker": "刘 强",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑小血管病分会场（二）",
-      "time": "10:55-11:20",
-      "type": "",
-      "topic": "从脑大血管病到脑小血管病：差异与关联",
-      "speaker": "韩 菲",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑小血管病分会场（二）",
-      "time": "11:20-11:45",
-      "type": "",
-      "topic": "PET分子影像在脑淀粉样血管病的研究进展",
-      "speaker": "苏 娅",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑小血管病分会场（二）",
-      "time": "11:45-12:05",
-      "type": "",
-      "topic": "研究方案发布",
-      "speaker": "朱以诚",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑小血管病分会场（二）",
-      "time": "12:05-12:10",
-      "type": "",
-      "topic": "会议总结",
-      "speaker": "朱以诚",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中学院建设及国际交流分会场",
-      "time": "08:30-08:40",
-      "type": "",
-      "topic": "致辞",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中学院建设及国际交流分会场",
-      "time": "08:40-09:10",
-      "type": "",
-      "topic": "从专家参与到政策支持：卫生服务体系评估与WHO相关研究的协同",
-      "speaker": "姜晓朋",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中学院建设及国际交流分会场",
-      "time": "09:10-09:40",
-      "type": "",
-      "topic": "全球卒中教育体系与能力建设：世界卒中学院的实践与展望",
-      "speaker": "Octávio Marques Pontes Neto",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中学院建设及国际交流分会场",
-      "time": "09:40-09:50",
-      "type": "",
-      "topic": "卒中学院总结与全国取栓医师执业现状调研发布",
-      "speaker": "王国华",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中学院建设及国际交流分会场",
-      "time": "09:50-10:05",
-      "type": "",
-      "topic": "优秀分院建设经验分享（一）",
-      "speaker": "岳 伟",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中学院建设及国际交流分会场",
-      "time": "10:05-10:20",
-      "type": "",
-      "topic": "优秀分院建设经验分享（二）",
-      "speaker": "赵文龙",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中学院建设及国际交流分会场",
-      "time": "10:20-10:35",
-      "type": "",
-      "topic": "优秀分院建设经验分享（三）",
-      "speaker": "李 迪",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中学院建设及国际交流分会场",
-      "time": "10:35-11:20",
-      "type": "",
-      "topic": "圆桌论坛：卒中学院建设标准、评价机制与协同发展",
-      "speaker": "管仲军",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中学院建设及国际交流分会场",
-      "time": "11:20-11:30",
-      "type": "",
-      "topic": "2026年度中国卒中专科联盟 卒中学院优秀学院证书颁发",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "下半场《医疗行业专病高质量数据集建设指南 第1部分：卒中专病》指南发布",
-      "time": "11:30-11:35",
-      "type": "",
-      "topic": "开场致辞",
-      "speaker": "吉训明",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "下半场《医疗行业专病高质量数据集建设指南 第1部分：卒中专病》指南发布",
-      "time": "11:35-11:45",
-      "type": "",
-      "topic": "《医疗行业专病高质量数据集建设指南 第1部分：卒中专病》指南 发布仪式",
-      "speaker": "吉训明",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "下半场《医疗行业专病高质量数据集建设指南 第1部分：卒中专病》指南发布",
-      "time": "11:45-11:55",
-      "type": "",
-      "topic": "医疗健康领域高质量数据集建设路径与发展建议",
-      "speaker": "闵 栋",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "下半场《医疗行业专病高质量数据集建设指南 第1部分：卒中专病》指南发布",
-      "time": "11:55-12:05",
-      "type": "",
-      "topic": "卒中高质量数据集建设指南解读",
-      "speaker": "严 治",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "下半场《医疗行业专病高质量数据集建设指南 第1部分：卒中专病》指南发布",
-      "time": "12:05-12:10",
-      "type": "",
-      "topic": "会议总结",
-      "speaker": "王凌霄",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "开幕式",
-      "time": "08:00-08:30",
-      "type": "",
-      "topic": "开幕致辞",
-      "speaker": "吉训明",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "主旨演讲（一）",
-      "time": "08:30-08:50",
-      "type": "",
-      "topic": "颈动脉专委会2026年工作总结及报告",
-      "speaker": "余 波",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "主旨演讲（一）",
-      "time": "08:50-09:10",
-      "type": "",
-      "topic": "全委会",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "主旨演讲（一）",
-      "time": "09:10-09:30",
-      "type": "",
-      "topic": "《颈动脉狭窄外科治疗指导规范（2026版）》发布及解读",
-      "speaker": "李拥军",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "主旨演讲（一）",
-      "time": "09:30-09:50",
-      "type": "",
-      "topic": "补片CEA预防术后再狭窄的临床研究报告",
-      "speaker": "黄亚波",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "主旨演讲（二）",
-      "time": "09:50-10:10",
-      "type": "",
-      "topic": "复合手术在慢性颈动脉闭塞的应用—单中心经验分享",
-      "speaker": "江汉强",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "主旨演讲（二）",
-      "time": "10:10-10:30",
-      "type": "",
-      "topic": "基于V‑Flow的颈动脉分叉斑块血流动力学分型与卒中风险分层研究",
-      "speaker": "李海峰",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "主旨演讲（二）",
-      "time": "10:30-10:50",
-      "type": "",
-      "topic": "颈动脉狭窄手术的选择及并发症的思考",
-      "speaker": "董若愚",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "主旨演讲（三）",
-      "time": "10:50-11:10",
-      "type": "",
-      "topic": "脑血管病中心整合促颈动脉疾病发展单中心汇报",
-      "speaker": "幸文利",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "主旨演讲（三）",
-      "time": "11:10-11:30",
-      "type": "",
-      "topic": "单中心颈动脉内膜剥脱术的临床实践与病例分析",
-      "speaker": "林 通",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "主旨演讲（三）",
-      "time": "11:30-11:50",
-      "type": "",
-      "topic": "双侧颈动脉硬化病变手术治疗方式的选择",
-      "speaker": "苏晓雪",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "闭幕式",
-      "time": "11:50-12:00",
-      "type": "",
-      "topic": "闭幕式",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中科普宣教分会场（一）",
-      "time": "08:00-08:20",
-      "type": "",
-      "topic": "卒中教育与促进专委会第二届换届选举",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中科普宣教分会场（一）",
-      "time": "08:20-08:30",
-      "type": "",
-      "topic": "开场致辞",
-      "speaker": "吉训明",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中科普宣教分会场（一）",
-      "time": "08:30-08:40",
-      "type": "",
-      "topic": "第一届卒中教育与促进专业委员会工作回顾与总结",
-      "speaker": "赵 静",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中科普宣教分会场（一）",
-      "time": "08:40-08:50",
-      "type": "",
-      "topic": "“中风120”行动全国研究中期进展汇报",
-      "speaker": "赵 静",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中科普宣教分会场（二）",
-      "time": "08:50-09:00",
-      "type": "",
-      "topic": "卒中临床研究数据质控的关键环节与常见问题",
-      "speaker": "石梦瑶",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中科普宣教分会场（二）",
-      "time": "09:00-09:05",
-      "type": "",
-      "topic": "卒中教育临床研究数据管理的提质增效路径",
-      "speaker": "尹 榕",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中科普宣教分会场（二）",
-      "time": "09:05-09:10",
-      "type": "",
-      "topic": "卒中教育临床研究质量控制的实战经验分享",
-      "speaker": "王 耀",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中科普宣教分会场（三）",
-      "time": "09:10-09:15",
-      "type": "",
-      "topic": "“中风120”科普教育落地实践案例分享",
-      "speaker": "李登星",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中科普宣教分会场（三）",
-      "time": "09:15-09:20",
-      "type": "",
-      "topic": "“小手拉大手”——“中风120”科普宣教进校园实践分享",
-      "speaker": "刘家敏",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中科普宣教分会场（三）",
-      "time": "09:20-09:25",
-      "type": "",
-      "topic": "紧密型医联体模式下“中风120”科普宣教的实践与思考",
-      "speaker": "鲍 丽",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中科普宣教分会场（四）",
-      "time": "09:25-09:30",
-      "type": "",
-      "topic": "少数民族地区脑卒中科普宣教实践成果分享",
-      "speaker": "白英杰",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中科普宣教分会场（四）",
-      "time": "09:30-09:35",
-      "type": "",
-      "topic": "“中风120”科普教育对卒中临床救治效果的影响",
-      "speaker": "张书剑",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "卒中科普宣教分会场（四）",
-      "time": "09:35-09:40",
-      "type": "",
-      "topic": "“中风120 进万家”科普宣教的方法与路径分享",
-      "speaker": "吴 华",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "2026“中风识别”科普征集活动总结会",
-      "time": "09:40-09:50",
-      "type": "",
-      "topic": "2026“中风识别”科普征集活动介绍及成果总结",
-      "speaker": "曹 雷",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "2026“中风识别”科普征集活动总结会",
-      "time": "09:50-10:00",
-      "type": "",
-      "topic": "容易被忽视的卒中危险系列——天津中医药大学第一附属医院",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "2026“中风识别”科普征集活动总结会",
-      "time": "10:00-10:15",
-      "type": "",
-      "topic": "黄土高原护健康 远离卒中保安康——子长市人民医院",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "2026“中风识别”科普征集活动总结会",
-      "time": "10:15-10:25",
-      "type": "",
-      "topic": "中风急救模拟器——四川省八一康复中心（四川省康复医院）",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "2026“中风识别”科普征集活动总结会",
-      "time": "10:25-10:30",
-      "type": "",
-      "topic": "当脑卒中发生：一念之差 两种人生——苏州明基医院",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "2026“中风识别”科普征集活动总结会",
-      "time": "10:30-10:35",
-      "type": "",
-      "topic": "今夜，你的呼吸正在替血管“说话”——深圳大学附属华南医院",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "2026“中风识别”科普征集活动总结会",
-      "time": "10:35-10:45",
-      "type": "",
-      "topic": "科普活动优秀作品名单公布",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "2026“中风识别”科普征集活动总结会",
-      "time": "10:45-10:55",
-      "type": "",
-      "topic": "一曲漫川调，守护脑心康——山阳县人民医院，山阳县剧团",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "2026“中风识别”科普征集活动总结会",
-      "time": "10:55-11:10",
-      "type": "",
-      "topic": "斑块是卒中的前一站，科普是门诊的前一站——湖北省第三人民医院",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "2026“中风识别”科普征集活动总结会",
-      "time": "11:10-11:25",
-      "type": "",
-      "topic": "大脑“开口”记——遂宁市中心医院",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "2026“中风识别”科普征集活动总结会",
-      "time": "11:25-11:30",
-      "type": "",
-      "topic": "奔赴——陕西卒中专科联盟宣教部，西安交通大学第一附属医院",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "2026“中风识别”科普征集活动总结会",
-      "time": "11:30-11:40",
-      "type": "",
-      "topic": "基层科普作品创作之路——浏阳市集里医院",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "2026“中风识别”科普征集活动总结会",
-      "time": "11:40-11:55",
-      "type": "",
-      "topic": "优秀组织单位及人气作品名单公布",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "《烟雾病(烟雾病综合征)血管性认知障碍诊疗体系构建》 项目启动会",
-      "time": "08:00-08:05",
-      "type": "",
-      "topic": "开场致辞",
-      "speaker": "顾宇翔",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "《烟雾病(烟雾病综合征)血管性认知障碍诊疗体系构建》 项目启动会",
-      "time": "08:05-08:15",
-      "type": "",
-      "topic": "研究介绍",
-      "speaker": "倪 伟",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "《烟雾病(烟雾病综合征)血管性认知障碍诊疗体系构建》 项目启动会",
-      "time": "08:15-08:20",
-      "type": "",
-      "topic": "启动仪式",
-      "speaker": "",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑血运重建前沿技术论坛",
-      "time": "08:20-08:25",
-      "type": "",
-      "topic": "开场致辞",
-      "speaker": "焦力群",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑血运重建前沿技术论坛",
-      "time": "08:25-08:45",
-      "type": "",
-      "topic": "颅内动脉狭窄介入治疗器械和术式的新选择",
-      "speaker": "高 鹏",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑血运重建前沿技术论坛",
-      "time": "08:45-09:05",
-      "type": "",
-      "topic": "颅内外动脉搭桥手术在缺血性脑血管病中的应用",
-      "speaker": "倪 伟",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑血运重建前沿技术论坛",
-      "time": "09:05-09:25",
-      "type": "",
-      "topic": "智能介入手术机器人在脑血运重建手术中的应用",
-      "speaker": "刘市祺",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑血运重建前沿技术论坛",
-      "time": "09:25-09:45",
-      "type": "",
-      "topic": "FFR应用于颅内动脉狭窄的卒中风险评估",
-      "speaker": "王欣然",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "临床病例分享与热点讨论",
-      "time": "09:45-10:15",
-      "type": "",
-      "topic": "过度换气试验指导烟雾病手术侧别选择",
-      "speaker": "章剑剑",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "临床病例分享与热点讨论",
-      "time": "10:15-10:45",
-      "type": "",
-      "topic": "出血型烟雾病脑积水既要搭桥又要分流，该怎么做？",
-      "speaker": "杨咏波",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "临床病例分享与热点讨论",
-      "time": "10:45-11:15",
-      "type": "",
-      "topic": "不对称型烟雾病的治疗方式",
-      "speaker": "郭高超",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "临床病例分享与热点讨论",
-      "time": "11:15-11:45",
-      "type": "",
-      "topic": "颈内动脉夹层开通——OCT忽略了什么",
-      "speaker": "翁瑞源",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "临床病例分享与热点讨论",
-      "time": "11:45-11:50",
-      "type": "",
-      "topic": "会议总结",
-      "speaker": "顾宇翔",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑出血防治分会场（一）",
-      "time": "08:00-08:20",
-      "type": "",
-      "topic": "“高血压性脑出血多学科诊治指南（2026版）”解读",
-      "speaker": "游 潮",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑出血防治分会场（一）",
-      "time": "08:20-08:40",
-      "type": "",
-      "topic": "脑出血的外科研究：现状，困境和破局",
-      "speaker": "洪 韬",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑出血防治分会场（二）",
+      "type": "讲题",
+      "topic": "CART治疗自身免疫病诱导的免疫重置",
+      "speaker": "徐沪济",
+      "hospital": "海军军医大学第二附属长征医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "二层多10",
+      "session": "风湿免疫病全程管理技术培训",
       "time": "08:40-09:00",
-      "type": "",
-      "topic": "脑出血一体化诊疗体系的建立：AI诊疗-数智融合手术-脑机接口康复",
-      "speaker": "张 萍",
-      "hospital": ""
+      "type": "讲题",
+      "topic": "风湿关节标准查体规范与常见陷阱",
+      "speaker": "张江林",
+      "hospital": "解放军总医院第一医学中心"
     },
     {
-      "date": "",
-      "hall": "",
-      "session": "脑出血防治分会场（二）",
+      "date": "2026-11-27",
+      "hall": "二层多10",
+      "session": "风湿免疫病全程管理技术培训",
       "time": "09:00-09:20",
-      "type": "",
-      "topic": "从病理到临床，表面修饰技术在动脉瘤治疗实践的探索",
-      "speaker": "顾宇翔",
-      "hospital": ""
+      "type": "讲题",
+      "topic": "单关节炎的鉴别诊断临床思路",
+      "speaker": "赵征",
+      "hospital": "解放军总医院第一医学中心"
     },
     {
-      "date": "",
-      "hall": "",
-      "session": "脑出血防治分会场(三）",
-      "time": "09:20-09:30",
-      "type": "",
-      "topic": "讨论",
-      "speaker": "",
-      "hospital": ""
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "13:40-14:00",
+      "type": "讲题",
+      "topic": "年度进展：炎性肌病",
+      "speaker": "卢昕",
+      "hospital": "中日友好医院"
     },
     {
-      "date": "",
-      "hall": "",
-      "session": "脑出血防治分会场（四）",
-      "time": "09:40-10:00",
-      "type": "",
-      "topic": "神经导航辅助立体定向微创穿刺联合替奈普酶治疗急性自发性脑出血的临床研究",
-      "speaker": "张 谦",
-      "hospital": ""
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "13:20-13:40",
+      "type": "讲题",
+      "topic": "年度进展：IgG4-RD",
+      "speaker": "张文",
+      "hospital": "中国医学科学院北京协和医院"
     },
     {
-      "date": "",
-      "hall": "",
-      "session": "脑出血防治分会场（四）",
-      "time": "10:00-10:20",
-      "type": "",
-      "topic": "天然免疫与脑出血",
-      "speaker": "韩召利",
-      "hospital": ""
+      "date": "2026-11-28",
+      "hall": "二层报告厅",
+      "session": "分会场二",
+      "time": "15:50-16:05",
+      "type": "讲题",
+      "topic": "CNO诊治进展和共识解读",
+      "speaker": "邓晓莉",
+      "hospital": "北京积水潭医院"
     },
     {
-      "date": "",
-      "hall": "",
-      "session": "脑出血防治分会场（五）",
-      "time": "10:20-10:40",
-      "type": "",
-      "topic": "脑出血干预策略的优化与前景",
-      "speaker": "赵性泉",
-      "hospital": ""
+      "date": "2026-11-28",
+      "hall": "二层报告厅",
+      "session": "分会场二",
+      "time": "16:05-16:20",
+      "type": "讲题",
+      "topic": "复发性多软骨炎近十年研究新进展",
+      "speaker": "王振刚",
+      "hospital": "北京清华长庚医院"
     },
     {
-      "date": "",
-      "hall": "",
-      "session": "脑出血防治分会场（五）",
-      "time": "10:40-11:00",
-      "type": "",
-      "topic": "急性脑出血的院前急救研究进展",
-      "speaker": "吴雪海",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑出血防治分会场（六）",
+      "date": "2026-11-27",
+      "hall": "二层多8",
+      "session": "临床方法学分会场",
       "time": "11:00-11:20",
-      "type": "",
-      "topic": "软通道脑内血肿清除术救治重症脑室出血",
-      "speaker": "刘振川",
-      "hospital": ""
+      "type": "讲题",
+      "topic": "《IgG相关性疾病治疗和评价(2026版)》核心要点解读",
+      "speaker": "董凌莉",
+      "hospital": "华中科技大学同济医学院附属同济医院"
     },
     {
-      "date": "",
-      "hall": "",
-      "session": "脑出血防治分会场（六）",
+      "date": "2026-11-27",
+      "hall": "二层多8",
+      "session": "临床方法学分会场",
+      "time": "11:40-12:00",
+      "type": "讲题",
+      "topic": "SLE全病程中IFI44L甲基化研究的设计演进",
+      "speaker": "张晓慧",
+      "hospital": "北京大学第一医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "二层多8",
+      "session": "临床方法学分会场",
       "time": "11:20-11:40",
-      "type": "",
-      "topic": "高血压性脑出血早期强化干预与预后的研究进展",
-      "speaker": "康德智",
-      "hospital": ""
+      "type": "讲题",
+      "topic": "从临床问题到循证证据：白塞综合征临床研究实践与思考",
+      "speaker": "刘田",
+      "hospital": "北京大学人民医院"
     },
     {
-      "date": "",
-      "hall": "",
-      "session": "脑出血防治分会场（七）",
-      "time": "11:40-11:50",
-      "type": "",
-      "topic": "讨论",
+      "date": "2026-11-28",
+      "hall": "二层报告厅",
+      "session": "分会场二",
+      "time": "17:15-17:25",
+      "type": "讲题",
+      "topic": "中国系统性硬化病发病率流行病学、空间异质性及经济负担的全国队列研究",
+      "speaker": "代丽怡",
+      "hospital": "北京大学第三医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "二层报告厅",
+      "session": "分会场二",
+      "time": "17:25-17:35",
+      "type": "讲题",
+      "topic": "血清可溶性CD13在抗MDA5阳性皮肌炎中的表达特征及临床价值",
+      "speaker": "李闪闪",
+      "hospital": "北京大学中日友好医学院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "19:30-19:50",
+      "type": "讲题",
+      "topic": "免疫缺陷重叠与自身免疫交错之谜",
+      "speaker": "陈进伟",
+      "hospital": "中南大学湘雅二医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "19:50-20:10",
+      "type": "讲题",
+      "topic": "肥厚性硬脑膜炎探因：感染、肿瘤还是免疫",
+      "speaker": "赵义",
+      "hospital": "首都医科大学宣武医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多2",
+      "session": "风湿影像学分会场",
+      "time": "09:35-09:55",
+      "type": "讲题",
+      "topic": "从影像学看RA达标的意义",
+      "speaker": "谢其冰",
+      "hospital": "四川大学华西医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多2",
+      "session": "风湿影像学分会场",
+      "time": "09:55-10:25",
+      "type": "讲题",
+      "topic": "【风湿医生的“第三只眼”：肌骨超声探微】 超声在CTD中的应用价值",
+      "speaker": "耿研",
+      "hospital": "北京大学第一医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "14:40-15:00",
+      "type": "讲题",
+      "topic": "风湿免疫疾病消化系统受累影像学表现",
+      "speaker": "王屹",
+      "hospital": "北京大学人民医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "15:00-15:20",
+      "type": "讲题",
+      "topic": "CTD相关进展性肺纤维化（PPF）治疗进展",
+      "speaker": "王迁",
+      "hospital": "中国医学科学院北京协和医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多3",
+      "session": "解码风湿免疫 关注器官损伤分会场",
+      "time": "08:40-09:00",
+      "type": "讲题",
+      "topic": "从“炎症风暴”到“免疫耗竭”：噬血细胞综合征的免疫解码与危重救治",
+      "speaker": "王昭",
+      "hospital": "首都医科大学附属北京友谊医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多3",
+      "session": "解码风湿免疫 关注器官损伤分会场",
+      "time": "09:00-09:20",
+      "type": "讲题",
+      "topic": "从反应性增生到淋巴瘤：风湿免疫病相关淋巴增殖的病理识别",
+      "speaker": "李敏",
+      "hospital": "北京大学医学部"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多6",
+      "session": "风湿免疫疑难病临床-影像-病理多学科讨论分会场",
+      "time": "11:45-11:50",
+      "type": "讲题",
+      "topic": "多发性趾骨溶解起病的无皮疹银屑病关节炎一例及全外显子组测序应用",
+      "speaker": "芦义丽",
+      "hospital": "贵州省六盘水市首钢水钢总医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多6",
+      "session": "风湿免疫疑难病临床-影像-病理多学科讨论分会场",
+      "time": "11:40-11:45",
+      "type": "讲题",
+      "topic": "一例难治性GPA的思考",
+      "speaker": "汤晓菲",
+      "hospital": "航天中心医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多6",
+      "session": "风湿免疫疑难病临床-影像-病理多学科讨论分会场",
+      "time": "11:50-11:55",
+      "type": "讲题",
+      "topic": "发热皮疹关节炎的“血色迷局”",
+      "speaker": "李丽",
+      "hospital": "首都医科大学附属北京儿童医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "分会场一",
+      "time": "18:20-19:00",
+      "type": "讨论",
+      "topic": "《北京医学会风湿病学分会委员及青年工作组》工作会议",
       "speaker": "",
       "hospital": ""
     },
     {
-      "date": "",
-      "hall": "",
-      "session": "脑出血防治分会场（七）",
-      "time": "11:50-12:00",
-      "type": "",
+      "date": "2026-11-27",
+      "hall": "一层多6",
+      "session": "风湿免疫疑难病临床-影像-病理多学科讨论分会场",
+      "time": "10:05-10:10",
+      "type": "讲题",
+      "topic": "Eosinophilic Granulomatosis with Polyangiitis with Marked IgG4-Related Disease-Like Manifestations: A Case Report and Literature Review",
+      "speaker": "邹雅丹",
+      "hospital": "北京大学国际医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多6",
+      "session": "风湿免疫疑难病临床-影像-病理多学科讨论分会场",
+      "time": "10:00-10:05",
+      "type": "讲题",
+      "topic": "VEXAS综合征合并肺动脉远端串珠样血管炎性改变1例",
+      "speaker": "姚孟辉",
+      "hospital": "中国医学科学院北京协和医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多3",
+      "session": "解码风湿免疫 关注器官损伤分会场",
+      "time": "10:00-10:10",
+      "type": "讲题",
+      "topic": "CERTAIN万人队列的临床发现与研究创新",
+      "speaker": "巩勋",
+      "hospital": "中国中医科学院广安门医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多3",
+      "session": "解码风湿免疫 关注器官损伤分会场",
+      "time": "10:10-10:20",
+      "type": "讲题",
+      "topic": "MAIT细胞通过LIGHT通路异常激活B细胞在儿童系统性红斑狼疮发病中的作用",
+      "speaker": "朱佳",
+      "hospital": "首都医科大学附属首都儿童医学中心"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "13:40-14:00",
+      "type": "讲题",
+      "topic": "JAK抑制剂在免疫介导炎症性疾病中的迭代应用与疗效对比",
+      "speaker": "吴婵媛",
+      "hospital": "中国医学科学院北京协和医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "14:20-14:40",
+      "type": "讲题",
+      "topic": "年度进展：痛风抗炎治疗的最新进展",
+      "speaker": "张学武",
+      "hospital": "北京大学人民医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "14:00-14:20",
+      "type": "讲题",
+      "topic": "axSpA新进展从机制认识到精准评估与全程管理",
+      "speaker": "达展云",
+      "hospital": "南通大学附属医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多5",
+      "session": "《医学科普技能展示活动》优秀成果展示",
+      "time": "10:10-10:30",
+      "type": "讲题",
+      "topic": "IFN靶向治疗-从机制到研究",
+      "speaker": "魏蔚",
+      "hospital": "天津医科大学总医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多5",
+      "session": "《医学科普技能展示活动》优秀成果展示",
+      "time": "10:40-10:50",
+      "type": "讲题",
+      "topic": "心脏健康膳食对不同基线尿酸水平人群的差异化影响",
+      "speaker": "武娟",
+      "hospital": "中国医学科学院北京协和医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多5",
+      "session": "《医学科普技能展示活动》优秀成果展示",
+      "time": "10:30-10:40",
+      "type": "讲题",
+      "topic": "银屑病关节炎患者临床特征的描述性队列研究",
+      "speaker": "韩笑",
+      "hospital": "北京大学人民医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多5",
+      "session": "《医学科普技能展示活动》优秀成果展示",
+      "time": "08:55-09:00",
+      "type": "讨论",
+      "topic": "专家点评",
+      "speaker": "宋慧",
+      "hospital": "北京积水潭医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多5",
+      "session": "《医学科普技能展示活动》优秀成果展示",
+      "time": "08:40-08:45",
+      "type": "讨论",
+      "topic": "三句半说风湿，看病不跑偏",
+      "speaker": "刘坚",
+      "hospital": "航天中心医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多5",
+      "session": "《医学科普技能展示活动》优秀成果展示",
+      "time": "08:45-08:50",
+      "type": "讨论",
+      "topic": "专家点评",
+      "speaker": "邵晓凤",
+      "hospital": "北京大学人民医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多5",
+      "session": "《医学科普技能展示活动》优秀成果展示",
+      "time": "08:50-08:55",
+      "type": "讲题",
+      "topic": "指尖红绿灯——系统性硬化症手部护理",
+      "speaker": "薄慧",
+      "hospital": "解放军总医院第一医学中心"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多5",
+      "session": "《医学科普技能展示活动》优秀成果展示",
+      "time": "11:00-11:05",
+      "type": "讨论",
+      "topic": "打倒“灰太狼”",
+      "speaker": "于欣雨",
+      "hospital": "北京大学第一医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多5",
+      "session": "《医学科普技能展示活动》优秀成果展示",
+      "time": "10:50-10:55",
+      "type": "讲题",
+      "topic": "牢记这9招，痛风不来扰",
+      "speaker": "李雪梅",
+      "hospital": "首都医科大学宣武医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多5",
+      "session": "《医学科普技能展示活动》优秀成果展示",
+      "time": "10:55-11:00",
+      "type": "讨论",
+      "topic": "专家点评",
+      "speaker": "邢倩",
+      "hospital": "青岛市市立医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多5",
+      "session": "《医学科普技能展示活动》优秀成果展示",
+      "time": "11:05-11:10",
+      "type": "讨论",
+      "topic": "专家点评",
+      "speaker": "叶壮",
+      "hospital": "吉林大学第一医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "二层多10",
+      "session": "风湿免疫病全程管理技术培训",
+      "time": "09:20-09:40",
+      "type": "讲题",
+      "topic": "关节腔穿刺技术要点及标本解读",
+      "speaker": "李坤鹏",
+      "hospital": "解放军总医院第一医学中心"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "二层多10",
+      "session": "风湿免疫病全程管理技术培训",
+      "time": "09:40-10:00",
+      "type": "讲题",
+      "topic": "干燥综合征病情评估与ESSDAI评分应用",
+      "speaker": "金月波",
+      "hospital": "北京大学人民医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多6",
+      "session": "风湿免疫疑难病临床-影像-病理多学科讨论分会场",
+      "time": "11:10-11:20",
+      "type": "讨论",
+      "topic": "病例讨论",
+      "speaker": "王媛",
+      "hospital": "首都医科大学附属北京潞河医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多6",
+      "session": "风湿免疫疑难病临床-影像-病理多学科讨论分会场",
+      "time": "11:20-11:40",
+      "type": "讲题",
+      "topic": "EGPA诊断新视野：从临床线索到精准识别的破局之路",
+      "speaker": "王炎焱",
+      "hospital": "北京电力医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "17:30-17:50",
+      "type": "讲题",
+      "topic": "年度进展：大动脉炎",
+      "speaker": "姜林娣",
+      "hospital": "复旦大学附属中山医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "17:50-18:10",
+      "type": "讲题",
+      "topic": "干燥神经病变的规范诊治新进展",
+      "speaker": "杨娉婷",
+      "hospital": "中国医科大学附属第一医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "18:10-18:30",
+      "type": "讲题",
+      "topic": "axSpA的综合治疗与管理新进展",
+      "speaker": "黄烽",
+      "hospital": "解放军总医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "11:20-11:40",
+      "type": "讲题",
+      "topic": "年度进展：儿童风湿免疫性疾病",
+      "speaker": "李彩凤",
+      "hospital": "首都医科大学附属北京儿童医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "11:40-12:00",
+      "type": "讲题",
+      "topic": "年度进展：巨噬细胞活化综合征",
+      "speaker": "刘燕鹰",
+      "hospital": "首都医科大学附属北京友谊医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "二层报告厅",
+      "session": "分会场二",
+      "time": "16:55-17:05",
+      "type": "讲题",
+      "topic": "汉族人群类风湿关节炎相关肺间质病变的遗传、环境和临床危险因素分析",
+      "speaker": "徐宁",
+      "hospital": "北京大学人民医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "二层报告厅",
+      "session": "分会场二",
+      "time": "17:05-17:15",
+      "type": "讲题",
+      "topic": "类风湿关节炎 CD4⁺细胞毒性 T 细胞与滑膜细胞空间特异性细胞通讯研究",
+      "speaker": "刘晓阳",
+      "hospital": "山西医科大学第二医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多5",
+      "session": "《医学科普技能展示活动》优秀成果展示",
+      "time": "11:25-11:30",
+      "type": "讨论",
+      "topic": "专家点评",
+      "speaker": "潘歆",
+      "hospital": "石河子大学第一附属医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多5",
+      "session": "《医学科普技能展示活动》优秀成果展示",
+      "time": "11:20-11:25",
+      "type": "讨论",
+      "topic": "不是一杯水的事儿--认识干燥综合征",
+      "speaker": "周星宇",
+      "hospital": "北京大学人民医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多5",
+      "session": "《医学科普技能展示活动》优秀成果展示",
+      "time": "11:15-11:20",
+      "type": "讨论",
+      "topic": "专家点评",
+      "speaker": "王一雯",
+      "hospital": "解放军总医院第一医学中心"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多5",
+      "session": "《医学科普技能展示活动》优秀成果展示",
+      "time": "11:10-11:15",
+      "type": "讨论",
+      "topic": "让关节动起来，科学训练有方法",
+      "speaker": "魏振英",
+      "hospital": "北京大学人民医院青岛医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "分会场一",
+      "time": "17:15-17:25",
+      "type": "讲题",
+      "topic": "IL-12/23抑制剂治疗胃肠型白塞合并MDS的多中心单臂临床试验",
+      "speaker": "李嘉辰",
+      "hospital": "北京大学人民医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "分会场一",
+      "time": "17:25-17:35",
+      "type": "讲题",
+      "topic": "Clinical Characteristics of Psoriatic Arthritis Patients with Overlapping Autoimmune Inflammatory Rheumatic Diseases",
+      "speaker": "芦泊帆",
+      "hospital": "北京大学第一医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "12:00-12:20",
+      "type": "讲题",
+      "topic": "年度进展：系统性硬化症",
+      "speaker": "穆荣",
+      "hospital": "北京大学第三医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "12:20-12:40",
+      "type": "讲题",
+      "topic": "双靶生物制剂治疗干燥综合征Ⅲ期临床研究解读",
+      "speaker": "林进",
+      "hospital": "浙江大学医学院附属第一医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "14:00-14:20",
+      "type": "讲题",
+      "topic": "AI工具的应用",
+      "speaker": "赵东宝",
+      "hospital": "海军军医大学第一附属医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "14:20-14:40",
+      "type": "讲题",
+      "topic": "免疫介导炎症疾病诊疗的过去、现在和未来",
+      "speaker": "何岚",
+      "hospital": "西安交通大学第一附属医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "20:30-20:50",
+      "type": "讨论",
+      "topic": "经典药物的新角色一-甲氨蝶呤(MTX)应用进展解读",
+      "speaker": "叶华",
+      "hospital": "北京大学人民医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "20:10-20:30",
+      "type": "讲题",
+      "topic": "难治性类风湿关节炎的新型治疗靶点研究",
+      "speaker": "孙晓麟",
+      "hospital": "北京大学人民医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多2",
+      "session": "风湿影像学分会场",
+      "time": "08:30-08:35",
+      "type": "讲题",
+      "topic": "【聚光开场 · 洞见微茫】",
+      "speaker": "赵岩",
+      "hospital": "中国医学科学院北京协和医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "二层报告厅",
+      "session": "分会场二",
+      "time": "17:45-17:55",
+      "type": "讲题",
+      "topic": "中国肌炎诊疗现状及学术情况的横断面调查研究",
+      "speaker": "王知微",
+      "hospital": "北京协和医学院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "二层报告厅",
+      "session": "分会场二",
+      "time": "17:35-17:45",
+      "type": "讲题",
+      "topic": "早期加用托法替布联合常规疗法治疗初治幼年皮肌炎：一项随机对照试验",
+      "speaker": "李士朋",
+      "hospital": "首都医科大学附属北京儿童医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多3",
+      "session": "解码风湿免疫 关注器官损伤分会场",
+      "time": "11:10-11:30",
+      "type": "讨论",
+      "topic": "讨论：风湿免疫病血液异常的多学科评估路径：从预警到干预",
+      "speaker": "陈海英",
+      "hospital": "河北省骨科医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多3",
+      "session": "解码风湿免疫 关注器官损伤分会场",
+      "time": "11:30-11:50",
+      "type": "讲题",
+      "topic": "奥妥珠单抗--不遗漏任何一环: 从平衡疗效和安全性角度看奥妥珠单抗治疗SLE",
+      "speaker": "程永静",
+      "hospital": "北京医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多3",
+      "session": "解码风湿免疫 关注器官损伤分会场",
+      "time": "10:50-11:10",
+      "type": "讲题",
+      "topic": "血液科医生如何看风湿免疫病与淋巴增殖性疾病",
+      "speaker": "刘扬",
+      "hospital": "北京大学人民医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多5",
+      "session": "《医学科普技能展示活动》优秀成果展示",
+      "time": "09:05-09:10",
+      "type": "讨论",
+      "topic": "专家点评",
+      "speaker": "张舸",
+      "hospital": "北京市海淀医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多5",
+      "session": "《医学科普技能展示活动》优秀成果展示",
+      "time": "09:00-09:05",
+      "type": "讲题",
+      "topic": "止痛药：用对是良药，用错是隐患",
+      "speaker": "孔祥艳",
+      "hospital": "北京朝阳中西医结合急诊抢救医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多5",
+      "session": "《医学科普技能展示活动》优秀成果展示",
+      "time": "09:10-09:15",
+      "type": "讨论",
+      "topic": "血管里的“堵车”",
+      "speaker": "罗俊丽",
+      "hospital": "首都医科大学附属北京世纪坛医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多5",
+      "session": "《医学科普技能展示活动》优秀成果展示",
+      "time": "09:15-09:20",
+      "type": "讨论",
+      "topic": "专家点评",
+      "speaker": "梁东风",
+      "hospital": "解放军总医院第六医学中心"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多2",
+      "session": "风湿影像学分会场",
+      "time": "11:30-12:00",
+      "type": "讲题",
+      "topic": "【从“纸上谈兵”到“火眼金睛”】CTD-ILD CT读片练习",
+      "speaker": "高莉",
+      "hospital": "北京大学第一医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多2",
+      "session": "风湿影像学分会场",
+      "time": "12:00-12:10",
+      "type": "讨论",
       "topic": "会议总结",
-      "speaker": "康德智",
-      "hospital": ""
+      "speaker": "张卓莉",
+      "hospital": "北京大学第一医院"
     },
     {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中康复与功能恢复分会场（一）",
-      "time": "08:30-08:40",
-      "type": "",
-      "topic": "开场致辞",
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "08:00-08:20",
+      "type": "讲题",
+      "topic": "自身免疫病的易感基因和细胞治疗研究",
+      "speaker": "孙凌云",
+      "hospital": "南京大学医学院附属鼓楼医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "08:20-08:40",
+      "type": "讲题",
+      "topic": "干细胞国家一类新药研发及转化研究",
+      "speaker": "姜金兰",
+      "hospital": "吉林大学"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多5",
+      "session": "《医学科普技能展示活动》优秀成果展示",
+      "time": "09:40-09:45",
+      "type": "讲题",
+      "topic": "那些被当成矫情的病",
+      "speaker": "李鸿飞",
+      "hospital": "首都医科大学附属复兴医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多5",
+      "session": "《医学科普技能展示活动》优秀成果展示",
+      "time": "09:45-09:50",
+      "type": "讨论",
+      "topic": "专家点评",
+      "speaker": "何懿",
+      "hospital": "南方医科大学第三附属医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "09:20-09:40",
+      "type": "讲题",
+      "topic": "系统性血管炎的消化系统受累",
+      "speaker": "郑文洁",
+      "hospital": "北京协和医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "09:40-10:00",
+      "type": "讲题",
+      "topic": "年度进展:干燥综合征",
+      "speaker": "何菁",
+      "hospital": "北京大学人民医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "10:00-10:20",
+      "type": "讲题",
+      "topic": "axSpA患者的肠道炎症和优化管理",
+      "speaker": "刘玉兰",
+      "hospital": "北京大学人民医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "分会场一",
+      "time": "16:20-16:35",
+      "type": "讲题",
+      "topic": "对“紫癜”的再认识",
+      "speaker": "李小霞",
+      "hospital": "首都医科大学宣武医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "分会场一",
+      "time": "16:35-16:55",
+      "type": "讲题",
+      "topic": "IL-23机制通路对于延缓及治疗PsA的临床价值",
+      "speaker": "冷晓梅",
+      "hospital": "北京协和医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "分会场一",
+      "time": "16:55-17:05",
+      "type": "讲题",
+      "topic": "纤维肌痛药物治疗进展：从经典药物到新型靶向策略",
+      "speaker": "梁东风",
+      "hospital": "解放军总医院第六医学中心"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "分会场一",
+      "time": "17:05-17:15",
+      "type": "讲题",
+      "topic": "基于影像学的鉴别成人发病型慢性非细菌性骨髓炎与恶性骨肿瘤预测模型：一项回顾性队列研究",
+      "speaker": "唐王娜",
+      "hospital": "首都医科大学附属北京积水潭医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多3",
+      "session": "解码风湿免疫 关注器官损伤分会场",
+      "time": "10:30-10:40",
+      "type": "讲题",
+      "topic": "基于无监督聚类分析的神经精神性狼疮临床亚型鉴定及预后验证：一项多中心队列研究",
+      "speaker": "李文烨",
+      "hospital": "北京大学"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多3",
+      "session": "解码风湿免疫 关注器官损伤分会场",
+      "time": "10:40-10:50",
+      "type": "讲题",
+      "topic": "系统性红斑狼疮胃肠道受累遗传背景的探索性分析",
+      "speaker": "刘菱珊",
+      "hospital": "中国医学科学院北京协和医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "二层报告厅",
+      "session": "分会场二",
+      "time": "16:20-16:35",
+      "type": "讲题",
+      "topic": "关注IgG4相关疾病的中枢神经系统受累",
+      "speaker": "王芳",
+      "hospital": "北京医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "二层报告厅",
+      "session": "分会场二",
+      "time": "16:35-16:55",
+      "type": "讲题",
+      "topic": "从机制作用看抗纤维化治疗",
+      "speaker": "杨月",
+      "hospital": "北京大学人民医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多6",
+      "session": "风湿免疫疑难病临床-影像-病理多学科讨论分会场",
+      "time": "10:20-10:45",
+      "type": "讨论",
+      "topic": "病例三:千帆过尽又逢春",
+      "speaker": "徐丽玲",
+      "hospital": "北京大学人民医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多6",
+      "session": "风湿免疫疑难病临床-影像-病理多学科讨论分会场",
+      "time": "10:45-11:10",
+      "type": "讨论",
+      "topic": "病例四：逆流而上，绝地破局",
+      "speaker": "冀肖健",
+      "hospital": "解放军总医院第一医学中心"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "15:20-15:30",
+      "type": "讲题",
+      "topic": "《病例串串烧优秀集锦》第2辑发布会",
       "speaker": "",
       "hospital": ""
     },
     {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中康复与功能恢复分会场（一）",
-      "time": "08:40-09:05",
-      "type": "",
-      "topic": "数智时代康复医学学科建设的范式转型与康复型康养人才培养",
-      "speaker": "密忠祥",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中康复与功能恢复分会场（一）",
+      "date": "2026-11-27",
+      "hall": "一层多6",
+      "session": "风湿免疫疑难病临床-影像-病理多学科讨论分会场",
       "time": "09:05-09:30",
-      "type": "",
-      "topic": "卒中康复临床实践",
-      "speaker": "杜晓霞",
-      "hospital": ""
+      "type": "讨论",
+      "topic": "病例二:同源一谱分肠骨",
+      "speaker": "靳尚宜",
+      "hospital": "北京协和医院"
     },
     {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中康复与功能恢复分会场（一）",
-      "time": "09:30-09:55",
-      "type": "",
-      "topic": "多学科交叉融合的脑卒中康复干预方案",
-      "speaker": "朱路文",
-      "hospital": ""
+      "date": "2026-11-27",
+      "hall": "一层多6",
+      "session": "风湿免疫疑难病临床-影像-病理多学科讨论分会场",
+      "time": "08:40-09:05",
+      "type": "讨论",
+      "topic": "病例一:抽丝剥茧-震颤、多汗背后的元凶",
+      "speaker": "高岱",
+      "hospital": "北京大学第一医院"
     },
     {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中康复与功能恢复分会场（一）",
+      "date": "2026-11-27",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "13:00-13:20",
+      "type": "讲题",
+      "topic": "1.1类新药的原研之旅与临床价值",
+      "speaker": "王玉华",
+      "hospital": "首都医科大学附属北京世纪坛医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "13:20-13:40",
+      "type": "讲题",
+      "topic": "TYK2新视界- 治疗PsA研究新进展",
+      "speaker": "贾园",
+      "hospital": "北京大学人民医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多2",
+      "session": "风湿影像学分会场",
+      "time": "08:35-09:05",
+      "type": "讲题",
+      "topic": "【读懂SpA暗号】SpA MRI影像解读",
+      "speaker": "李光韬",
+      "hospital": "北京大学第一医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多2",
+      "session": "风湿影像学分会场",
+      "time": "09:05-09:35",
+      "type": "讲题",
+      "topic": "【巅峰对决 · 谁是读片王】影像判读擂台赛: 炎性关节病的MRI判读",
+      "speaker": "赵娟",
+      "hospital": "北京大学第一医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "二层多功能厅12",
+      "session": "炎性疾病治疗进展分会场",
+      "time": "21:10-21:30",
+      "type": "讲题",
+      "topic": "大动脉炎的冠脉病变",
+      "speaker": "潘丽丽",
+      "hospital": "首都医科大学附属北京安贞医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "二层多功能厅12",
+      "session": "炎性疾病治疗进展分会场",
+      "time": "21:30-21:50",
+      "type": "讲题",
+      "topic": "Poncet or SpA: 一例关节结核后的多关节炎",
+      "speaker": "石连杰",
+      "hospital": "北京大学首钢医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "二层多功能厅12",
+      "session": "炎性疾病治疗进展分会场",
+      "time": "21:50-22:10",
+      "type": "讨论",
+      "topic": "讨论",
+      "speaker": "赵久良",
+      "hospital": "中国医学科学院北京协和医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "二层多8",
+      "session": "临床方法学分会场",
+      "time": "10:20-10:30",
+      "type": "讲题",
+      "topic": "低剂量利妥昔单抗诱导ANCA相关性血管炎缓解的疗效及安全性：一项单中心回顾性研究",
+      "speaker": "郭宇飞",
+      "hospital": "中国人民解放军总医院第一医学中心"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "二层多8",
+      "session": "临床方法学分会场",
+      "time": "10:30-10:40",
+      "type": "讲题",
+      "topic": "IgG4相关性疾病胆道受累患者先行胆道引流与早期生化应答及胆道结局：一项回顾性队列研究",
+      "speaker": "王程瑶",
+      "hospital": "首都医科大学附属北京友谊医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "二层多8",
+      "session": "临床方法学分会场",
+      "time": "10:40-10:50",
+      "type": "讲题",
+      "topic": "多组学整合揭示驱动痛风进展的口腔菌群–宿主互作机制",
+      "speaker": "姚孟辉",
+      "hospital": "中国医学科学院北京协和医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "三层紫金厅",
+      "session": "《爱风湿·读图争霸》分会场",
+      "time": "20:50-21:00",
+      "type": "讨论",
+      "topic": "致辞",
+      "speaker": "王迁",
+      "hospital": "中国医学科学院北京协和医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "三层紫金厅",
+      "session": "《爱风湿·读图争霸》分会场",
+      "time": "21:00-22:30",
+      "type": "讨论",
+      "topic": "《爱风湿·读图争霸》",
+      "speaker": "梅轶芳",
+      "hospital": "深圳市第三人民医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多3",
+      "session": "解码风湿免疫 关注器官损伤分会场",
+      "time": "09:20-09:40",
+      "type": "讲题",
+      "topic": "从层层迷雾到辽阔远界：靶向B细胞疗法重绘干燥综合征的临床新图景",
+      "speaker": "石连杰",
+      "hospital": "北京大学首钢医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多3",
+      "session": "解码风湿免疫 关注器官损伤分会场",
+      "time": "09:40-10:00",
+      "type": "讲题",
+      "topic": "从自身免疫病角度看血液异常：细胞减少、淋巴增殖与风险预警",
+      "speaker": "李秋柏",
+      "hospital": "华中科技大学同济医学院附属协和医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "分会场一",
+      "time": "15:50-16:05",
+      "type": "讲题",
+      "topic": "CAR-NK细胞治疗SLE长期随访分析",
+      "speaker": "高洁",
+      "hospital": "海军军医大学第一附属医院（上海长海医院）"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "分会场一",
+      "time": "16:05-16:20",
+      "type": "讲题",
+      "topic": "免疫衰老与老年风湿病—从机制探索到临床挑战",
+      "speaker": "王彩虹",
+      "hospital": "山西医科大学第二医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "12:40-13:00",
+      "type": "讲题",
+      "topic": "抗CD20单抗在SLE/LN的治疗进展解读",
+      "speaker": "赵久良",
+      "hospital": "中国医学科学院北京协和医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "13:00-13:20",
+      "type": "讲题",
+      "topic": "中医药在风湿免疫病治疗的循证实践",
+      "speaker": "姜泉",
+      "hospital": "中国中医科学院广安门医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "二层多8",
+      "session": "临床方法学分会场",
       "time": "09:55-10:20",
-      "type": "",
-      "topic": "神经调控技术在重症卒中患者呼吸功能重建中的前沿探索",
-      "speaker": "武 亮",
+      "type": "讲题",
+      "topic": "IgG4-RD前瞻性队列研究--临床科研的思路与实践",
+      "speaker": "彭琳一",
+      "hospital": "北京协和医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "二层多8",
+      "session": "临床方法学分会场",
+      "time": "09:30-09:55",
+      "type": "讲题",
+      "topic": "中轴脊柱关节炎早期诊断队列研究",
+      "speaker": "冀肖健",
+      "hospital": "解放军总医院第一医学中心"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多5",
+      "session": "《医学科普技能展示活动》优秀成果展示",
+      "time": "11:30-11:50",
+      "type": "讲题",
+      "topic": "破局之风—新一代原研高选择性URAT1抑制剂为痛风降尿酸治疗注入新动能",
+      "speaker": "孔晓丹",
+      "hospital": "大连医科大学附属第二医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "15:30-15:50",
+      "type": "讲题",
+      "topic": "铸学科之魂，领痛风之路",
+      "speaker": "曾小峰",
+      "hospital": "中国医学科学院北京协和医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "15:50-16:10",
+      "type": "讲题",
+      "topic": "类风湿关节炎研究新动向-兼谈18届RA国际论坛(IFRA)热点",
+      "speaker": "栗占国",
+      "hospital": "北京大学人民医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "二层多8",
+      "session": "临床方法学分会场",
+      "time": "09:05-09:30",
+      "type": "讲题",
+      "topic": "炎性肌病研究：基于队列解决临床问题",
+      "speaker": "舒晓明",
+      "hospital": "中日友好医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "二层多8",
+      "session": "临床方法学分会场",
+      "time": "08:40-09:05",
+      "type": "讲题",
+      "topic": "专病队列方案设计与临床生物样本研究应用",
+      "speaker": "刘炜达",
+      "hospital": "中国医学科学院北京协和医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "二层多功能厅12",
+      "session": "炎性疾病治疗进展分会场",
+      "time": "20:10-20:30",
+      "type": "讲题",
+      "topic": "减重治疗对PsA的影响和作用",
+      "speaker": "贾园",
+      "hospital": "北京大学人民医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "二层多功能厅12",
+      "session": "炎性疾病治疗进展分会场",
+      "time": "20:50-21:10",
+      "type": "讨论",
+      "topic": "讨论",
+      "speaker": "孟娟",
+      "hospital": "北京朝阳医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "二层多功能厅12",
+      "session": "炎性疾病治疗进展分会场",
+      "time": "20:00-20:10",
+      "type": "讨论",
+      "topic": "致辞",
+      "speaker": "李梦涛",
+      "hospital": "中国医学科学院北京协和医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "二层多功能厅12",
+      "session": "炎性疾病治疗进展分会场",
+      "time": "20:30-20:50",
+      "type": "讲题",
+      "topic": "PMR的诊断和治疗",
+      "speaker": "任立敏",
+      "hospital": "北京大学人民医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "10:40-11:00",
+      "type": "讲题",
+      "topic": "年度进展：系统性红斑狼疮",
+      "speaker": "张卓莉",
+      "hospital": "北京大学第一医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "11:00-11:20",
+      "type": "讲题",
+      "topic": "年度进展：脊柱关节炎",
+      "speaker": "朱剑",
+      "hospital": "解放军总医院第一医学中心"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "二层多10",
+      "session": "风湿免疫病全程管理技术培训",
+      "time": "10:10-10:30",
+      "type": "讲题",
+      "topic": "中轴型脊柱关节炎治疗新进展",
+      "speaker": "史晓飞",
+      "hospital": "河南科技大学第一附属医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "二层多10",
+      "session": "风湿免疫病全程管理技术培训",
+      "time": "10:30-10:50",
+      "type": "讲题",
+      "topic": "系统性红斑狼疮病情评估与活动度判断",
+      "speaker": "高岱",
+      "hospital": "北京大学第一医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "17:10-17:30",
+      "type": "讲题",
+      "topic": "年度进展：类风湿关节炎",
+      "speaker": "苏茵",
+      "hospital": "北京大学人民医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "16:50-17:10",
+      "type": "讲题",
+      "topic": "减重治疗进展",
+      "speaker": "纪立农",
+      "hospital": "北京大学人民医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多2",
+      "session": "风湿影像学分会场",
+      "time": "10:25-10:55",
+      "type": "讲题",
+      "topic": "【代谢视界下的全身“搜炎行动”】PET-CT与风湿病",
+      "speaker": "康磊",
+      "hospital": "北京大学第一医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多2",
+      "session": "风湿影像学分会场",
+      "time": "10:55-11:30",
+      "type": "讲题",
+      "topic": "【拨开肺间质的“网格”迷雾】：CTD-ILD CT改变",
+      "speaker": "高莉",
+      "hospital": "北京大学第一医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "二层多10",
+      "session": "风湿免疫病全程管理技术培训",
+      "time": "10:50-11:10",
+      "type": "讲题",
+      "topic": "IgG4相关性疾病反应指数（IgG4-RD RI）与器官损伤评估",
+      "speaker": "彭琳一",
+      "hospital": "北京协和医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "二层多10",
+      "session": "风湿免疫病全程管理技术培训",
+      "time": "11:10-11:30",
+      "type": "讲题",
+      "topic": "前沿进展:改变疾病治疗结局，开启狼疮Disease Modification 新篇章",
+      "speaker": "王昱",
+      "hospital": "北京大学第一医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "二层多10",
+      "session": "风湿免疫病全程管理技术培训",
+      "time": "11:30-12:00",
+      "type": "讨论",
+      "topic": "讨论",
+      "speaker": "吴娜威",
+      "hospital": "北京市密云区医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "分会场一",
+      "time": "17:35-17:45",
+      "type": "讲题",
+      "topic": "中国儿童难治性血管炎的流行病学及临床特征：基于FUTURE数据库的分析",
+      "speaker": "檀晓华",
+      "hospital": "首都医科大学附属北京儿童医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "分会场一",
+      "time": "17:45-17:55",
+      "type": "讲题",
+      "topic": "类风湿关节炎疾病活动度评分与FRAX评估的骨质疏松性主要骨折概率的关系：一项横断面研究",
+      "speaker": "李胜光",
+      "hospital": "北京大学国际医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "分会场一",
+      "time": "17:55-18:05",
+      "type": "讲题",
+      "topic": "盐酸小檗碱靶向线粒体复合体Ⅰ调控Th17/Treg平衡缓解类风湿关节炎的机制研究",
+      "speaker": "徐浩杰",
+      "hospital": "北京大学人民医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "08:40-09:00",
+      "type": "讲题",
+      "topic": "高尿酸血症痛风病因再探讨和痛风一张网",
+      "speaker": "黄慈波",
+      "hospital": "北京医院"
+    },
+    {
+      "date": "2026-11-28",
+      "hall": "三层紫金厅",
+      "session": "主会场",
+      "time": "09:00-09:20",
+      "type": "讲题",
+      "topic": "PBC早期诊断及全程管理",
+      "speaker": "韩英",
+      "hospital": "空军军医大学西京医院"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多5",
+      "session": "《医学科普技能展示活动》优秀成果展示",
+      "time": "09:25-09:30",
+      "type": "讨论",
+      "topic": "专家点评",
+      "speaker": "胡朝晖",
+      "hospital": "《中华医学杂志》"
+    },
+    {
+      "date": "2026-11-27",
+      "hall": "一层多5",
+      "session": "《医学科普技能展示活动》优秀成果展示",
+      "time": "09:35-09:40",
+      "type": "讨论",
+      "topic": "专家点评",
+      "speaker": "钟京梅",
       "hospital": ""
     },
     {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中康复与功能恢复分会场（一）",
-      "time": "10:20-10:40",
-      "type": "",
-      "topic": "暖阳同行·康护启航—暖阳计划卒中患者全周期康护项目联合行动发布",
-      "speaker": "",
-      "hospital": ""
+      "date": "2026-11-27",
+      "hall": "一层多5",
+      "session": "《医学科普技能展示活动》优秀成果展示",
+      "time": "09:20-09:25",
+      "type": "讲题",
+      "topic": "别让气短“静而待之”",
+      "speaker": "梁瑜",
+      "hospital": "北京朝阳医院"
     },
     {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中康复与功能恢复分会场（二）",
-      "time": "10:40-11:05",
-      "type": "",
-      "topic": "促醒-拔管-吞咽康复一体化在意识障碍患者康复中的应用",
-      "speaker": "李雅丽",
-      "hospital": ""
+      "date": "2026-11-27",
+      "hall": "一层多5",
+      "session": "《医学科普技能展示活动》优秀成果展示",
+      "time": "09:30-09:35",
+      "type": "讨论",
+      "topic": "重症狼疮健康科普",
+      "speaker": "赵美佳",
+      "hospital": "首都医科大学附属北京友谊医院"
     },
     {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中康复与功能恢复分会场（二）",
-      "time": "11:05-11:30",
-      "type": "",
-      "topic": "脑卒中重症的临床康复实践",
-      "speaker": "朱玉连",
-      "hospital": ""
+      "date": "2026-11-27",
+      "hall": "一层多6",
+      "session": "风湿免疫疑难病临床-影像-病理多学科讨论分会场",
+      "time": "09:30-09:40",
+      "type": "讨论",
+      "topic": "病例讨论",
+      "speaker": "崔莉",
+      "hospital": "北京同仁医院"
     },
     {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中康复与功能恢复分会场（二）",
-      "time": "11:30-11:55",
-      "type": "",
-      "topic": "脑卒中后营养管理",
-      "speaker": "何艳斌",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中康复与功能恢复分会场（二）",
-      "time": "11:55-12:20",
-      "type": "",
-      "topic": "卒中后的心理重建与居家无障碍环境适配",
-      "speaker": "刘建华",
-      "hospital": ""
-    },
-    {
-      "date": "",
-      "hall": "",
-      "session": "脑卒中康复与功能恢复分会场（二）",
-      "time": "12:20-12:30",
-      "type": "",
-      "topic": "会议总结",
-      "speaker": "密忠祥",
-      "hospital": ""
+      "date": "2026-11-27",
+      "hall": "一层多6",
+      "session": "风湿免疫疑难病临床-影像-病理多学科讨论分会场",
+      "time": "09:40-10:00",
+      "type": "讲题",
+      "topic": "RA治疗进展与植物源小分子药物的应用",
+      "speaker": "刘坚",
+      "hospital": "航天中心医院"
     }
   ],
-  "schema_path": "workbench/schedule_schemas/sciconf_cn.json",
-  "full_archive_path": "workbench/agent_mailbox/outbox/schedules/CHINASTROKE2026_full.json",
-  "task_id": "TASK-SCHED-1796002088"
+  "schema_path": "workbench/schedule_schemas/meetingmedmei_cn.json",
+  "full_archive_path": "workbench/agent_mailbox/outbox/schedules/CONF-2026-005_full.json"
 }

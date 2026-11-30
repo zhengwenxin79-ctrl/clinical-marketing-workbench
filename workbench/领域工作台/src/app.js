@@ -3484,7 +3484,7 @@ function formatPIEntry(expert, rating, aiCand) {
 
 
 
-      schedule_url: 'https://www.bjyxh.org.cn/News/Detail/8003',
+      schedule_url: 'https://rabbit.meetingmedmei.cn/rabbit_meeting/index.html#/mNewVenue/765',
 
 
 
@@ -3496,7 +3496,11 @@ function formatPIEntry(expert, rating, aiCand) {
 
 
 
-        { label: '📄 北京医学会官方通知与议程框架', url: 'https://www.bjyxh.org.cn/News/Detail/8003', type: 'schedule' },
+        { label: '📅 智会兔官方电子日程微站', url: 'https://rabbit.meetingmedmei.cn/rabbit_meeting/index.html#/mNewVenue/765', type: 'schedule' },
+
+
+
+        { label: '📄 北京医学会官方通知与议程框架', url: 'https://www.bjyxh.org.cn/News/Detail/8003', type: 'notice' },
 
 
 
@@ -6982,6 +6986,15 @@ function formatPIEntry(expert, rating, aiCand) {
 
   const initialHotspotTopics = buildHotspotTopics();
 
+  const SCRAPED_HOTSPOT_STORAGE_KEY = 'clinical-workbench:scraped-hotspot-topics:v1';
+
+  const cachedScrapedHotspotTopics = readStore(SCRAPED_HOTSPOT_STORAGE_KEY, []);
+
+  const mergedInitialHotspotTopics = [
+    ...(Array.isArray(cachedScrapedHotspotTopics) ? cachedScrapedHotspotTopics : []),
+    ...initialHotspotTopics.filter(t => !(Array.isArray(cachedScrapedHotspotTopics) ? cachedScrapedHotspotTopics : []).some(ct => ct.id === t.id))
+  ];
+
 
 
   const initialLiterature = buildLiteratureList();
@@ -7544,7 +7557,7 @@ function formatPIEntry(expert, rating, aiCand) {
 
 
 
-    hotspotTopics: initialHotspotTopics,
+    hotspotTopics: mergedInitialHotspotTopics,
 
 
 
@@ -7889,6 +7902,10 @@ function formatPIEntry(expert, rating, aiCand) {
 
 
       window.addEventListener('hashchange', applyHash);
+
+
+
+      this.syncScrapedArchivesToWorkbench();
 
 
 
@@ -9294,7 +9311,7 @@ function formatPIEntry(expert, rating, aiCand) {
 
 
 
-      if (/hoohui|schedule|program|agenda/i.test(cleanUrl)) {
+      if (/hoohui|schedule|program|agenda|meetingmedmei|sciconf|cnconf|mNewVenue/i.test(cleanUrl)) {
 
 
 
@@ -10094,15 +10111,265 @@ function formatPIEntry(expert, rating, aiCand) {
 
 
 
+    persistScrapedHotspotTopics() {
+      const scraped = this.hotspotTopics.filter(t =>
+        t && (t.isScrapedTopic || String(t.id).startsWith('TP-DEEP-') || String(t.id).startsWith('TP-SCRAPED-'))
+      );
+      writeStore(SCRAPED_HOTSPOT_STORAGE_KEY, scraped);
+    },
+
+    buildScrapedTopicsPayload(conf, schedData) {
+      const adminSessionRe = /工作会议|改选|委员会议|常委会|全委会|闭幕式|签到|报到|注册|筹备会/;
+      const adminTalkRe = /^(?:开场|开幕|闭幕|欢迎)?致辞$|^休息$|^茶歇$|^合影$/;
+      const fullReports = Array.isArray(schedData && schedData.reports) ? schedData.reports : [];
+      const fallbackSpeakers = Array.isArray(schedData && schedData.speakers) ? schedData.speakers : (conf.speakers || []);
+      let sourceTopics = Array.isArray(schedData && schedData.hotspot_topics) && schedData.hotspot_topics.length
+        ? schedData.hotspot_topics
+        : [];
+
+      // 若未预先聚合且存在全量报告，按规范化专场直接聚类真实学术报告数与讲者
+      if (!sourceTopics.length && fullReports.length) {
+        const groups = new Map();
+        for (const rep of fullReports) {
+          if (!rep) continue;
+          const rawSess = String(rep.session || '').trim() || String(rep.topic || '').trim() || '大会重点学术专场';
+          const talk = String(rep.topic || '').trim();
+          if (adminSessionRe.test(rawSess) || adminTalkRe.test(talk)) continue;
+          const normSess = rawSess.replace(/[（(][一二三四五六七八九十\d]+[)）]\s*$/, '').trim() || rawSess;
+          if (!groups.has(normSess)) {
+            groups.set(normSess, {
+              name: normSess,
+              reportCount: 0,
+              speakers: [],
+              _seenSpk: new Set(),
+              sampleReports: [],
+              sampleTalk: ''
+            });
+          }
+          const grp = groups.get(normSess);
+          grp.reportCount += 1;
+          if (!grp.sampleTalk && talk) grp.sampleTalk = talk;
+          const spk = String(rep.speaker || '').trim();
+          const hosp = String(rep.hospital || '').trim();
+          if (spk && !grp._seenSpk.has(spk) && grp.speakers.length < 6) {
+            grp._seenSpk.add(spk);
+            grp.speakers.push({
+              name: spk,
+              hospital: hosp || '国内三甲医院',
+              topic: talk || normSess,
+              role: '大会讲者'
+            });
+          }
+          if (grp.sampleReports.length < 6 && talk) {
+            grp.sampleReports.push({
+              code: rep.type || rep.time || '学术报告',
+              title: talk,
+              speaker: spk,
+              hospital: hosp,
+              date: rep.date || ''
+            });
+          }
+        }
+        if (groups.size) {
+          sourceTopics = Array.from(groups.values())
+            .sort((a, b) => b.reportCount - a.reportCount)
+            .slice(0, 12);
+        }
+      }
+
+      if (!sourceTopics.length) {
+        const rawTopics = Array.isArray(schedData && schedData.topics) ? schedData.topics : [];
+        const academicOnly = rawTopics.filter(t => t && t.name && !adminSessionRe.test(t.name));
+        sourceTopics = (academicOnly.length ? academicOnly : rawTopics).slice(0, 12);
+      }
+
+      const confRepTotal = Number((schedData && (schedData.report_count || schedData.total_reports)) || conf.reportCount || 0);
+      const estEach = confRepTotal > 0 ? Math.max(2, Math.round(confRepTotal / Math.max(1, sourceTopics.length))) : 6;
+      const confLabelName = conf.abbreviation || conf.title;
+      const scrapedAt = (schedData && schedData.updated_at) || new Date().toISOString();
+
+      return sourceTopics.slice(0, 12).map((tp, idx) => {
+        const tid = `TP-DEEP-${conf.id}-${idx}`;
+        const tpRepCnt = Number(tp.reportCount) > 0 ? Number(tp.reportCount) : estEach;
+        const tpSpeakers = Array.isArray(tp.speakers) && tp.speakers.length
+          ? tp.speakers
+          : fallbackSpeakers.slice(0, 3);
+        const leaders = tpSpeakers.length
+          ? tpSpeakers.map((sp, sidx) => ({
+              key: `${tid}-SPK-${sidx}`,
+              name: String(sp.name || '特邀专家').replace(/教授|院士|主任|博士/g, '').trim() || sp.name || '特邀专家',
+              hospital: sp.hospital || '国内三甲医院',
+              tierCode: 'national',
+              roleLabel: sp.role || '大会专题讲者',
+              roleBasis: `${confLabelName} 日程提取`,
+              scoreLabel: sp.scoreLabel || '日程讲者',
+              conf: confLabelName,
+              talkTitle: sp.topic || tp.sampleTalk || tp.name
+            }))
+          : [{
+              key: `${tid}-SPK-0`,
+              name: '大会特邀专家组',
+              hospital: '主办学术机构',
+              tierCode: 'national',
+              roleLabel: '大会讲者',
+              roleBasis: `${confLabelName} 官方日程`,
+              scoreLabel: '重点专场',
+              conf: confLabelName,
+              talkTitle: tp.sampleTalk || tp.name
+            }];
+
+        const rawSamples = Array.isArray(tp.sampleReports) && tp.sampleReports.length ? tp.sampleReports : null;
+        const sampleReports = rawSamples
+          ? rawSamples.map((r, ridx) => ({
+              id: `${tid}-R${ridx}`,
+              conf: confLabelName,
+              code: r.code || '学术报告',
+              title: r.title || tp.sampleTalk || tp.name,
+              speaker: r.speaker || '',
+              date: r.date || (conf.date ? conf.date.slice(0, 10) : '2026-11')
+            }))
+          : [{
+              id: `${tid}-R0`,
+              conf: confLabelName,
+              code: '学术报告',
+              title: tp.sampleTalk || tp.name,
+              date: conf.date ? conf.date.slice(0, 10) : '2026-11'
+            }];
+
+        return {
+          id: tid,
+          isScrapedTopic: true,
+          scrapedAt,
+          name: `【${confLabelName}】${tp.name}`,
+          domain: conf.domain,
+          boardName: `${conf.domain}前沿专题`,
+          reportCount: tpRepCnt,
+          paperCount: 2,
+          confCounts: { [conf.id]: tpRepCnt },
+          confIds: [conf.id],
+          confLabels: `${confLabelName}(${tpRepCnt}条)`,
+          hasDomestic: conf.tierCode !== 'A',
+          hasIntl: conf.tierCode === 'A',
+          leaders,
+          biomarkers: ['多组学分子分型 Panel', '外周血/组织转录组特征'],
+          sampleTalk: tp.sampleTalk || tp.name,
+          sampleReports,
+          cutIn: conf.cutIn || `围绕【${conf.title}】${tp.name}，切入吉因加多组学临床转化与队列验证方案。`
+        };
+      });
+    },
+
+    upsertConferenceHotspotTopics(conf, builtTopics) {
+      if (!conf || !Array.isArray(builtTopics) || !builtTopics.length) return 0;
+      const prefixDeep = `TP-DEEP-${conf.id}-`;
+      const prefixScraped = `TP-SCRAPED-${conf.id}`;
+      const kept = this.hotspotTopics.filter(t => {
+        if (!t) return false;
+        const isScraped = Boolean(t.isScrapedTopic || String(t.id).startsWith('TP-DEEP-') || String(t.id).startsWith('TP-SCRAPED-'));
+        if (!isScraped) return true;
+        const belongsToConf = (Array.isArray(t.confIds) && t.confIds.includes(conf.id))
+          || String(t.id).startsWith(prefixDeep)
+          || t.id === prefixScraped;
+        return !belongsToConf;
+      });
+      this.hotspotTopics = [...builtTopics, ...kept];
+      this.persistScrapedHotspotTopics();
+      return builtTopics.length;
+    },
+
+    attachScheduleSourceLink(conf, url) {
+      const clean = (url || '').trim();
+      if (!conf || !clean || clean === '#' || !/^https?:\/\//i.test(clean)) return false;
+      conf.scheduleUrl = clean;
+      if (!Array.isArray(conf.sourceLinks)) conf.sourceLinks = [];
+      if (!conf.sourceLinks.some(s => s && s.url === clean)) {
+        conf.sourceLinks.unshift({ label: '📅 官方电子日程微站', url: clean, type: 'schedule' });
+        return true;
+      }
+      return false;
+    },
+
+    async syncScrapedArchivesToWorkbench() {
+      try {
+        const res = await fetch('http://127.0.0.1:8899/api/mailbox/schedule-archives');
+        if (!res.ok) return;
+        const payload = await res.json();
+        if (!payload || !payload.success || !Array.isArray(payload.archives)) return;
+
+        let confUpdated = false;
+        for (const arch of payload.archives) {
+          const conf = this.conferences.find(c => c.id === arch.conference_id);
+          if (!conf) continue;
+
+          if (this.attachScheduleSourceLink(conf, arch.detailed_schedule_url)) {
+            confUpdated = true;
+          }
+
+          const archReportCnt = Number(arch.report_count || 0);
+          if (archReportCnt > 0 && (!conf.schedulePublished || !conf.reportCount || conf.reportCount < archReportCnt || !conf.sessionsCount || conf.topicScrapeStatus !== 'done')) {
+            conf.reportCount = archReportCnt;
+            if (arch.sessions_count) conf.sessionsCount = Number(arch.sessions_count);
+            if (arch.speakers_total_count) conf.speakersTotalCount = Number(arch.speakers_total_count);
+            if (arch.hospitals_count) conf.hospitalsCount = Number(arch.hospitals_count);
+            if (arch.schema_path) conf.schemaPath = arch.schema_path;
+            conf.topicScrapeStatus = 'done';
+            conf.schedulePublished = true;
+            this.attachScheduleSourceLink(conf, arch.detailed_schedule_url);
+            conf.scheduleStatusNote = `全量获取：共解析 ${conf.reportCount} 篇学术报告${conf.sessionsCount ? ' · ' + conf.sessionsCount + ' 场专场' : ''}${conf.speakersTotalCount ? ' · ' + conf.speakersTotalCount + ' 位讲者' : ''}${conf.hospitalsCount ? '（覆盖 ' + conf.hospitalsCount + ' 家机构）' : ''}`;
+            if (Array.isArray(arch.topics) && arch.topics.length) {
+              conf.topics = arch.topics.map(t => t.name).join('、');
+            }
+            if (Array.isArray(arch.speakers) && arch.speakers.length && (!Array.isArray(conf.speakers) || conf.speakers.length < arch.speakers.length)) {
+              conf.speakers = arch.speakers;
+            }
+            confUpdated = true;
+          }
+
+          const existingForConf = this.hotspotTopics.filter(
+            t => t && String(t.id).startsWith(`TP-DEEP-${conf.id}-`)
+          );
+          const needsTopicSync = !existingForConf.length
+            || (arch.updated_at && existingForConf[0].scrapedAt !== arch.updated_at);
+          if (needsTopicSync && Array.isArray(arch.topics) && arch.topics.length) {
+            const builtTopics = this.buildScrapedTopicsPayload(conf, {
+              ...arch,
+              hotspot_topics: arch.topics
+            });
+            this.upsertConferenceHotspotTopics(conf, builtTopics);
+          }
+        }
+        if (confUpdated) {
+          writeStore('clinical-workbench:conferences:v1', this.conferences);
+        }
+      } catch (e) {
+        // 离线浏览时保留 localStorage 已有缓存
+      }
+    },
+
     applyScrapedScheduleData(conf, schedData) {
-      const topics = schedData.topics || [];
+      const topics = (Array.isArray(schedData.hotspot_topics) && schedData.hotspot_topics.length)
+        ? schedData.hotspot_topics
+        : (schedData.topics || []);
       const speakers = schedData.speakers || [];
       const fullReports = Array.isArray(schedData.reports) ? schedData.reports : [];
       const schedStatus = schedData.schedule_status || '已公布详细日程';
 
-      conf.topicScrapeStatus = 'done';
-      conf.schedulePublished = (schedStatus === '已公布详细日程');
       const realReportCount = Number(schedData.report_count || schedData.total_reports || fullReports.length || 0);
+      const hasValidSchedUrl = Boolean(
+        (schedData.detailed_schedule_url && schedData.detailed_schedule_url !== '#') ||
+        (conf.scheduleUrl && /meetingmedmei|sciconf|cnconf|hoohui|program|schedule|mNewVenue/i.test(conf.scheduleUrl))
+      );
+
+      conf.topicScrapeStatus = 'done';
+      conf.schedulePublished = Boolean(
+        schedStatus === '已公布详细日程' ||
+        schedStatus === '部分获取分论坛' ||
+        realReportCount > 0 ||
+        topics.length > 0 ||
+        hasValidSchedUrl ||
+        conf.schedulePublished
+      );
+      conf.updatedDate = new Date().toISOString().slice(0, 10);
       const realSessionsCount = Number(schedData.sessions_count || topics.length || 0);
       const realSpeakersTotal = Number(schedData.speakers_total_count || schedData.speakers_count || speakers.length || 0);
       const realHospitalsCount = Number(schedData.hospitals_count || 0);
@@ -10118,7 +10385,7 @@ function formatPIEntry(expert, rating, aiCand) {
         : schedStatus;
 
       if (schedData.detailed_schedule_url && schedData.detailed_schedule_url !== '#') {
-        conf.scheduleUrl = schedData.detailed_schedule_url;
+        this.attachScheduleSourceLink(conf, schedData.detailed_schedule_url);
       }
       if (fullReports.length) {
         this.confFullReportsMap = { ...this.confFullReportsMap, [conf.id]: fullReports };
@@ -10130,52 +10397,21 @@ function formatPIEntry(expert, rating, aiCand) {
         conf.speakers = speakers;
       }
 
-      topics.slice(0, 12).forEach((tp, idx) => {
-        const tid = `TP-DEEP-${conf.id}-${idx}`;
-        const tpRepCnt = Number(tp.reportCount || 8);
-        if (!this.hotspotTopics.some(t => t.name === tp.name || t.id === tid)) {
-          this.hotspotTopics.unshift({
-            id: tid,
-            name: `【${conf.abbreviation || conf.title}】${tp.name}`,
-            domain: conf.domain,
-            boardName: `${conf.domain}前沿专题`,
-            reportCount: tpRepCnt,
-            paperCount: 2,
-            confCounts: { [conf.id]: tpRepCnt },
-            confIds: [conf.id],
-            confLabels: `${conf.abbreviation || conf.title}(${tpRepCnt}条)`,
-            hasDomestic: true,
-            hasIntl: false,
-            leaders: (speakers || []).slice(0, 3).map((sp, sidx) => ({
-              key: `${conf.id}-SPK-${sidx}`,
-              name: sp.name,
-              hospital: sp.hospital,
-              tierCode: 'national',
-              roleLabel: sp.role || '全国学术带头人',
-              roleBasis: `${conf.title} 特邀讲者`,
-              scoreLabel: sp.scoreLabel || '重点讲者',
-              conf: conf.abbreviation || conf.title,
-              talkTitle: sp.topic || tp.sampleTalk || tp.name
-            })),
-            biomarkers: ['多组学分子分型 Panel', '外周血/组织转录组特征'],
-            sampleTalk: tp.sampleTalk || tp.name,
-            sampleReports: [
-              { id: tid + '-R1', conf: conf.abbreviation || conf.title, code: '学术报告', title: tp.sampleTalk || tp.name, date: conf.date ? conf.date.slice(0, 10) : '2026-11' }
-            ],
-            cutIn: conf.cutIn || `围绕【${conf.title}】${tp.name}，切入吉因加多组学临床转化与队列验证方案。`
-          });
-        }
-      });
+      const builtTopics = this.buildScrapedTopicsPayload(conf, schedData);
+      if (builtTopics.length) {
+        this.upsertConferenceHotspotTopics(conf, builtTopics);
+      }
 
       if (speakers.length) {
         this.scrapeConferencePIs(conf);
-      } else {
+      } else if (!builtTopics.length) {
         this.scrapeConferenceTopics(conf);
       }
 
       writeStore('clinical-workbench:conferences:v1', this.conferences);
+      this.persistScrapedHotspotTopics();
       this.showToast(
-        `🎉【${conf.title}】全量日程抓取成功！共提取 ${conf.reportCount} 篇报告${realSessionsCount ? '、' + realSessionsCount + ' 场专场' : ''}与 ${realSpeakersTotal || speakers.length} 位讲者！`,
+        `🎉【${conf.title}】全量日程抓取成功！共提取 ${conf.reportCount} 篇报告${realSessionsCount ? '、' + realSessionsCount + ' 场专场' : ''}，并已同步写入【③ 🔥 会议热点】！`,
         'success'
       );
       setTimeout(() => {
@@ -10333,7 +10569,9 @@ function formatPIEntry(expert, rating, aiCand) {
 
 
 
-          cutIn: conf.cutIn
+          cutIn: conf.cutIn,
+
+          isScrapedTopic: true
 
 
 
@@ -10344,6 +10582,10 @@ function formatPIEntry(expert, rating, aiCand) {
       }
 
 
+
+      this.persistScrapedHotspotTopics();
+
+      writeStore('clinical-workbench:conferences:v1', this.conferences);
 
       this.showToast(`已从【${conf.abbreviation}】日程成功抓取 ${conf.reportCount} 条报告与核心议题，并同步至【③ 会议热点主界面】！`, 'success');
 

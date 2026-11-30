@@ -620,6 +620,137 @@ def execute_pdf_mode(url: str, schema_cfg: dict) -> dict:
     }
 
 
+def execute_medmei_api_mode(url: str, schema_cfg: dict) -> dict:
+    """智会兔(meetingmedmei.cn)通用无鉴权后端日程 API 抓取器。"""
+    from concurrent.futures import ThreadPoolExecutor
+
+    parsed = urllib.parse.urlparse(url)
+    origin = f'{parsed.scheme}://{parsed.netloc}'
+    full_target = f'{parsed.path}#{parsed.fragment}?{parsed.query}'
+    id_match = (
+        re.search(r'#/(?:mNewVenue|newvenue|scheduleDetailnew|mHome|mVenue|venue|detail)/(\d+)', url, re.I)
+        or re.search(r'basicInformationId=(\d+)', full_target, re.I)
+        or re.search(r'/(\d+)(?:\?|$)', url)
+    )
+    if not id_match:
+        raise ValueError(f'无法从智会兔 URL 提取会议 basicInformationId: {url}')
+    basic_id = id_match.group(1)
+
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+
+    def fetch_json(api_path: str, retries: int = 2) -> dict:
+        req_url = origin + api_path
+        headers = {
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+            'Accept': 'application/json, text/plain, */*',
+            'Referer': url,
+        }
+        for attempt in range(retries + 1):
+            try:
+                req = urllib.request.Request(req_url, headers=headers)
+                with urllib.request.urlopen(req, context=ctx, timeout=20) as resp:
+                    return json.loads(resp.read().decode('utf-8', errors='ignore'))
+            except Exception:
+                if attempt == retries:
+                    raise
+                time.sleep(0.4 * (attempt + 1))
+        return {}
+
+    slots_payload = fetch_json(f'/meeting/meetingacademic/listOfAllAcademic/{basic_id}')
+    slots = slots_payload.get('data') or []
+    academic_ids = [str(s.get('academicId')) for s in slots if isinstance(s, dict) and s.get('academicId')]
+
+    def fetch_slot_detail(aid: str) -> dict:
+        try:
+            return (fetch_json(f'/meeting/meetingacademic/noAuth/{aid}').get('data')) or {}
+        except Exception:
+            return {}
+
+    details = []
+    if academic_ids:
+        with ThreadPoolExecutor(max_workers=5) as pool:
+            details = list(pool.map(fetch_slot_detail, academic_ids))
+
+    all_reports = []
+    session_agg = {}
+    dates_set = set()
+
+    for d in details:
+        if not isinstance(d, dict) or not d:
+            continue
+        venue_vo = d.get('meetingVenueVO') or {}
+        forum_vo = d.get('meetingForumVO') or {}
+        date_vo = d.get('meetingDateVO') or {}
+        vname = clean_text(venue_vo.get('venueName') or '')
+        vhall = clean_text(venue_vo.get('venueAddressName') or '')
+        fname = clean_text(forum_vo.get('forumName') or '')
+        atitle = clean_text(d.get('academicTitle') or '')
+        sess_name = fname or vname or atitle or '大会学术专场'
+
+        sdate = clean_text(date_vo.get('meetingDate') or '')
+        if not sdate and d.get('startTime'):
+            sdate = clean_text(str(d.get('startTime'))[:10])
+        if sdate:
+            dates_set.add(sdate)
+
+        talks = d.get('meetingScheduleVOS') or []
+        for tk in talks:
+            if not isinstance(tk, dict):
+                continue
+            topic = clean_text(tk.get('scheduleTitle') or '')
+            if not topic:
+                continue
+            st = clean_text(str(tk.get('startTime') or '')[11:16])
+            et = clean_text(str(tk.get('endTime') or '')[11:16])
+            time_str = f'{st}-{et}' if (st and et) else (st or clean_text(str(d.get('startTime') or '')[11:16]))
+            tk_date = clean_text(str(tk.get('startTime') or '')[:10]) or sdate
+            if tk_date:
+                dates_set.add(tk_date)
+
+            pairs = []
+            for role_obj in (tk.get('meetingScheduleRoles') or []):
+                if not isinstance(role_obj, dict):
+                    continue
+                for rg in (role_obj.get('meetingScheduleRoleGuests') or []):
+                    gvo = (rg or {}).get('meetingGuestVO') or {}
+                    gn = clean_text(gvo.get('guestName') or '')
+                    unit_vo = gvo.get('meetingGuestUnit') or {}
+                    gh = clean_text(unit_vo.get('unitName') or '')
+                    if gn:
+                        pairs.append((gn, gh))
+
+            first_sp, first_hp = pairs[0] if pairs else ('', '')
+            all_reports.append({
+                'date': tk_date,
+                'hall': vhall or vname,
+                'session': sess_name,
+                'time': time_str,
+                'type': clean_text(tk.get('scheduleTypeName') or '学术报告'),
+                'topic': topic,
+                'speaker': first_sp,
+                'hospital': first_hp,
+                'speaker_pairs': pairs,
+            })
+
+            s_entry = session_agg.setdefault(sess_name, {
+                'name': sess_name,
+                'date': tk_date,
+                'hall': vhall or vname,
+                'talk_count': 0,
+                'sampleTalk': topic,
+            })
+            s_entry['talk_count'] += 1
+
+    return {
+        'detailed_schedule_url': url,
+        'reports': all_reports,
+        'sessions': list(session_agg.values()),
+        'dates_covered': sorted(dates_set),
+    }
+
+
 def aggregate_and_verify(raw_result: dict, conf_id: str, conf_name: str, domain: str, expected_dates: str = '') -> dict:
     """对全量提取结果进行去噪统计、讲者频次画像与完整性校验。"""
     reports = raw_result.get('reports') or []
@@ -798,6 +929,8 @@ def run_with_schema(
     mode = schema_cfg.get('mode', 'crawl4ai_css')
     if mode == 'json_api':
         raw = execute_json_api_mode(url, schema_cfg)
+    elif mode == 'medmei_api':
+        raw = execute_medmei_api_mode(url, schema_cfg)
     elif mode == 'pdf_link':
         raw = execute_pdf_mode(url, schema_cfg)
     else:

@@ -1,0 +1,40 @@
+{
+  "schema_id": "sciconf_cn_program",
+  "domain_patterns": [
+    "sciconf.cn"
+  ],
+  "mode": "crawl4ai_css",
+  "entry_rule": {
+    "auto_discover_schedule_link": true,
+    "url_path_override": "",
+    "render_js": false,
+    "follow_date_links_selector": ""
+  },
+  "session_selector": "div.program-item-title div.left",
+  "crawl4ai_schema": {
+    "name": "ConferenceScheduleReports",
+    "baseSelector": "tbody > tr",
+    "fields": [
+      {
+        "name": "time",
+        "selector": "td:nth-child(1)",
+        "type": "text"
+      },
+      {
+        "name": "topic",
+        "selector": "p.td-title, p.js_tips",
+        "type": "text"
+      },
+      {
+        "name": "speakers",
+        "selector": "a[href*='speaker-detail']",
+        "type": "list"
+      },
+      {
+        "name": "speaker",
+        "selector": "td:nth-child(3)",
+        "type": "text"
+      }
+    ]
+  }
+}
