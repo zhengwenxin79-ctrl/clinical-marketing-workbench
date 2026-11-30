@@ -9196,38 +9196,20 @@ function formatPIEntry(expert, rating, aiCand) {
 
 
 
-    isScheduleReady(conf) {
-
-
-
+    isPartialSchedule(conf) {
       if (!conf) return false;
+      const note = String(conf.scheduleStatusNote || '').toLowerCase();
+      return note.includes('部分获取') && !note.includes('全量获取');
+    },
 
-
-
+    isScheduleReady(conf) {
+      if (!conf) return false;
       const note = String(conf.scheduleStatusNote || conf.summary || conf.review_note || '').toLowerCase();
-
-
-
-      if (/尚未找到|未公布|待发布|待确认|待核实|具体科研讲题待补|部分获取/.test(note)) return false;
-
-
-
+      if (/尚未找到|未公布|待发布|待确认|待核实|具体科研讲题待补/.test(note)) return false;
       if (conf.schedulePublished === false) return false;
-
-
-
       if (conf.scheduleUrl && conf.scheduleUrl !== '#' && conf.scheduleUrl !== conf.officialUrl) return true;
-
-
-
       if (conf.sourceLinks && conf.sourceLinks.some(l => l.type === 'schedule' && !l.label.includes('未公布') && !l.label.includes('待发布'))) return true;
-
-
-
       return false;
-
-
-
     },
 
 

@@ -1585,14 +1585,10 @@
                               x-text="item.tierBadge"></span>
 
                         <span class="text-xs font-bold px-2 py-0.5 rounded-full cursor-pointer hover:opacity-80 transition-all select-none"
-
-                              :class="isScheduleReady(item) ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200'"
-
+                              :class="isPartialSchedule(item) ? 'bg-blue-50 text-blue-700 border border-blue-200' : (isScheduleReady(item) ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200')"
                               @click.stop="openScheduleScrapeModal(item)"
-
                               title="点击打开日程深搜与PDF/文本上传解析"
-
-                              x-text="isScheduleReady(item) ? '✓ 详细日程已就绪 (可重新抓取)' : '⏳ 待详细日程公布 (点击上传/深搜)'"></span>
+                              x-text="isPartialSchedule(item) ? '⚠ 仅部分获取 (可重新全量抓取)' : (isScheduleReady(item) ? '✓ 详细日程已就绪 (可重新抓取)' : '⏳ 待详细日程公布 (点击上传/深搜)')"></span>
 
                       </div>
 
@@ -1744,8 +1740,6 @@
 
                       </div>
 
-                      </div>
-
 
 
                       <div x-show="item.piScrapeStatus === 'done'"
@@ -1770,18 +1764,19 @@
 
 
 
-                  <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
-
+                  <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-sm">
                     <span class="text-slate-400 truncate max-w-xs" x-text="item.sourceAnchor"></span>
-
-                    <button @click="openConferenceDetail(item)"
-
-                            class="text-blue-600 hover:text-blue-800 font-bold shrink-0">
-
-                      会议详情 &rarr;
-
-                    </button>
-
+                    <div class="flex items-center gap-3 shrink-0">
+                      <button @click.stop="openScheduleScrapeModal(item)"
+                              type="button"
+                              class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-200 transition-all">
+                        🔄 重新抓取
+                      </button>
+                      <button @click="openConferenceDetail(item)"
+                              class="text-blue-600 hover:text-blue-800 font-bold">
+                        会议详情 &rarr;
+                      </button>
+                    </div>
                   </div>
 
                 </div>
@@ -1884,13 +1879,17 @@
 
                     <span class="text-xs text-slate-400 truncate max-w-xs" x-text="'📡 ' + item.sourceAnchor"></span>
 
-                    <button @click="simulateSchedulePublished(item)"
-
-                            class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-sm font-bold shadow-xs transition-all">
-
-                      🔔 模拟官方刚发布日程
-
-                    </button>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <button @click.stop="openScheduleScrapeModal(item)"
+                              type="button"
+                              class="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-bold shadow-xs transition-all">
+                        🔄 联网抓取 / 上传
+                      </button>
+                      <button @click="simulateSchedulePublished(item)"
+                              class="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-sm font-bold shadow-xs transition-all">
+                        🔔 模拟发布日程
+                      </button>
+                    </div>
 
                   </div>
 
@@ -4965,8 +4964,12 @@
 
             <div class="flex items-center gap-2.5">
 
+              <button @click="showConferenceModal = false; openScheduleScrapeModal(selectedConf);"
+                      type="button"
+                      class="px-4 py-2.5 bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 text-sm font-bold rounded-xl transition-all">
+                🔄 重新抓取日程
+              </button>
               <button @click="showConferenceModal = false" class="px-5 py-2.5 bg-slate-100 text-slate-700 text-sm font-bold rounded-xl">关闭</button>
-
               <button @click="openAssignModal(selectedConf.title, selectedConf.cutIn); showConferenceModal = false;" class="px-5 py-2.5 bg-blue-600 text-white text-sm font-bold rounded-xl hover:bg-blue-700">派发跟进任务</button>
 
             </div>
